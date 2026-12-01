@@ -96,9 +96,6 @@ collections:
     references:
       product: products
 theme:
-  overrides:
-    components:
-      compare: _components/compare.ts
   name: "@velella/lateen"
   options:
     preset: ebb
