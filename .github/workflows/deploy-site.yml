@@ -45,7 +45,7 @@ jobs:
           mkdir "$RUNNER_TEMP/site-tools"
           cd "$RUNNER_TEMP/site-tools"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.7 @velella/lateen@0.2.5 @velella/ebb@0.2.0
+          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.8 @velella/lateen@0.2.6 @velella/ebb@0.2.0 playwright@1.65.1
       - name: Install dependencies
         run: npm ci
       - name: Publish coverage tables into the docs
@@ -101,6 +101,59 @@ jobs:
       - name: Build the site
         run: |
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+      - name: Check the site policy and the built pages
+        run: |
+          tools="$RUNNER_TEMP/site-tools"
+          # Lateen ships its checks as TypeScript, which Node cannot load from node_modules: bundle them once.
+          node_modules/.bin/esbuild "$tools/node_modules/@velella/lateen/visual/index.ts" --bundle --platform=node --format=esm \
+            --external:playwright --outfile="$tools/lateen-visual.mjs" --log-level=error
+          cat > "$tools/site-checks.mjs" <<'EOF'
+          import { readdirSync } from "node:fs";
+          import { join } from "node:path";
+          import { capture, checkSitePolicy, findUnstyled, launchChromium, newVisualContext, startServer } from "./lateen-visual.mjs";
+          const [docs, site, shots] = process.argv.slice(2);
+          // 1. The policy: presets and theme options only, no override, stylesheet or inline style.
+          const policy = checkSitePolicy(docs);
+          console.log(policy.lines.join("\n"));
+          // 2. The built pages at three widths, in both themes: no unstyled element, and a shot to review.
+          const first = (dir) => readdirSync(join(site, dir), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort()[0];
+          const comparison = first("release-comparisons");
+          const pages = {
+            home: "/ebb/",
+            product: `/ebb/products/${first("products")}/`,
+            comparison: `/ebb/release-comparisons/${comparison}/${first(join("release-comparisons", comparison))}/`,
+          };
+          const widths = { desktop: 1280, tablet: 768, mobile: 390 };
+          const findings = [];
+          const server = await startServer(site, "/ebb");
+          const browser = await launchChromium();
+          try {
+            for (const [width, w] of Object.entries(widths)) {
+              for (const theme of ["light", "dark"]) {
+                const context = await newVisualContext(browser, server.url, { width: w, height: 900 });
+                for (const [name, path] of Object.entries(pages)) {
+                  const page = await context.newPage();
+                  await capture(page, server.url + path, join(shots, `${name}-${width}-${theme}.png`), { theme });
+                  if (theme === "light") for (const f of await findUnstyled(page)) findings.push(`${path} at ${w}px: ${f.rule} ${f.selector}`);
+                }
+                await context.close();
+              }
+            }
+          } finally {
+            await browser.close();
+            await server.close();
+          }
+          if (findings.length > 0) console.log(findings.join("\n"));
+          process.exit(policy.ok && findings.length === 0 ? 0 : 1);
+          EOF
+          (cd "$tools" && npx playwright install --with-deps chromium)
+          node "$tools/site-checks.mjs" docs "$RUNNER_TEMP/site" "$RUNNER_TEMP/site-shots"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        with:
+          name: site-shots
+          path: ${{ runner.temp }}/site-shots
+          if-no-files-found: ignore
       - name: Publish feed aliases
         run: |
           cp "$RUNNER_TEMP/site/feeds/data-releases.rss.xml" "$RUNNER_TEMP/site/feed.xml"
