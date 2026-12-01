@@ -36,7 +36,8 @@ jobs:
 
       - name: Validate Prometheus alerts with promtool
         run: |
-          sudo apt-get update && sudo apt-get install -y prometheus
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends prometheus
+          sudo systemctl stop prometheus prometheus-node-exporter || true
           promtool test rules examples/prometheus/alerts_test.yml
           promtool check metrics < tests/fixtures/openmetrics/golden.prom || [ $? -eq 3 ]
 

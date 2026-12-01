@@ -28,12 +28,12 @@ jobs:
           npm ci
           npm run build
 
-      - name: Install pinned Trivy v0.60.0 with checksums
+      - name: Install pinned Trivy v0.77.0 with checksums
         run: |
           set -e
-          TRIVY_VERSION="0.60.0"
-          curl -sSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
-          curl -sSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_checksums.txt"
+          TRIVY_VERSION="0.77.0"
+          curl -fsSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -fsSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_checksums.txt"
           sha256sum --check --ignore-missing "trivy_${TRIVY_VERSION}_checksums.txt"
           sudo tar -C /usr/local/bin -xzf "trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" trivy
           trivy --version
