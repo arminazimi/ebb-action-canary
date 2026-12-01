@@ -28,12 +28,12 @@ jobs:
           npm ci
           npm run build
 
-      - name: Install pinned Trivy v0.60.0 with checksums
+      - name: Install pinned Trivy v0.77.0 with checksums
         run: |
           set -e
-          TRIVY_VERSION="0.60.0"
-          curl -sSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
-          curl -sSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_checksums.txt"
+          TRIVY_VERSION="0.77.0"
+          curl -fsSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -fsSL -O "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_checksums.txt"
           sha256sum --check --ignore-missing "trivy_${TRIVY_VERSION}_checksums.txt"
           sudo tar -C /usr/local/bin -xzf "trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz" trivy
           trivy --version
@@ -51,7 +51,7 @@ jobs:
       - name: Scan pinned EOL container image and feed to Trivy bridge
         run: |
           set -e
-          IMAGE="alpine:3.14@sha256:0f533a10fb63f237073289a2444c538cb8db323cc984f4bf2e8e97a44f5155f9"
+          IMAGE="alpine:3.14@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed"
           echo "Scanning image $IMAGE with Trivy..."
           trivy image "$IMAGE" --format json --list-all-pkgs > trivy-report.json
           node dist/src/bin.js bridge trivy trivy-report.json > trivy-bridge.txt
@@ -64,7 +64,7 @@ jobs:
       - name: Scan pinned EOL container image and feed to Grype bridge
         run: |
           set -e
-          IMAGE="alpine:3.14@sha256:0f533a10fb63f237073289a2444c538cb8db323cc984f4bf2e8e97a44f5155f9"
+          IMAGE="alpine:3.14@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed"
           echo "Scanning image $IMAGE with Grype..."
           grype "$IMAGE" -o json > grype-report.json
           node dist/src/bin.js bridge grype grype-report.json > grype-bridge.txt
@@ -77,7 +77,7 @@ jobs:
       - name: Run Trivy plugin from working tree
         run: |
           set -e
-          IMAGE="alpine:3.14@sha256:0f533a10fb63f237073289a2444c538cb8db323cc984f4bf2e8e97a44f5155f9"
+          IMAGE="alpine:3.14@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed"
           EBB_BIN="node $GITHUB_WORKSPACE/dist/src/bin.js" ./integrations/trivy/ebb.sh image "$IMAGE" > plugin-out.txt
           cat plugin-out.txt
           if ! grep -q "end-of-life" plugin-out.txt; then
