@@ -9,12 +9,12 @@ Evidence checked on **2026-11-28 UTC**. Coverage counts compare [checkout 50a805
 
 ## Databases
 
-Prioritize the established PostgreSQL engine and provider identities so that a community retirement cannot accidentally be applied to customer workloads on a managed service. Dates below retain the vendor's stated phase and precision.
+Prioritize the established PostgreSQL engine and provider identities so that a community retirement cannot accidentally be applied to customer workloads on a managed service. Dates below retain the vendor's stated phase and precision. Provider evidence was rechecked on 2026-12-02. The rule counts in this table describe the dated snapshots above.
 
 | Product, provider or edition | Ebb identity | Rules | Verified evidence and remaining gaps |
 | --- | --- | ---: | --- |
-| PostgreSQL Community | `pkg:generic/postgresql` | 5 / 5 | Majors 10–14 have rows. The community lists 14 as unsupported after its final release on 2026-11-12, and the cutoff for 15 as 2027-11-11. The 14 row still says scheduled, and 15 has no row. [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) |
-| Amazon RDS for PostgreSQL | `pkg:generic/aws-rds/postgres` | 6 / 6 | Existing coverage spans 9.6 and 10–14. RDS 15 standard support ends 2028-02-29. Its paid Extended Support tier ends 2031-02-28. Both provider boundaries are separate gaps. [RDS release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) |
+| PostgreSQL Community | `pkg:generic/postgresql` | 5 / 5 | Majors 10–14 have rows. The community lists 14 as unsupported after its final release on 2026-11-12, and the cutoff for 15 as 2027-11-11. In the snapshots, the 14 row was still scheduled and 15 had no row. [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) |
+| Amazon RDS for PostgreSQL | `pkg:generic/aws-rds/postgres` | 6 / 6 | Existing coverage spans 9.6 and 10–14. RDS 15 standard support ends 2028-02-29. Its paid Extended Support tier ends 2031-02-28. Both boundaries are tracked in [the RDS 15 follow-up](https://github.com/velella-sh/ebb/issues/1127). [RDS release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html) |
 | Amazon Aurora PostgreSQL | `pkg:generic/aws-aurora/postgresql` | 4 / 4 | Existing rows span 11–14. The Aurora 15 calendar gives a major-line standard boundary of 2028-02-29 and an Extended Support end of 2031-02-28. It also records individual minor cutoffs and currently names 15.10 for the extended tier. An Aurora rule needs its own major or minor scope. [Aurora PostgreSQL release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html) |
 | Azure Database for PostgreSQL Flexible Server | `pkg:generic/azure-database-postgresql` | 1 / 1 | The existing row covers the 11–13 standard-support boundary. Azure lists 2027-01-31 for version 14 standard support. Extended Support has its own terms and needs a separate entry. [Azure Flexible Server version policy](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy#support-policy) |
 | Google Cloud SQL for PostgreSQL | `pkg:generic/google-cloud-sql-postgresql` | 2 / 2 | Existing rows cover transitions for 9.6–13. The provider lists 2027-02-01 as the Extended Support start for 14 and 2030-02-01 separately as its deprecation date. Both 14 boundaries are gaps. [Cloud SQL version policies](https://docs.cloud.google.com/sql/docs/postgres/db-versions) |
@@ -23,14 +23,14 @@ Prioritize the established PostgreSQL engine and provider identities so that a c
 
 ### First database batch
 
-Two community PostgreSQL rows fit [the first database rule batch](https://github.com/velella-sh/ebb/issues/1030) without adding a provider or edition identifier.
+[The first database rule batch](https://github.com/velella-sh/ebb/issues/1030) brings the community identity to six rules in the registry, up from five in the dated snapshots.
 
 | Candidate rule ID | Affected scope | Source boundary | Positive / negative case versions |
 | --- | --- | --- | --- |
-| `database.postgresql.end-of-life-14` (existing ID) | `vers:semver/>=14.0.0\|<15.0.0` | Community end of life on **2026-11-12**. Review promotion from scheduled to realized. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `14.25` / `15.20` |
-| `database.postgresql.end-of-life-15` (proposed ID) | `vers:semver/>=15.0.0\|<16.0.0` | Scheduled community end of life on **2027-11-11**. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `15.20` / `16.16` |
+| `database.postgresql.end-of-life-14` (existing ID) | `vers:semver/>=14.0.0\|<15.0.0` | Community end of life on **2026-11-12**. The registry now marks it as realized. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `14.25` / `15.20` |
+| `database.postgresql.end-of-life-15` (new ID) | `vers:semver/>=15.0.0\|<16.0.0` | Scheduled community end of life on **2027-11-11**. [PostgreSQL policy](https://www.postgresql.org/support/versioning/) | `15.20` / `16.16` |
 
-Provider transitions remain a separate batch. Check how a future standard-support boundary with continuing paid coverage is represented before adding one.
+For PostgreSQL 14, the community rule records end of life on **2026-11-12**. The separate RDS rule for the same major records the scheduled end of AWS standard support on **2027-02-28**. AWS also offers paid Extended Support through **2030-02-28**. [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) · [RDS release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html)
 
 ## OS distributions
 
