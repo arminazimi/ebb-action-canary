@@ -18,6 +18,7 @@ import { productsFromRules, rankProductsForName, type ProductRecord } from "./pr
 import { registeredRuleAlias } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import {
+  deadlineForVersion,
   isComponentRule,
   lifecycleEventPrecedence,
   type LifecycleEvent,
@@ -79,8 +80,8 @@ function statusFromMatches(matches: readonly CheckMatch[]): CheckStatus {
   return statusPrecedence.find((event) => matches.some((match) => match.event === event)) ?? matches[0]!.event;
 }
 
-function toCheckMatch(rule: RegistryV2Rule, asOf: string | undefined): CheckMatch {
-  const date = rule.deadline ?? null;
+function toCheckMatch(rule: RegistryV2Rule, version: string, asOf: string | undefined): CheckMatch {
+  const date = deadlineForVersion(rule, version) ?? null;
   const match: CheckMatch = {
     ruleId: rule.id,
     event: checkEventByLifecycle[rule.event],
@@ -173,7 +174,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       candidates
         .filter((rule) => versContains(getCompiledVers(rule), normalised))
         .map((rule) => {
-          const match = toCheckMatch(rule, effectiveAsOf);
+          const match = toCheckMatch(rule, normalised, effectiveAsOf);
           if (matchedVia) match.matchedVia = matchedVia;
           return match;
         }),
