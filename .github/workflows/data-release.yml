@@ -370,7 +370,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
           npm version patch --no-git-tag-version
-          git add package.json package-lock.json
+          node dist/tools/sync-patch-version.js
+          npm run refresh:cli-time-golden
+          git add package.json package-lock.json jsr.json server.json src/version.ts tests/fixtures/cli-time
           git commit -m "chore(release): bump package version for data release ${VERSION}"
           gh auth setup-git
           git push --force origin "$branch"
