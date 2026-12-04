@@ -49,3 +49,62 @@ jobs:
           purls: |
             pkg:npm/request@2.88.2
           fail-on: none
+
+  public-tags:
+    name: Public Ebb action tags (no checkout)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record runner and start time
+        id: start
+        run: |
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+          node --version
+
+      - name: Run moving major tag
+        id: moving
+        continue-on-error: true
+        uses: velella-sh/ebb@v0
+        with:
+          purls: pkg:npm/request@2.88.2
+          fail-on: none
+
+      - name: Record moving tag elapsed time
+        id: moving-time
+        run: |
+          elapsed=$(( $(date +%s) - START ))
+          echo "elapsed=$elapsed" >> "$GITHUB_OUTPUT"
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+        env:
+          START: ${{ steps.start.outputs.start }}
+
+      - name: Run legacy immutable tag
+        id: legacy
+        continue-on-error: true
+        uses: velella-sh/ebb@v0.2.1
+        with:
+          purls: pkg:npm/request@2.88.2
+          fail-on: none
+
+      - name: Record tag outcomes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MOVING_OUTCOME: ${{ steps.moving.outcome }}
+          MOVING_TIME: ${{ steps.moving-time.outputs.elapsed }}
+          LEGACY_OUTCOME: ${{ steps.legacy.outcome }}
+          LEGACY_START: ${{ steps.moving-time.outputs.start }}
+        run: |
+          {
+            echo "### Public Ebb Action tags"
+            echo
+            echo "Runner Node: $(node --version)"
+            echo
+            echo '| Ref | Outcome | Seconds |'
+            echo '| --- | --- | --- |'
+            echo "| v0 | $MOVING_OUTCOME | $MOVING_TIME |"
+            echo "| v0.2.1 | $LEGACY_OUTCOME | $(( $(date +%s) - LEGACY_START )) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          moving="$(gh api repos/velella-sh/ebb/commits/v0 --jq .sha)"
+          legacy="$(gh api repos/velella-sh/ebb/commits/v0.2.1 --jq .sha)"
+          if [[ "$moving" != "$legacy" ]]; then
+            test "$MOVING_OUTCOME" = success
+          fi
