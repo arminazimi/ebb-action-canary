@@ -1,3 +1,4 @@
+import { hasArchiveReference } from "../archive-reference.js";
 import type { RuleCheck } from "./index.js";
 
 function sources(value: unknown): Record<string, unknown>[] {
@@ -10,7 +11,7 @@ const checkArchive: RuleCheck = ({ file, rule, before }) => {
   const issues = [];
   for (const { url, archiveUrl, archivedAt } of sources(rule.sources)) {
     if (typeof url !== "string" || previous.has(url)) continue;
-    if (typeof archiveUrl !== "string" || typeof archivedAt !== "string" || /\/web\/\d{8}000000\//.test(archiveUrl)) {
+    if (!hasArchiveReference(archiveUrl, archivedAt)) {
       issues.push({
         file,
         line: 1,
