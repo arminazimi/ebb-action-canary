@@ -25,7 +25,9 @@
 npm install @velella/ebb
 ```
 
-> **Ask before you install.** AI coding agents and developers install dependencies without knowing when they will reach end of life. Ebb provides authoritative lifecycle answers before anything is added to the project.
+## An open format
+
+The [Lifecycle Format](docs/spec/README.md) has [schemas](docs/spec/schemas.md), a [declaration guide](docs/lifecycle-file.md), and a [conformance suite](docs/conformance.md). Readers support [TypeScript](docs/QUICKSTART.md), [Python](docs/python.md), and [Go](docs/go.md).
 
 [![Ebb terminal demo](https://velella.sh/ebb/demo/terminal.svg)](https://velella.sh/ebb/demo/)
 
