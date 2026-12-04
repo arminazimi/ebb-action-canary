@@ -12,6 +12,7 @@ on:
       - "cases/**"
       - "src/rule-lint.ts"
       - "tools/changed-rules.ts"
+      - "tools/rule-checks/**"
       - "tools/rule-cases.ts"
       - ".github/workflows/rules.yml"
   pull_request:
@@ -20,6 +21,7 @@ on:
       - "cases/**"
       - "src/rule-lint.ts"
       - "tools/changed-rules.ts"
+      - "tools/rule-checks/**"
       - "tools/rule-cases.ts"
       - ".github/workflows/rules.yml"
 
