@@ -8,10 +8,12 @@ import { confidenceOf } from "../../src/confidence.js";
 import { purlIdentity } from "../../src/purl.js";
 import { DEFAULT_MAX_REVIEW_AGE_DAYS, isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { type LockEntry, SOURCE_LOCK_SCHEMA } from "../check-sources.js";
+import type { AliasEntry } from "../purl-aliases-endoflife.js";
 import { readSiteRelease, type SiteReleaseInput } from "../site-data/release.js";
 import { readSiteReleaseLog } from "../site-data/releases.js";
 import { compareText, markdownText } from "../successors-audit.js";
 import { renderCoverageCard } from "./card.js";
+import { endoflifeOverlap, renderEndoflifeOverlap } from "./eoldate-overlap.js";
 import { buildGaps, gapKinds, type ProductRequest, renderGaps, type SourceHealth } from "./gaps.js";
 import { archiveWeeks, type CoverageWeek, loadWeeks, weekOf } from "./history.js";
 import { type ExpectedRuntime, loadExpectedRuntimes } from "./runtimes.js";
@@ -28,6 +30,7 @@ interface Inputs {
   freshness: Readonly<Record<string, number>>;
   sourceLock: Readonly<Record<string, Observation>>;
   requests?: readonly ProductRequest[] | undefined;
+  overlap?: ReturnType<typeof endoflifeOverlap>;
 }
 
 const countBy = (values: readonly string[]) =>
@@ -115,6 +118,7 @@ export function buildCoverage(input: Inputs) {
     totals,
     ecosystems,
     gaps,
+    ...(input.overlap ? { overlap: input.overlap } : {}),
   };
 }
 
@@ -152,6 +156,7 @@ export function renderCoverage(report: Coverage, history: readonly CoverageWeek[
         `| ${markdownText(row.ecosystem)} | ${row.components} | ${row.rules} | ${pairs(row.byEvent)} | ${row.futureDated} | ${pairs(row.byConfidence)} | ${row.medianReviewDays ?? "—"} (${row.reviewsWithDates}) | ${pairs(row.bySourceStatus)} | ${row.archivedSources} / ${row.sources} |`,
     ),
     "",
+    ...(report.overlap ? renderEndoflifeOverlap(report.overlap) : []),
     "## Recorded weekly trend",
     "",
     "| Week (UTC) | Data version | Rules | Components | Recorded gaps | Product requests |",
@@ -175,12 +180,14 @@ async function loadCoverageInputs(
   checkout: string,
   requestsFile?: string,
 ): Promise<Inputs> {
-  const [rules, log, bundle, lock, runtimes] = await Promise.all([
+  const [rules, log, bundle, lock, runtimes, aliases, products] = await Promise.all([
     readSiteRelease(input),
     readSiteReleaseLog(input),
     readFile(input.bundlePath),
     readFile(join(root, "registry/sources.lock.json")),
     loadExpectedRuntimes(),
+    readFile(join(root, "registry/aliases.json"), "utf8"),
+    readFile(join(root, "tools/coverage/expected/endoflife-products.json"), "utf8"),
   ]);
   if (sha(bundle) !== input.sha256 || !log.at(-1) || log.at(-1)!.createdAt.slice(0, 10) > asOf) {
     throw new Error("Coverage needs explicitly pinned, signed data no later than the UTC reference date.");
@@ -222,6 +229,7 @@ async function loadCoverageInputs(
     freshness,
     sourceLock: sourceLock.sources,
     requests,
+    overlap: endoflifeOverlap(JSON.parse(products), (JSON.parse(aliases) as { aliases: AliasEntry[] }).aliases, rules),
   };
 }
 

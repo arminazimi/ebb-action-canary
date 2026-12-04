@@ -55,6 +55,36 @@ Source lock SHA-256 `2e46bb766e03bc9a3233b7b1f3f347bc7d81e39a015cc33a7b2b860a4b1
 | swift | 2 | 3 | end-of-support 3 | 0 | likely 3 | 46 (3) | ok 3 | 3 / 3 |
 | terraform | 4 | 33 | deprecated 1, end-of-life 7, end-of-support 24, removed 1 | 0 | likely 33 | 39 (33) | ok 17, unknown 12 | 17 / 29 |
 
+## endoflife.date identifier overlap
+
+Ebb maps **34 of 211** endoflife.date products with a published PURL. The response was recorded on 2026-12-05.
+
+Products without a published PURL cannot be mapped. An unmapped product appears once under each PURL type it publishes.
+
+| PURL type | Unmapped products |
+| --- | ---: |
+| alpm | 1 |
+| apk | 10 |
+| brew | 10 |
+| chocolatey | 5 |
+| composer | 17 |
+| deb | 14 |
+| docker | 63 |
+| gem | 1 |
+| generic | 8 |
+| github | 127 |
+| golang | 8 |
+| hex | 1 |
+| maven | 27 |
+| npm | 23 |
+| nuget | 4 |
+| oci | 23 |
+| pypi | 4 |
+| rpm | 16 |
+| scoop | 2 |
+| swid | 1 |
+| winget | 4 |
+
 ## Recorded weekly trend
 
 | Week (UTC) | Data version | Rules | Components | Recorded gaps | Product requests |
