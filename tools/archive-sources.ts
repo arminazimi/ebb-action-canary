@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -168,8 +168,9 @@ export async function backfillArchiveUrls(options: BackfillOptions = {}) {
     }
   }
   if (!options.dryRun) {
-    for (const file of updated) await writeFile(file.path, `${JSON.stringify(file.registry, null, 2)}\n`);
-    if (updatedLock.size) await writeFile(lockPath, `${JSON.stringify(lock, null, 2)}\n`);
+    // Save the verified lock first so an interrupted run can reuse its captures on retry.
+    if (updatedLock.size) await writeRegistryDocument(lockPath, lock);
+    for (const file of updated) await writeRegistryDocument(file.path, file.registry);
   }
   return {
     updatedRegistries: updated.size,
@@ -178,6 +179,16 @@ export async function backfillArchiveUrls(options: BackfillOptions = {}) {
     failures: Object.fromEntries(failures),
     capturesOver30Days: Object.fromEntries(distant),
   };
+}
+
+async function writeRegistryDocument(path: string, value: unknown): Promise<void> {
+  const temporary = `${path}.${process.pid}.tmp`;
+  try {
+    await writeFile(temporary, `${JSON.stringify(value, null, 2)}\n`);
+    await rename(temporary, path);
+  } finally {
+    await rm(temporary, { force: true });
+  }
 }
 
 export function formatArchiveCoverageMarkdown(report: ArchiveCoverage): string {
