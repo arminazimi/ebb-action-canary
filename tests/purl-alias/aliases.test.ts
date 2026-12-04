@@ -29,6 +29,18 @@ test("published aliases match the current audit and compiled resolver", async ()
   assert.deepEqual(mappings, [...createCanonicalAliases()]);
   assert.equal(new Set(document.aliases.map(({ purl }) => purl)).size, document.aliases.length);
   assert.equal(new Set(mappings.map(([canonical]) => canonical)).size, mappings.length);
+  const vectors = (await readJson("conformance/vectors/aliases.json")) as { id: string }[];
+  // These vectors exercise docs/identifiers.md#endoflifedate-product-mappings.
+  assert.deepEqual(
+    vectors.filter(({ id }) => id.startsWith("eoldate-")).map(({ id }) => id),
+    [
+      "eoldate-published-purl-exact",
+      "eoldate-published-purl-case",
+      "eoldate-published-purl-decoration",
+      "eoldate-ambiguous-purl-unmapped",
+      "eoldate-name-only-unmapped",
+    ],
+  );
   const stored = new Set(rules.map(({ purl }) => purl));
   for (const { purl, checkedAt, canonical } of document.aliases) {
     assert.ok(stored.has(purl));
@@ -42,7 +54,7 @@ test("published aliases match the current audit and compiled resolver", async ()
   assert.equal(validate({ ...document, aliases: [{ ...first, deadline: "2099-01-01" }] }), false);
 });
 
-test("endoflife.date collects only exact unambiguous product identifiers and omits lifecycle data", async () => {
+test("endoflife.date collects only unambiguous PURL identities and omits lifecycle data", async () => {
   const fixture = {
     result: [
       {
