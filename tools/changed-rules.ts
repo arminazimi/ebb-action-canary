@@ -9,14 +9,22 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { isCalendarSequence, REGISTRY_V2_SCHEMA_VERSION } from "../src/registry.js";
+import {
+  isCalendarSequence,
+  REGISTRY_V2_SCHEMA_VERSION,
+} from "../src/registry.js";
 import { lintRuleFiles, renderRuleLintText } from "../src/rule-lint.js";
 import type { RuleLintIssue, RuleLintResult } from "../src/rule-lint.js";
 import { checkCases, renderCaseFailure } from "./rule-cases.js";
 import type { RuleCaseResult } from "./rule-cases.js";
+import { runRuleChecks } from "./rule-checks/index.js";
+import type { RuleChange, RuleDocument } from "./rule-checks/index.js";
 
 /** Generated files that live beside the rule registries but are not rule registries. */
-const GENERATED_REGISTRY_FILES = new Set(["registry/sources.lock.json", "registry/github-actions-shas.json"]);
+const GENERATED_REGISTRY_FILES = new Set([
+  "registry/sources.lock.json",
+  "registry/github-actions-shas.json",
+]);
 
 /** The `base` of a run that checks every registry and every case. */
 const ALL = "(all)";
@@ -57,7 +65,9 @@ function isRecord(value: unknown): value is UnknownRecord {
 function stable(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(stable).join(",")}]`;
   if (isRecord(value)) {
-    const entries = Object.entries(value).sort(([left], [right]) => left.localeCompare(right));
+    const entries = Object.entries(value).sort(([left], [right]) =>
+      left.localeCompare(right),
+    );
     return `{${entries.map(([key, item]) => `${JSON.stringify(key)}:${stable(item)}`).join(",")}}`;
   }
   return JSON.stringify(value);
@@ -77,21 +87,32 @@ function parseRegistry(text: string): RegistryText | undefined {
     return undefined;
   }
   if (!isRecord(parsed)) return { schemaVersion: undefined, rules: undefined };
-  return { schemaVersion: parsed.schemaVersion, rules: Array.isArray(parsed.rules) ? parsed.rules : undefined };
+  return {
+    schemaVersion: parsed.schemaVersion,
+    rules: Array.isArray(parsed.rules) ? parsed.rules : undefined,
+  };
 }
 
-function isRuleRegistry(parsed: RegistryText | undefined): parsed is RegistryText & { rules: unknown[] } {
-  return parsed !== undefined && parsed.schemaVersion === REGISTRY_V2_SCHEMA_VERSION && parsed.rules !== undefined;
+function isRuleRegistry(
+  parsed: RegistryText | undefined,
+): parsed is RegistryText & { rules: unknown[] } {
+  return (
+    parsed !== undefined &&
+    parsed.schemaVersion === REGISTRY_V2_SCHEMA_VERSION &&
+    parsed.rules !== undefined
+  );
 }
 
-function ruleFingerprints(text: string): Map<string, string> {
-  const fingerprints = new Map<string, string>();
-  const parsed = parseRegistry(text);
-  if (!isRuleRegistry(parsed)) return fingerprints;
+function ruleDocuments(
+  parsed: RegistryText | undefined,
+): Map<string, RuleDocument> {
+  const documents = new Map<string, RuleDocument>();
+  if (!isRuleRegistry(parsed)) return documents;
   for (const rule of parsed.rules) {
-    if (isRecord(rule) && typeof rule.id === "string") fingerprints.set(rule.id, fingerprint(rule));
+    if (isRecord(rule) && typeof rule.id === "string")
+      documents.set(rule.id, rule as RuleDocument);
   }
-  return fingerprints;
+  return documents;
 }
 
 /**
@@ -104,7 +125,11 @@ function fingerprint(rule: UnknownRecord): string {
   return stable({
     ...rule,
     sources: sources.map((source) =>
-      isRecord(source) ? Object.fromEntries(Object.entries(source).filter(([key]) => key !== "accessedAt")) : source,
+      isRecord(source)
+        ? Object.fromEntries(
+            Object.entries(source).filter(([key]) => key !== "accessedAt"),
+          )
+        : source,
     ),
   });
 }
@@ -115,7 +140,11 @@ export function classifyChangedPaths(paths: readonly string[]): ChangedPaths {
   let cases = false;
   for (const path of paths) {
     const normalized = path.replaceAll("\\", "/");
-    if (/^registry\/[^/]+\.json$/.test(normalized) && !GENERATED_REGISTRY_FILES.has(normalized)) files.add(normalized);
+    if (
+      /^registry\/[^/]+\.json$/.test(normalized) &&
+      !GENERATED_REGISTRY_FILES.has(normalized)
+    )
+      files.add(normalized);
     if (/^cases\/[^/]+\.json$/.test(normalized)) cases = true;
   }
   return { files: [...files].sort(), cases };
@@ -125,18 +154,35 @@ export function classifyChangedPaths(paths: readonly string[]): ChangedPaths {
  * Rule ids added or changed between two versions of one registry file, sorted. A deleted rule is not
  * returned: there is nothing left to lint or test. An unreadable new file yields no ids; lint reports it.
  */
-export function changedRuleIds(beforeText: string | undefined, afterText: string): string[] {
-  const before = beforeText === undefined ? new Map<string, string>() : ruleFingerprints(beforeText);
-  const after = ruleFingerprints(afterText);
-  if (after.size === 0) return [];
-  const changed: string[] = [];
-  for (const [id, fingerprint] of after) if (before.get(id) !== fingerprint) changed.push(id);
-  return changed.sort((left, right) => left.localeCompare(right));
+export function changedRuleIds(
+  beforeText: string | undefined,
+  afterText: string,
+): string[] {
+  return changedDocuments(beforeText, parseRegistry(afterText))
+    .map(({ rule }) => rule.id)
+    .sort((left, right) => left.localeCompare(right));
+}
+
+function changedDocuments(
+  beforeText: string | undefined,
+  after: RegistryText | undefined,
+): Array<Pick<RuleChange, "rule" | "before">> {
+  const previous = ruleDocuments(
+    beforeText === undefined ? undefined : parseRegistry(beforeText),
+  );
+  return [...ruleDocuments(after).values()].flatMap((rule) => {
+    const before = previous.get(rule.id);
+    if (before !== undefined && fingerprint(before) === fingerprint(rule))
+      return [];
+    return [{ rule, before }];
+  });
 }
 
 function sequence(rule: UnknownRecord): number {
   const metadata = rule["x-ical"];
-  return isRecord(metadata) && isCalendarSequence(metadata.sequence) ? metadata.sequence : 0;
+  return isRecord(metadata) && isCalendarSequence(metadata.sequence)
+    ? metadata.sequence
+    : 0;
 }
 
 function calendarRevisionIssues(
@@ -147,7 +193,9 @@ function calendarRevisionIssues(
   const previous = before === undefined ? undefined : parseRegistry(before);
   if (!isRuleRegistry(previous)) return [];
 
-  const byId = new Map(previous.rules.filter(isRecord).map((rule) => [rule.id, rule]));
+  const byId = new Map(
+    previous.rules.filter(isRecord).map((rule) => [rule.id, rule]),
+  );
   const issues: RuleLintIssue[] = [];
   for (const rule of after.rules) {
     if (!isRecord(rule) || typeof rule.id !== "string") continue;
@@ -157,13 +205,16 @@ function calendarRevisionIssues(
     const prior = sequence(old);
     if (
       current < prior ||
-      (rule.deadline !== old.deadline && (old.deadline !== undefined || prior > 0) && current === prior)
+      (rule.deadline !== old.deadline &&
+        (old.deadline !== undefined || prior > 0) &&
+        current === prior)
     ) {
       issues.push({
         file,
         line: 1,
         ruleId: rule.id,
-        message: "calendar sequence must increase when an existing deadline changes",
+        message:
+          "calendar sequence must increase when an existing deadline changes",
         hint: `Set x-ical.sequence to an integer greater than ${prior}.`,
       });
     }
@@ -173,13 +224,17 @@ function calendarRevisionIssues(
 
 /** Paths changed between the merge base of `base` and `HEAD`, relative to the repository root and with `/`. */
 export function changedPaths(base: string, root = process.cwd()): string[] {
-  const output = execFileSync("git", ["diff", "--name-only", "-z", `${base}...HEAD`, "--"], {
-    cwd: root,
-    encoding: "utf8",
-    maxBuffer: 16 * 1024 * 1024,
-    stdio: ["ignore", "pipe", "pipe"],
-    windowsHide: true,
-  });
+  const output = execFileSync(
+    "git",
+    ["diff", "--name-only", "-z", `${base}...HEAD`, "--"],
+    {
+      cwd: root,
+      encoding: "utf8",
+      maxBuffer: 16 * 1024 * 1024,
+      stdio: ["ignore", "pipe", "pipe"],
+      windowsHide: true,
+    },
+  );
   return output
     .split("\0")
     .filter((path) => path !== "")
@@ -187,7 +242,11 @@ export function changedPaths(base: string, root = process.cwd()): string[] {
 }
 
 /** The base version of a changed file. A file added in the diff has none, so every head rule counts as new. */
-function baseText(base: string, path: string, root: string): string | undefined {
+function baseText(
+  base: string,
+  path: string,
+  root: string,
+): string | undefined {
   try {
     return execFileSync("git", ["show", `${base}:${path}`], {
       cwd: root,
@@ -201,7 +260,9 @@ function baseText(base: string, path: string, root: string): string | undefined 
   }
 }
 
-export async function runChangedRules(options: ChangedRulesOptions): Promise<ChangedRulesResult> {
+export async function runChangedRules(
+  options: ChangedRulesOptions,
+): Promise<ChangedRulesResult> {
   const root = options.root ?? process.cwd();
   const base = options.base;
   const { files: candidates, cases: casesChanged } =
@@ -209,7 +270,10 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
       ? {
           files: (await readdir(join(root, "registry")))
             .map((name) => `registry/${name}`)
-            .filter((path) => path.endsWith(".json") && !GENERATED_REGISTRY_FILES.has(path))
+            .filter(
+              (path) =>
+                path.endsWith(".json") && !GENERATED_REGISTRY_FILES.has(path),
+            )
             .sort(),
           cases: true,
         }
@@ -218,29 +282,53 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
   const files: string[] = [];
   const revisions: RuleLintIssue[] = [];
   const changed = new Set<string>();
+  const checks: RuleChange[] = [];
   for (const path of candidates) {
     if (!existsSync(join(root, path))) continue; // A deleted registry file has no rules left to check.
     const head = await readFile(join(root, path), "utf8");
     const parsed = parseRegistry(head);
     if (parsed !== undefined && !isRuleRegistry(parsed)) continue; // Locks and other generated files.
     files.push(path);
-    if (base !== undefined && isRuleRegistry(parsed)) {
+    if (!isRuleRegistry(parsed)) continue;
+    if (base === undefined) {
+      for (const rule of ruleDocuments(parsed).values())
+        checks.push({ file: path, rule, before: rule });
+    } else {
       const before = baseText(base, path, root);
-      for (const id of changedRuleIds(before, head)) changed.add(id);
+      for (const change of changedDocuments(before, parsed)) {
+        changed.add(change.rule.id);
+        checks.push({ file: path, ...change });
+      }
       revisions.push(...calendarRevisionIssues(before, parsed, path));
     }
   }
 
   const rules = [...changed].sort((left, right) => left.localeCompare(right));
   const lint = await lintRuleFiles(files.map((path) => join(root, path)));
-  lint.issues.push(...revisions);
+  const ruleChecks = await runRuleChecks(checks);
+  lint.issues.push(...revisions, ...ruleChecks.issues);
+  lint.warnings.push(...ruleChecks.warnings);
   if (base !== undefined)
-    lint.warnings = lint.warnings.filter(({ ruleId }) => ruleId !== undefined && changed.has(ruleId));
-  const cases = await checkCases(root, base === undefined || casesChanged ? undefined : changed);
+    lint.warnings = lint.warnings.filter(
+      ({ ruleId }) => ruleId !== undefined && changed.has(ruleId),
+    );
+  const cases = await checkCases(
+    root,
+    base === undefined || casesChanged ? undefined : changed,
+  );
   const passed = lint.issues.length === 0 && cases.failures.length === 0;
-  const result: ChangedRulesResult = { base: base ?? ALL, files, rules, lint, cases, passed };
+  const result: ChangedRulesResult = {
+    base: base ?? ALL,
+    files,
+    rules,
+    lint,
+    cases,
+    passed,
+  };
   if (options.summaryPath !== undefined)
-    await writeFile(options.summaryPath, renderChangedRulesSummary(result), { flag: "a" });
+    await writeFile(options.summaryPath, renderChangedRulesSummary(result), {
+      flag: "a",
+    });
   return result;
 }
 
@@ -262,33 +350,53 @@ export function renderChangedRulesSummary(result: ChangedRulesResult): string {
   if (result.rules.length > 0) {
     lines.push("| Rule | Lint |", "| --- | --- |");
     for (const ruleId of result.rules) {
-      const lintFailed = result.lint.issues.some((issue) => issue.ruleId === ruleId);
+      const lintFailed = result.lint.issues.some(
+        (issue) => issue.ruleId === ruleId,
+      );
       lines.push(`| \`${ruleId}\` | ${lintFailed ? "**fail**" : "pass"} |`);
     }
     lines.push("");
   }
   lines.push(result.passed ? "Everything passed." : "Some checks failed.", "");
   if (result.lint.issues.length > 0) {
-    lines.push("#### Lint problems", "", "```text", renderRuleLintText(result.lint), "```", "");
+    lines.push(
+      "#### Lint problems",
+      "",
+      "```text",
+      renderRuleLintText(result.lint),
+      "```",
+      "",
+    );
   }
   if (result.lint.warnings.length > 0) {
     lines.push(
       "#### Lint warnings",
       "",
       "```text",
-      ...result.lint.warnings.map(({ file, line, message, hint }) => `${file}:${line}: ${message}\n  hint: ${hint}`),
+      ...result.lint.warnings.map(
+        ({ file, line, message, hint }) =>
+          `${file}:${line}: ${message}\n  hint: ${hint}`,
+      ),
       "```",
       "",
     );
   }
   if (result.cases.failures.length > 0) {
-    lines.push("#### Case problems", "", "```text", ...result.cases.failures.map(renderCaseFailure), "```", "");
+    lines.push(
+      "#### Case problems",
+      "",
+      "```text",
+      ...result.cases.failures.map(renderCaseFailure),
+      "```",
+      "",
+    );
   }
   return lines.join("\n");
 }
 
 export function renderChangedRulesText(result: ChangedRulesResult): string {
-  if (result.files.length === 0 && result.cases.checked === 0) return "No rule changed in this pull request.";
+  if (result.files.length === 0 && result.cases.checked === 0)
+    return "No rule changed in this pull request.";
   const lines =
     result.base === ALL
       ? []
@@ -297,8 +405,11 @@ export function renderChangedRulesText(result: ChangedRulesResult): string {
           `Changed rules: ${result.rules.length === 0 ? "none" : result.rules.join(", ")}`,
         ];
   if (result.files.length > 0) lines.push(renderRuleLintText(result.lint));
-  lines.push(`Checked ${plural(result.cases.checked, "case")}, ${result.cases.failures.length} failed.`);
-  for (const failure of result.cases.failures) lines.push(renderCaseFailure(failure));
+  lines.push(
+    `Checked ${plural(result.cases.checked, "case")}, ${result.cases.failures.length} failed.`,
+  );
+  for (const failure of result.cases.failures)
+    lines.push(renderCaseFailure(failure));
   return lines.join("\n");
 }
 
@@ -306,7 +417,8 @@ export function renderChangedRulesText(result: ChangedRulesResult): string {
 export function failedNames(result: ChangedRulesResult): string[] {
   const names = new Set<string>();
   for (const issue of result.lint.issues) names.add(issue.ruleId ?? issue.file);
-  for (const failure of result.cases.failures) names.add(`${failure.case.purl}@${failure.case.version}`);
+  for (const failure of result.cases.failures)
+    names.add(`${failure.case.purl}@${failure.case.version}`);
   return [...names].sort((left, right) => left.localeCompare(right));
 }
 
@@ -319,14 +431,19 @@ export async function main(argv: readonly string[]): Promise<number> {
       all = true;
       continue;
     }
-    if (!["--base", "--summary"].includes(argument)) throw new Error(`Unknown argument "${argument}".`);
+    if (!["--base", "--summary"].includes(argument))
+      throw new Error(`Unknown argument "${argument}".`);
     const value = argv[index + 1];
-    if (value === undefined || value.startsWith("--")) throw new Error(`${argument} needs a value.`);
+    if (value === undefined || value.startsWith("--"))
+      throw new Error(`${argument} needs a value.`);
     options.set(argument, value);
     index += 1;
   }
   const base = options.get("--base");
-  if ((base === undefined) === !all) throw new Error("Usage: changed-rules (--base <ref> | --all) [--summary <file>]");
+  if ((base === undefined) === !all)
+    throw new Error(
+      "Usage: changed-rules (--base <ref> | --all) [--summary <file>]",
+    );
 
   const summary = options.get("--summary");
   const changedOptions: ChangedRulesOptions = {};
@@ -334,11 +451,17 @@ export async function main(argv: readonly string[]): Promise<number> {
   if (summary !== undefined) changedOptions.summaryPath = summary;
   const result = await runChangedRules(changedOptions);
   process.stdout.write(`${renderChangedRulesText(result)}\n`);
-  if (!result.passed) process.stderr.write(`Rule changes failed: ${failedNames(result).join(", ")}\n`);
+  if (!result.passed)
+    process.stderr.write(
+      `Rule changes failed: ${failedNames(result).join(", ")}\n`,
+    );
   return result.passed ? 0 : 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (error: unknown) => {
