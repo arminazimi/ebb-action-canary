@@ -369,7 +369,9 @@
         {
           "title": "Meet Google Play's target API level requirement",
           "url": "https://developer.android.com/google/play/requirements/target-sdk",
-          "accessedAt": "2026-11-28"
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261201183542/https://developer.android.com/google/play/requirements/target-sdk",
+          "archivedAt": "2026-12-01"
         }
       ],
       "provenance": {
