@@ -1,6 +1,6 @@
 # Ebb GitHub Action
 
-The official GitHub Action for **Ebb**, the open almanac of software end-of-life.
+The official GitHub Action for **Ebb**, the open almanac of software end-of-life. Tagged runs use the matching `@velella/ebb` release from npm and require Node.js 22 or later. A local `uses: ./` workflow builds Ebb before invoking the Action.
 
 Integrate continuous lifecycle checks directly into your GitHub Actions workflows to catch deprecated packages, scheduled end-of-life runtimes, and removed components before they break production.
 
@@ -66,7 +66,7 @@ local JSON SBOM, writes a separate file and adds counts to the job summary.
 
 ```yaml
 - name: Enrich the SBOM
-  uses: velella-sh/ebb@v0.2.2
+  uses: velella-sh/ebb@v0
   with:
     sbom: bom.json
     sbom-output: bom.enriched.json

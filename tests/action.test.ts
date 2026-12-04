@@ -73,6 +73,14 @@ describe("GitHub Action (action/main.js)", () => {
     assert.ok(mock.stderr.includes("Either 'purls' or 'file' input must be provided"));
   });
 
+  it("rejects a release or major tag that does not match the Action package", () => {
+    for (const ref of ["v999.0.0", "v999"]) {
+      const mock = createMockIo();
+      assert.equal(runAction({ EBB_ACTION_REF: ref, INPUT_PURLS: "pkg:npm/request@2.88.2" }, mock.io), 2);
+      assert.match(mock.stderr, /does not match @velella\/ebb@/);
+    }
+  });
+
   it("passes cleanly on supported packages and writes summary", () => {
     const summaryPath = resolve(tmpdir(), `summary-${Date.now()}-${Math.random().toString(36).slice(2)}.md`);
     const mock = createMockIo();

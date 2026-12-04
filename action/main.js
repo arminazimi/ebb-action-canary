@@ -6,7 +6,7 @@
  * writes Markdown job summary to GITHUB_STEP_SUMMARY, and enforces fail-on threshold.
  */
 
-import { appendFileSync, existsSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -51,8 +51,30 @@ function writeSummary(summaryFile, text) {
   }
 }
 
-function runSbom(cliPath, file, output, env, io) {
-  const result = spawnSync(process.execPath, [cliPath, "sbom", "enrich", "--out", output, "--", file], {
+function cliCommand(ref) {
+  const builtCli = resolve(rootDir, "dist/src/cli.js");
+  if (!ref) {
+    if (!existsSync(builtCli)) {
+      throw new Error("The local Ebb Action needs a build. Run npm ci and npm run build before uses: ./.");
+    }
+    return [process.execPath, builtCli];
+  }
+
+  const { version } = JSON.parse(readFileSync(resolve(rootDir, "package.json"), "utf8"));
+  const exactTag = /^v\d+\.\d+\.\d+(?:[-+].+)?$/u.test(ref);
+  const majorTag = /^v\d+$/u.test(ref);
+  if ((exactTag && ref !== `v${version}`) || (majorTag && ref !== `v${version.split(".")[0]}`)) {
+    throw new Error(`Action tag ${ref} does not match @velella/ebb@${version}. Use the matching released tag.`);
+  }
+  return ["npm", "exec", "--yes", "--ignore-scripts", `--package=@velella/ebb@${version}`, "--", "ebb"];
+}
+
+function runCli([command, ...prefix], args, options) {
+  return spawnSync(command, [...prefix, ...args], { timeout: 120_000, ...options });
+}
+
+function runSbom(cli, file, output, env, io) {
+  const result = runCli(cli, ["sbom", "enrich", "--out", output, "--", file], {
     encoding: "utf8",
     env,
     maxBuffer: 16 * 1024 * 1024,
@@ -86,10 +108,12 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   const noHint = env.INPUT_NO_HINT === "true" || env.INPUT_NO_HINT === "1";
   const summaryFile = env.GITHUB_STEP_SUMMARY;
 
-  // Determine CLI entrypoint
-  let cliPath = resolve(rootDir, "dist/src/cli.js");
-  if (!existsSync(cliPath)) {
-    cliPath = resolve(rootDir, "src/cli.ts");
+  let cli;
+  try {
+    cli = cliCommand(env.EBB_ACTION_REF);
+  } catch (error) {
+    io.stderr.write(`Error: ${error.message}\n`);
+    return 2;
   }
 
   if (sbom) {
@@ -97,7 +121,7 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
       io.stderr.write("Error: Use 'sbom' separately from 'purls' or 'file'.\n");
       return 2;
     }
-    return runSbom(cliPath, sbom, sbomOutput || "ebb-enriched-sbom.json", env, io);
+    return runSbom(cli, sbom, sbomOutput || "ebb-enriched-sbom.json", env, io);
   }
   if (sbomOutput) {
     io.stderr.write("Error: 'sbom-output' requires 'sbom'.\n");
@@ -118,11 +142,11 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   }
 
   // 1. Run CLI for JSON output
-  const jsonArgs = [cliPath, "check-all", targetFile, "--json"];
+  const jsonArgs = ["check-all", targetFile, "--json"];
   if (asOf) jsonArgs.push("--as-of", asOf);
   if (noHint) jsonArgs.push("--no-hint");
 
-  const jsonProc = spawnSync(process.execPath, jsonArgs, {
+  const jsonProc = runCli(cli, jsonArgs, {
     encoding: "utf8",
     env: { ...env, NO_COLOR: "1" },
   });
@@ -141,11 +165,11 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   }
 
   // 2. Run CLI for Markdown output (Job Summary)
-  const mdArgs = [cliPath, "check-all", targetFile, "--format", "markdown"];
+  const mdArgs = ["check-all", targetFile, "--format", "markdown"];
   if (asOf) mdArgs.push("--as-of", asOf);
   if (noHint) mdArgs.push("--no-hint");
 
-  const mdProc = spawnSync(process.execPath, mdArgs, {
+  const mdProc = runCli(cli, mdArgs, {
     encoding: "utf8",
     env: { ...env, NO_COLOR: "1" },
   });

@@ -48,6 +48,7 @@ runs:
         INPUT_AS_OF: ${{ inputs.as-of }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_NO_HINT: ${{ inputs.no-hint }}
+        EBB_ACTION_REF: ${{ github.action_ref }}
         ACTION_PATH: ${{ github.action_path }}
       run: |
         node "${ACTION_PATH}/action/main.js"

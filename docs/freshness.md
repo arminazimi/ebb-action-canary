@@ -77,13 +77,13 @@ To ensure CI pipelines and automated scans always evaluate packages against fres
 
 ### 1. In GitHub Actions (`velella-sh/ebb`)
 
-The official GitHub Action automatically runs with bundled or cached data. To update data prior to batch evaluation, run an update step:
+The GitHub Action uses bundled data or a verified bundle cached in the job. To refresh the data, run `ebb update` before the Action step.
 
 ```yaml
 - name: Run Ebb Lifecycle Check
-  uses: velella-sh/ebb@v0.4.0
+  uses: velella-sh/ebb@v0
   with:
-    file: package.json
+    file: bom.json
     fail-on: deprecated
 ```
 
