@@ -1,0 +1,19 @@
+name: Tagged Action proof
+on:
+  push:
+    branches: [codex/1248-tag-proof]
+permissions:
+  contents: read
+jobs:
+  verify-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record environment
+        run: |
+          test -z "$(ls -A)"
+          node --version
+      - name: Use the tagged Action without checkout
+        uses: arminazimi/ebb-action-canary@action-1248-v0.2.1
+        with:
+          purls: pkg:npm/request@2.88.2
+          fail-on: none
