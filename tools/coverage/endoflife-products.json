@@ -3928,10 +3928,6 @@
         },
         {
           "type": "purl",
-          "id": "pkg:docker/library/node"
-        },
-        {
-          "type": "purl",
           "id": "pkg:docker/cimg/node"
         },
         {
