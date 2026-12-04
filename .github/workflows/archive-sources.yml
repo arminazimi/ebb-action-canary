@@ -1,6 +1,8 @@
 name: Weekly source archives
 
 on:
+  push:
+    branches: [codex/1247-archive-fixture]
   schedule:
     - cron: "41 5 * * 2"
   workflow_dispatch:
@@ -18,8 +20,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  register:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'The archive fixture workflow is registered for manual dispatch.'
+
   archive:
-    if: github.ref_type == 'branch'
+    if: github.ref_type == 'branch' && github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
