@@ -12,9 +12,7 @@ export interface RuleChange {
   before: RuleDocument | undefined;
 }
 
-export type RuleCheckResult = Partial<
-  Pick<RuleLintResult, "issues" | "warnings">
->;
+export type RuleCheckResult = Partial<Pick<RuleLintResult, "issues" | "warnings">>;
 
 // Add a check by placing one file here with a default export of this type. Checks run offline and receive
 // unvalidated JSON so malformed fields elsewhere in a rule do not stop the rest of the lint output.
@@ -25,21 +23,14 @@ export async function runRuleChecks(
   directory = fileURLToPath(new URL(".", import.meta.url)),
 ): Promise<Required<RuleCheckResult>> {
   const result: Required<RuleCheckResult> = { issues: [], warnings: [] };
-  for (const entry of (await readdir(directory, { withFileTypes: true })).sort(
-    (a, b) => a.name.localeCompare(b.name),
+  for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) =>
+    a.name.localeCompare(b.name),
   )) {
-    if (
-      !entry.isFile() ||
-      !/^(?!index\.)[^.]+\.(?:[cm]?js|ts)$/.test(entry.name)
-    )
-      continue;
-    const { default: check } = (await import(
-      pathToFileURL(resolve(directory, entry.name)).href
-    )) as { default: RuleCheck };
-    if (typeof check !== "function")
-      throw new Error(
-        `Rule check ${entry.name} must export a default function.`,
-      );
+    if (!entry.isFile() || !/^(?!index\.)[^.]+\.(?:[cm]?js|ts)$/.test(entry.name)) continue;
+    const { default: check } = (await import(pathToFileURL(resolve(directory, entry.name)).href)) as {
+      default: RuleCheck;
+    };
+    if (typeof check !== "function") throw new Error(`Rule check ${entry.name} must export a default function.`);
     for (const change of changes) {
       const { issues = [], warnings = [] } = check(change);
       result.issues.push(...issues);

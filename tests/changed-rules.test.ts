@@ -17,11 +17,7 @@ import {
 
 const RULE_ID = "npm.package.request.deprecated";
 
-function registryText(
-  summary = "The package is deprecated.",
-  deadline?: string,
-  sequence?: number,
-): string {
+function registryText(summary = "The package is deprecated.", deadline?: string, sequence?: number): string {
   return `${JSON.stringify(
     {
       schemaVersion: "ebb.registry.v2",
@@ -85,15 +81,7 @@ const REORDERED = `{
 function git(root: string, ...args: string[]): string {
   return execFileSync(
     "git",
-    [
-      "-c",
-      "user.name=Test",
-      "-c",
-      "user.email=test@example.com",
-      "-c",
-      "commit.gpgsign=false",
-      ...args,
-    ],
+    ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...args],
     { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
   );
 }
@@ -133,10 +121,7 @@ test("changing a published deadline requires a higher calendar sequence", async 
     await commit(root, "move deadline earlier");
     const rejected = await runChangedRules({ root, base });
     assert.equal(rejected.passed, false);
-    assert.match(
-      rejected.lint.issues[0]?.message ?? "",
-      /calendar sequence must increase/,
-    );
+    assert.match(rejected.lint.issues[0]?.message ?? "", /calendar sequence must increase/);
 
     await writeFile(file, registryText(undefined, "2026-05-01", 1));
     await commit(root, "increment sequence");
@@ -165,9 +150,7 @@ test("changed paths select registry files and case files and ignore everything e
 
 test("a new, changed, or reordered rule is reported; an unchanged or deleted one is not", () => {
   assert.deepEqual(changedRuleIds(undefined, registryText()), [RULE_ID]);
-  assert.deepEqual(changedRuleIds(registryText(), registryText("Changed.")), [
-    RULE_ID,
-  ]);
+  assert.deepEqual(changedRuleIds(registryText(), registryText("Changed.")), [RULE_ID]);
   assert.deepEqual(changedRuleIds(registryText(), REORDERED), []);
   assert.deepEqual(changedRuleIds(registryText(), registryText()), []);
   assert.deepEqual(
@@ -184,10 +167,7 @@ test("a new, changed, or reordered rule is reported; an unchanged or deleted one
 });
 
 test("refreshing a source access date is not a rule change", () => {
-  const refreshed = registryText().replace(
-    '"accessedAt": "2026-01-01"',
-    '"accessedAt": "2026-06-01"',
-  );
+  const refreshed = registryText().replace('"accessedAt": "2026-01-01"', '"accessedAt": "2026-06-01"');
   assert.notEqual(refreshed, registryText());
   assert.deepEqual(changedRuleIds(registryText(), refreshed), []);
 });
@@ -195,10 +175,7 @@ test("refreshing a source access date is not a rule change", () => {
 test("a changed rule is linted, its cases are checked, and it is named in the summary", async () => {
   const { root, base } = await repository();
   try {
-    await writeFile(
-      join(root, "registry", "npm.json"),
-      registryText("Changed summary."),
-    );
+    await writeFile(join(root, "registry", "npm.json"), registryText("Changed summary."));
     await commit(root, "change");
     const result = await runChangedRules({ base, root });
     assert.equal(result.passed, true);
@@ -206,10 +183,7 @@ test("a changed rule is linted, its cases are checked, and it is named in the su
     assert.deepEqual(result.rules, [RULE_ID]);
     assert.equal(result.cases.checked, 1);
     const summary = renderChangedRulesSummary(result);
-    assert.match(
-      summary,
-      new RegExp(`\\| \`${RULE_ID.replaceAll(".", "\\.")}\` \\| pass \\|`),
-    );
+    assert.match(summary, new RegExp(`\\| \`${RULE_ID.replaceAll(".", "\\.")}\` \\| pass \\|`));
     assert.match(summary, /checked 1 case\./);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -220,13 +194,7 @@ test("the rules workflow reports a changed rule's successor warning without fail
   const { root, base } = await repository();
   try {
     const file = join(root, "registry", "npm.json");
-    await writeFile(
-      file,
-      registryText().replace(
-        "Native fetch",
-        "npm install another-request-client",
-      ),
-    );
+    await writeFile(file, registryText().replace("Native fetch", "npm install another-request-client"));
     await commit(root, "name a successor");
     const result = await runChangedRules({ base, root });
     assert.equal(result.passed, true);
@@ -235,10 +203,7 @@ test("the rules workflow reports a changed rule's successor warning without fail
       [RULE_ID],
     );
     assert.match(renderChangedRulesSummary(result), /#### Lint warnings/);
-    assert.match(
-      renderChangedRulesSummary(result),
-      /no structured replacements/,
-    );
+    assert.match(renderChangedRulesSummary(result), /no structured replacements/);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -247,10 +212,7 @@ test("the rules workflow reports a changed rule's successor warning without fail
 test("a rule change that breaks a case fails and names the case", async () => {
   const { root, base } = await repository();
   try {
-    await writeFile(
-      join(root, "registry", "npm.json"),
-      registryText().replace("vers:npm/*", "vers:npm/<2.0.0"),
-    );
+    await writeFile(join(root, "registry", "npm.json"), registryText().replace("vers:npm/*", "vers:npm/<2.0.0"));
     await commit(root, "narrow");
     const result = await runChangedRules({ base, root });
     assert.equal(result.passed, false);
@@ -302,14 +264,8 @@ test("a pull request that touches no rule reports that nothing changed", async (
     await commit(root, "docs");
     const result = await runChangedRules({ base, root });
     assert.equal(result.passed, true);
-    assert.equal(
-      renderChangedRulesText(result),
-      "No rule changed in this pull request.",
-    );
-    assert.match(
-      renderChangedRulesSummary(result),
-      /No rule changed in this pull request\./,
-    );
+    assert.equal(renderChangedRulesText(result), "No rule changed in this pull request.");
+    assert.match(renderChangedRulesSummary(result), /No rule changed in this pull request\./);
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -318,18 +274,12 @@ test("a pull request that touches no rule reports that nothing changed", async (
 test("--base checks new sources while --all treats all rules as unchanged", async () => {
   const { root, base } = await repository();
   try {
-    const added = registryText().replace(
-      "https://example.com/request",
-      "https://example.com/other",
-    );
+    const added = registryText().replace("https://example.com/request", "https://example.com/other");
     await writeFile(join(root, "registry", "npm.json"), added);
     await commit(root, "change source URL");
     const result = await runChangedRules({ root, base });
     assert.equal(result.passed, false);
-    assert.match(
-      renderChangedRulesText(result),
-      /New source .* needs a real archiveUrl and archivedAt/,
-    );
+    assert.match(renderChangedRulesText(result), /New source .* needs a real archiveUrl and archivedAt/);
     assert.equal((await runChangedRules({ root })).passed, true);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -351,28 +301,16 @@ test("--all lints every registry and checks every case", async () => {
 test("the command exits 1, names the case, and writes the summary when a case breaks", async () => {
   const { root, base } = await repository();
   try {
-    await writeFile(
-      join(root, "registry", "npm.json"),
-      registryText().replace("vers:npm/*", "vers:npm/<2.0.0"),
-    );
+    await writeFile(join(root, "registry", "npm.json"), registryText().replace("vers:npm/*", "vers:npm/<2.0.0"));
     await commit(root, "narrow");
     const summary = join(root, "summary.md");
     const child = spawnSync(
       process.execPath,
-      [
-        resolve("dist/tools/changed-rules.js"),
-        "--base",
-        base,
-        "--summary",
-        summary,
-      ],
+      [resolve("dist/tools/changed-rules.js"), "--base", base, "--summary", summary],
       { cwd: root, encoding: "utf8" },
     );
     assert.equal(child.status, 1, child.stderr);
-    assert.match(
-      child.stderr,
-      /Rule changes failed: pkg:npm\/request@2\.88\.2/,
-    );
+    assert.match(child.stderr, /Rule changes failed: pkg:npm\/request@2\.88\.2/);
     assert.match(await readFile(summary, "utf8"), /### Changed rules/);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -380,19 +318,10 @@ test("the command exits 1, names the case, and writes the summary when a case br
 });
 
 test("the command needs a base ref or --all and rejects unknown flags", async () => {
-  await assert.rejects(
-    main([]),
-    /Usage: changed-rules \(--base <ref> \| --all\)/,
-  );
-  await assert.rejects(
-    main(["--base", "main", "--all"]),
-    /Usage: changed-rules/,
-  );
+  await assert.rejects(main([]), /Usage: changed-rules \(--base <ref> \| --all\)/);
+  await assert.rejects(main(["--base", "main", "--all"]), /Usage: changed-rules/);
   await assert.rejects(main(["--base"]), /--base needs a value/);
-  await assert.rejects(
-    main(["--base", "main", "--json"]),
-    /Unknown argument "--json"/,
-  );
+  await assert.rejects(main(["--base", "main", "--json"]), /Unknown argument "--json"/);
 });
 
 interface Step {
@@ -410,10 +339,7 @@ interface Workflow {
   jobs: Record<string, { permissions?: Record<string, string>; steps: Step[] }>;
 }
 
-const workflowText = await readFile(
-  resolve(".github/workflows/rules.yml"),
-  "utf8",
-);
+const workflowText = await readFile(resolve(".github/workflows/rules.yml"), "utf8");
 const workflow = parse(workflowText) as Workflow;
 const workflowJob = workflow.jobs.rules!;
 
@@ -443,24 +369,13 @@ test("the rules workflow has read-only permissions and no secret", () => {
 
 test("the base commit reaches the rules shell only through an environment variable", () => {
   for (const step of workflowJob.steps.filter((item) => item.run)) {
-    assert.ok(
-      !/\$\{\{/.test(step.run!),
-      `an expression is interpolated into a run script: ${step.name ?? step.run}`,
-    );
+    assert.ok(!/\$\{\{/.test(step.run!), `an expression is interpolated into a run script: ${step.name ?? step.run}`);
   }
-  const check = workflowJob.steps.find((step) =>
-    step.run?.includes("changed-rules"),
-  )!;
-  assert.equal(
-    check.env?.BASE_SHA,
-    "${{ github.event.pull_request.base.sha || github.event.before }}",
-  );
+  const check = workflowJob.steps.find((step) => step.run?.includes("changed-rules"))!;
+  assert.equal(check.env?.BASE_SHA, "${{ github.event.pull_request.base.sha || github.event.before }}");
   assert.match(check.run!, /git fetch --no-tags origin "\$BASE_SHA"/);
   assert.match(check.run!, /--base "\$BASE_SHA"/);
-  assert.match(
-    check.run!,
-    /\^0\+\$ \]\]; then\n\s+node dist\/tools\/changed-rules\.js --all/,
-  );
+  assert.match(check.run!, /\^0\+\$ \]\]; then\n\s+node dist\/tools\/changed-rules\.js --all/);
   assert.match(check.run!, /--summary "\$GITHUB_STEP_SUMMARY"/);
 });
 
