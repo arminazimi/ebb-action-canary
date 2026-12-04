@@ -16,21 +16,13 @@ const header = { file: "registry/npm.json", before: undefined };
 const legacyRule = { id: "old-rule", sources: [source] };
 
 test("added rules must archive their sources with a real timestamp", () => {
-  assert.deepEqual(
-    checkArchive({ ...header, rule: { ...legacyRule, sources: [capture] } })
-      .issues,
-    [],
-  );
+  assert.deepEqual(checkArchive({ ...header, rule: { ...legacyRule, sources: [capture] } }).issues, []);
   assert.equal(checkArchive({ ...header, rule: legacyRule }).issues?.length, 1);
   const synthetic = {
     ...capture,
     archiveUrl: capture.archiveUrl.replace("130522", "000000"),
   };
-  assert.equal(
-    checkArchive({ ...header, rule: { ...legacyRule, sources: [synthetic] } })
-      .issues?.length,
-    1,
-  );
+  assert.equal(checkArchive({ ...header, rule: { ...legacyRule, sources: [synthetic] } }).issues?.length, 1);
 });
 
 test("a changed rule can retain legacy sources but must archive new ones", () => {
@@ -53,22 +45,10 @@ test("the runner discovers additional check modules and collects both diagnostic
   try {
     const module = (level: "issues" | "warnings", message: string): string =>
       `export default ({file, rule}) => ({ ${level}: [{file, ruleId: rule.id, line: 1, message: '${message}', hint: 'hint'}] });`;
-    await writeFile(
-      join(directory, "first.mjs"),
-      module("issues", "first problem"),
-    );
-    await writeFile(
-      join(directory, "second.mjs"),
-      module("warnings", "second problem"),
-    );
-    await writeFile(
-      join(directory, "index.mjs"),
-      "throw new Error('index must not be loaded');",
-    );
-    const result = await runRuleChecks(
-      [{ ...header, rule: legacyRule }],
-      directory,
-    );
+    await writeFile(join(directory, "first.mjs"), module("issues", "first problem"));
+    await writeFile(join(directory, "second.mjs"), module("warnings", "second problem"));
+    await writeFile(join(directory, "index.mjs"), "throw new Error('index must not be loaded');");
+    const result = await runRuleChecks([{ ...header, rule: legacyRule }], directory);
     assert.deepEqual(
       result.issues.map(({ message }) => message),
       ["first problem"],
