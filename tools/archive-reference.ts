@@ -16,6 +16,18 @@ export function validCaptureTimestamp(timestamp: string): boolean {
   );
 }
 
+export function matchesCaptureSource(input: URL, original: URL): boolean {
+  return (
+    ["http:", "https:"].includes(original.protocol) &&
+    !original.username &&
+    !original.password &&
+    original.hostname.replace(/^www\./, "") === input.hostname.replace(/^www\./, "") &&
+    original.port === input.port &&
+    original.pathname === input.pathname &&
+    original.search === input.search
+  );
+}
+
 /** Validate an immutable reference offline. The capture itself is verified by the archival tool. */
 export function hasArchiveReference(archiveUrl: unknown, archivedAt: unknown): boolean {
   if (typeof archiveUrl !== "string" || !isIsoDate(archivedAt)) return false;

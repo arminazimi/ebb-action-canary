@@ -30,8 +30,8 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261029000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-29"
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
@@ -117,15 +117,15 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261022000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
         },
         {
           "title": "endoflife.date: PostgreSQL",
           "url": "https://endoflife.date/postgresql",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261022000000/https://endoflife.date/postgresql",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
         }
       ],
       "provenance": {
@@ -211,15 +211,15 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261022000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
         },
         {
           "title": "endoflife.date: PostgreSQL",
           "url": "https://endoflife.date/postgresql",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261022000000/https://endoflife.date/postgresql",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
         }
       ],
       "provenance": {
@@ -305,15 +305,15 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261022000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
         },
         {
           "title": "endoflife.date: PostgreSQL",
           "url": "https://endoflife.date/postgresql",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261022000000/https://endoflife.date/postgresql",
-          "archivedAt": "2026-10-22"
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
         }
       ],
       "provenance": {
@@ -399,8 +399,8 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-12-02",
-          "archiveUrl": "https://web.archive.org/web/20261024000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-24"
+          "archiveUrl": "https://web.archive.org/web/20261130141315/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-30"
         }
       ],
       "provenance": {
@@ -475,7 +475,9 @@
         {
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
-          "accessedAt": "2026-12-02"
+          "accessedAt": "2026-12-02",
+          "archiveUrl": "https://web.archive.org/web/20261130141315/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-30"
         }
       ],
       "provenance": {
@@ -708,8 +710,8 @@
           "title": "Redis Open Source version management",
           "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261029000000/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
-          "archivedAt": "2026-10-29"
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
         },
         {
           "title": "endoflife.date: Redis",
@@ -810,8 +812,8 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261026000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-26"
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
@@ -1013,8 +1015,8 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261026000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-26"
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
@@ -1111,8 +1113,8 @@
           "title": "PostgreSQL versioning policy",
           "url": "https://www.postgresql.org/support/versioning/",
           "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261026000000/https://www.postgresql.org/support/versioning/",
-          "archivedAt": "2026-10-26"
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {

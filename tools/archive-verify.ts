@@ -1,7 +1,7 @@
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
 import { isIsoDate } from "../src/registry.js";
-import { captureDay, replayTimestamp, validCaptureTimestamp } from "./archive-reference.js";
+import { captureDay, matchesCaptureSource, replayTimestamp, validCaptureTimestamp } from "./archive-reference.js";
 
 export const CDX_URL = "https://web.archive.org/cdx/search/cdx";
 const DAY_MS = 86_400_000;
@@ -61,6 +61,8 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
       if (response.status !== 429 || attempt >= 2) return response;
       const retryAfter = response.headers.get("Retry-After") ?? "";
       const delay = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1_000 : Date.parse(retryAfter) - Date.now();
+      // Stop after a long deferral and let the next run resume from the checkpoint.
+      if (delay > 60_000) return response;
       await response.body?.cancel();
       await sleepFn(Number.isFinite(delay) ? Math.max(0, delay) : 1_000);
     }
@@ -79,7 +81,7 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
       filter: "statuscode:200",
       closest,
       sort: "closest",
-      limit: "2",
+      limit: "8",
     }).toString();
     const response = await request(query, { redirect: "error" });
     if (!response.ok) throw new Error(`Wayback CDX HTTP ${response.status} for ${source}.`);
@@ -103,16 +105,7 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
       )
         continue;
       const captured = URL.parse(original);
-      if (
-        !captured ||
-        !["http:", "https:"].includes(captured.protocol) ||
-        captured.username ||
-        captured.password ||
-        captured.hostname.replace(/^www\./, "") !== input.hostname.replace(/^www\./, "") ||
-        captured.pathname !== input.pathname ||
-        captured.search !== input.search
-      )
-        continue;
+      if (!captured || !matchesCaptureSource(input, captured)) continue;
       return {
         timestamp,
         archiveUrl: `https://web.archive.org/web/${timestamp}/${original}`,
@@ -129,6 +122,18 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
       previous !== undefined && validCaptureTimestamp(previous) ? previous : `${day.replaceAll("-", "")}120000`;
     const key = JSON.stringify([source, closest]);
     let cached = progress[key];
+    if (cached !== undefined && cached !== null) {
+      const prefix = `https://web.archive.org/web/${cached.timestamp}/`;
+      const original = cached.archiveUrl.startsWith(prefix) ? URL.parse(cached.archiveUrl.slice(prefix.length)) : null;
+      if (
+        !original ||
+        !matchesCaptureSource(new URL(source), original) ||
+        !validCaptureTimestamp(cached.timestamp) ||
+        cached.archivedAt !== captureDay(cached.timestamp)
+      ) {
+        cached = undefined;
+      }
+    }
     if (cached === undefined || (cached === null && submit)) {
       cached = await lookup(source, closest);
       if (cached === null && submit && options.requestCapture) {

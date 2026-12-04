@@ -353,6 +353,7 @@ test("the rules workflow runs on pushes to main and on pull requests for rule an
     "src/rule-lint.ts",
     "tools/changed-rules.ts",
     "tools/rule-checks/**",
+    "tools/archive-reference.ts",
     "tools/rule-cases.ts",
     ".github/workflows/rules.yml",
   ]) {
