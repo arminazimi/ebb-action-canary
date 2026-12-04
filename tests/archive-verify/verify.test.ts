@@ -14,7 +14,10 @@ const sleepFn = async () => {};
 test("classifies a listed exact archive, a nearest capture, and an empty index result", async () => {
   const verify = await createArchiveVerifier({
     sleepFn,
-    fetchFn: async (url) => new Response(String(url).includes("example.com") ? empty : closest),
+    fetchFn: async (url) => {
+      const target = new URL(String(url)).searchParams.get("url");
+      return new Response(target === "https://example.com/uncaptured" ? empty : closest);
+    },
   });
   assert.deepEqual(await verify(source, "2026-11-07", capture), {
     kind: "exact",

@@ -51,6 +51,7 @@ export interface LockEntry {
     | "date-changed"
     | "archived-only";
   archiveUrl?: string;
+  archivedAt?: string;
   firstFailedAt?: string | undefined;
 }
 
@@ -489,6 +490,7 @@ export function updatedLock(
         checkedAt: now.toISOString().slice(0, 10),
         ...(existing?.status !== undefined || report !== undefined ? { status } : {}),
         ...(existing?.archiveUrl ? { archiveUrl: existing.archiveUrl } : {}),
+        ...(existing?.archivedAt ? { archivedAt: existing.archivedAt } : {}),
       };
     } else if (existing) {
       sources[url] = existing;
