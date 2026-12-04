@@ -40,9 +40,7 @@ test("deployed alias bytes and coverage match the deployed commit", { skip: !dep
   const deployedFile = (name: string) => execFileSync("git", ["show", `${deployCommit}:${name}`]);
   const aliasBytes = deployedFile("registry/aliases.json");
   const { aliases } = JSON.parse(aliasBytes.toString("utf8")) as { aliases: AliasEntry[] };
-  const products = readProducts(
-    JSON.parse(deployedFile("tools/coverage/expected/endoflife-products.json").toString("utf8")),
-  );
+  const products = readProducts(JSON.parse(deployedFile("tools/coverage/endoflife-products.json").toString("utf8")));
   const mapped = new Set(aliases.flatMap(({ endoflife }) => (endoflife ? [endoflife] : [])));
   const eligible = products.filter(({ identifiers }) => identifiers.some(({ type }) => type === "purl"));
   const total = eligible.length;

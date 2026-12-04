@@ -36,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           today=$(date -u +%F)
-          snapshot=tools/coverage/expected/endoflife-products.json
+          snapshot=tools/coverage/endoflife-products.json
           args=()
           if [ -n "$RECORDED_RESPONSE" ]; then
             if [ "$GITHUB_REPOSITORY" = "velella-sh/ebb" ]; then

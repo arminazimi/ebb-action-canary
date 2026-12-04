@@ -187,7 +187,7 @@ async function loadCoverageInputs(
     readFile(join(root, "registry/sources.lock.json")),
     loadExpectedRuntimes(),
     readFile(join(root, "registry/aliases.json"), "utf8"),
-    readFile(join(root, "tools/coverage/expected/endoflife-products.json"), "utf8"),
+    readFile(join(root, "tools/coverage/endoflife-products.json"), "utf8"),
   ]);
   if (sha(bundle) !== input.sha256 || !log.at(-1) || log.at(-1)!.createdAt.slice(0, 10) > asOf) {
     throw new Error("Coverage needs explicitly pinned, signed data no later than the UTC reference date.");
