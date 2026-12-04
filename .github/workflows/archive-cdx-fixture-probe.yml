@@ -1,0 +1,32 @@
+name: Archive CDX transport probe (fixture)
+on:
+  push:
+    branches: [codex/1247-cdx-probe]
+permissions: {}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Compare three previously interrupted CDX lookups
+        shell: bash
+        run: |
+          sources=(
+            'https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html'
+            'https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html'
+            'https://cloud.google.com/sql/docs/mysql/db-versions'
+          )
+          for source in "${sources[@]}"; do
+            result="$RUNNER_TEMP/cdx.json"
+            code=0
+            status=$(curl --silent --show-error --get --max-time 18 -o "$result" -w '%{http_code}' \
+              --data-urlencode "url=$source" --data 'filter=statuscode:200&fl=timestamp,original,statuscode&output=json&limit=1&closest=20261202120000&sort=closest' \
+              https://web.archive.org/cdx/search/cdx) || code=$?
+            printf '%s curl_exit=%s HTTP=%s\n' "$source" "$code" "$status"
+            if [ "$status" = 200 ]; then
+              cat "$result"
+              echo
+            fi
+            case "$status" in 403|429|5*) echo 'Stopping the bounded probe after archive service rejection or throttling.'; break ;; esac
+            sleep 10
+          done
