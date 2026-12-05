@@ -147,7 +147,7 @@ export async function scanNugetRegistrations<T>(
       return context.fetchText(url, options);
     },
   };
-  const batchSize = ids.length > 100 ? 12 : 1;
+  const batchSize = ids.length > 100 ? 24 : 1;
   for (let index = 0; index < ids.length; index += batchSize) {
     const batch = await Promise.all(
       ids

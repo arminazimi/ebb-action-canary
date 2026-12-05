@@ -129,7 +129,7 @@ The first ranked PyPI review covers all 51 flags in the recorded audit. Verify t
 
 The NuGet selection uses the 4,000 rows accessible through the public search API and orders those rows by their reported download counts. Registration observations include a row for every selected package, including packages with no qualifying deprecation. [The offline coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/nuget-deprecated.json) counts a package as covered when every observed qualifying stable version matches a published deprecation rule. A same-package alternate is recorded as an `upgrade` when the stated range excludes the deprecated versions. The separate alternate-target count includes both upgrades and successors.
 
-The committed NuGet evidence snapshots preserve the official registration response's page links and lifecycle fields (`version`, `listed` and `deprecation`) and record the URL and SHA-256 of the response text read from NuGet. They omit unrelated package metadata. Registry archive URLs pin these snapshots to an immutable commit. The weekly workflow proposes new evidence for review through a draft PR. It updates that PR when it finds changes.
+The committed NuGet evidence snapshots preserve the official registration response's page links and lifecycle fields (`version`, `listed` and `deprecation`) and record the URL and SHA-256 of the response text read from NuGet. They omit unrelated package metadata. Registry archive URLs pin these snapshots to an immutable commit. The weekly workflow proposes new evidence for review through a draft PR. It updates that PR when it finds changes. Use the `publish-snapshot` input on a manual run to propose a fresh observed draft even when the lifecycle claims already match the registry.
 
 Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
 
@@ -155,17 +155,9 @@ The [archived Action sample](https://github.com/velella-sh/ebb/blob/main/importe
 
 - `github-actions-runtime` relies on a small table of retired Node.js runtimes in `tools/importers/github-actions.ts`. Each row is a dated fact with the GitHub post that states it. Add a row, with its source, when GitHub retires another runtime.
 
-The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages)
-documents a maximum `skip` of 3,000 and `take` of 1,000. The five requested pages yielded 4,000 distinct IDs on
-2026-12-05, with an empty fifth page. The monthly workflow preserves the previous selection when a complete
-snapshot cannot be built. The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/nuget-deprecated.json)
-counts search flags for the latest version and checks the corresponding registration histories against reviewed rules.
-Packages whose latest release is unflagged may still have affected older versions. The report leaves full coverage
-unknown until all 5,000 package histories can be inspected.
+The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages) permits a maximum `skip` of 3,000 and `take` of 1,000. The monthly workflow preserves the previous 4,000-package selection when it cannot retrieve a complete replacement.
 
-After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json`
-to refresh the flagged sample from the registration API. Run `node dist/tools/coverage/nuget-deprecated.js` to
-rebuild the report offline from that sample and the reviewed registry. Drafts await verified source archives and registry promotion.
+After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json` to refresh every registration in the pinned selection. Run `node dist/tools/coverage/nuget-deprecated.js` to rebuild the report offline from those observations and the published registry.
 
 ## Terraform provider schemas
 

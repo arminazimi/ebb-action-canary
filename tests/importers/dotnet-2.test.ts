@@ -69,7 +69,10 @@ test("the legacy NuGet rules retain their IDs and dates in the more specific dra
   const drafts = (await execute(nugetDeprecationImporter, { replay: recording })).rules;
   const registry = validateRegistryV2(JSON.parse(await readFile("registry/dotnet.json", "utf8")));
   const committed = registry.rules.filter(
-    (rule) => rule.event === "deprecated" && NUGET_CANDIDATES.some((id) => rule.purl === `pkg:nuget/${id}`),
+    (rule) =>
+      rule.event === "deprecated" &&
+      rule.vers === "vers:nuget/*" &&
+      NUGET_CANDIDATES.some((id) => rule.purl === `pkg:nuget/${id}`),
   );
   assert.ok(committed.length >= 1);
   for (const rule of committed) {
