@@ -6,8 +6,8 @@
       "title": "Product Life Cycles | Red Hat Customer Portal",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://access.redhat.com/product-life-cycles",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261116180307/https://access.redhat.com/product-life-cycles",
+      "archivedAt": "2026-11-16"
     },
     "https://adoptium.net/support/": {
       "finalUrl": "https://adoptium.net/support/",
@@ -106,8 +106,8 @@
       "title": "Database versions and version policies &nbsp;|&nbsp; Cloud SQL for PostgreSQL &nbsp;|&nbsp; Google Cloud Documentation",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://cloud.google.com/sql/docs/postgres/db-versions",
-      "archivedAt": "2026-11-07",
+      "archiveUrl": "https://web.archive.org/web/20251203083258/https://cloud.google.com/sql/docs/postgres/db-versions",
+      "archivedAt": "2025-12-03",
       "contentHash": "5768fb92e2e505ad848c174f22218cf67ab294ff1f95b42426156034f1354b6a"
     },
     "https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html": {
@@ -155,8 +155,8 @@
       "title": "CMake 4.0 Release Notes &mdash; CMake 4.5.0-rc3 Documentation",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://cmake.org/cmake/help/latest/release/4.0.html",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261019164919/https://cmake.org/cmake/help/latest/release/4.0.html",
+      "archivedAt": "2026-10-19"
     },
     "https://dart.dev/changelog": {
       "finalUrl": "https://dart.dev/changelog",
@@ -172,8 +172,8 @@
       "title": "Security",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://dart.dev/security",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261120042040/https://dart.dev/security",
+      "archivedAt": "2026-11-20"
     },
     "https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/": {
       "finalUrl": "https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/",
@@ -331,8 +331,8 @@
       "title": "Release calendars for Amazon RDS for PostgreSQL - Amazon Relational Database Service",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-      "archivedAt": "2026-11-07",
+      "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "archivedAt": "2026-12-02",
       "contentHash": "789c56440d39d797f8b1403db329a5cfbb36b8ae70fa2ff105fdda953be0ffdf"
     },
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html": {
@@ -340,8 +340,8 @@
       "title": "Amazon RDS Extended Support with Amazon RDS - Amazon Relational Database Service",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+      "archivedAt": "2026-12-02"
     },
     "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html": {
       "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
@@ -536,16 +536,16 @@
       "title": "Dockerfile reference | Docker Docs",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://docs.docker.com/reference/dockerfile/#env",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261031042335/https://docs.docker.com/reference/dockerfile/",
+      "archivedAt": "2026-10-31"
     },
     "https://docs.docker.com/reference/dockerfile/#maintainer-deprecated": {
       "finalUrl": "https://docs.docker.com/reference/dockerfile/",
       "title": "Dockerfile reference | Docker Docs",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://docs.docker.com/reference/dockerfile/#maintainer-deprecated",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261031042335/https://docs.docker.com/reference/dockerfile/",
+      "archivedAt": "2026-10-31"
     },
     "https://docs.python.org/3.11/library/imp.html": {
       "finalUrl": "https://docs.python.org/3.11/library/imp.html",
@@ -632,8 +632,8 @@
       "title": "Lifecycle and support | Upgrade Guide | SLES 15 SP6",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20251106024403/https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
+      "archivedAt": "2025-11-06"
     },
     "https://dotnet.microsoft.com/platform/support/policy/dotnet-core": {
       "finalUrl": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
@@ -657,8 +657,8 @@
       "title": "MySQL | endoflife.date",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://endoflife.date/mysql",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261006100709/https://endoflife.date/mysql",
+      "archivedAt": "2026-10-06"
     },
     "https://endoflife.date/postgresql": {
       "finalUrl": "https://endoflife.date/postgresql",
@@ -673,8 +673,8 @@
       "title": "Redis | endoflife.date",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://endoflife.date/redis",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261117223524/https://endoflife.date/redis",
+      "archivedAt": "2026-11-17"
     },
     "https://endoflife.date/terraform": {
       "finalUrl": "https://endoflife.date/terraform",
@@ -852,8 +852,8 @@
       "title": "Overview · caddyserver/caddy · GitHub",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://github.com/caddyserver/caddy/security",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20260928194925/https://github.com/caddyserver/caddy/security",
+      "archivedAt": "2026-09-28"
     },
     "https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md": {
       "finalUrl": "https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md",
@@ -868,8 +868,8 @@
       "title": "pub/doc/repository-spec-v2.md at master · dart-lang/pub · GitHub",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://github.com/dart-lang/pub/blob/master/doc/repository-spec-v2.md",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261029120001/https://github.com/dart-lang/pub/blob/master/doc/repository-spec-v2.md",
+      "archivedAt": "2026-10-29"
     },
     "https://github.com/denoland/deno/releases/tag/v1.0.0": {
       "finalUrl": "https://github.com/denoland/deno/releases/tag/v1.0.0",
@@ -1158,8 +1158,8 @@
       "title": "Release History - The Go Programming Language",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://go.dev/doc/devel/release#policy",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261130162406/https://go.dev/doc/devel/release",
+      "archivedAt": "2026-11-30"
     },
     "https://go.dev/ref/mod#go-mod-file-module-deprecation": {
       "finalUrl": "https://go.dev/ref/mod",
@@ -1371,8 +1371,8 @@
       "title": "Version support policy - Azure Database for MySQL | Microsoft Learn",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20260217080714/https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy",
+      "archivedAt": "2026-02-17"
     },
     "https://learn.microsoft.com/nuget/nuget-org/deprecate-packages": {
       "finalUrl": "https://learn.microsoft.com/en-us/nuget/nuget-org/deprecate-packages",
@@ -2699,8 +2699,8 @@
       "title": "LTS - Debian Wiki",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://wiki.debian.org/LTS",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
+      "archivedAt": "2026-11-28"
     },
     "https://www.centos.org/centos-linux/": {
       "finalUrl": "https://www.centos.org/centos-linux/",
@@ -2832,8 +2832,8 @@
       "title": "Ruby Maintenance Branches | Ruby",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://www.ruby-lang.org/en/downloads/branches/",
-      "archivedAt": "2026-11-07",
+      "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+      "archivedAt": "2026-11-18",
       "contentHash": "7c319b7c5441888e2b976cc4ed007188094875408651f5c755a551aea7b7972e"
     },
     "https://www.rust-lang.org/policies/security": {
@@ -2873,8 +2873,8 @@
       "title": "Product Support Lifecycle | SUSE",
       "checkedAt": "2026-11-07",
       "status": "ok",
-      "archiveUrl": "https://web.archive.org/web/20261107000000/https://www.suse.com/lifecycle/",
-      "archivedAt": "2026-11-07"
+      "archiveUrl": "https://web.archive.org/web/20261128113329/https://www.suse.com/lifecycle/",
+      "archivedAt": "2026-11-28"
     },
     "https://www.zendframework.com/blog/2020-01-24-laminas-launch.html": {
       "finalUrl": "https://www.zendframework.com/blog/2020-01-24-laminas-launch.html",
