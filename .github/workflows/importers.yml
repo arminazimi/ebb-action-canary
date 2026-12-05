@@ -66,6 +66,12 @@ jobs:
           - { importer: kubernetes-1, ecosystem: kubernetes }
           - { importer: kubernetes-gates, ecosystem: kubernetes }
           - { importer: helm-deprecated, ecosystem: kubernetes }
+          - { importer: managed-aws-database, ecosystem: database }
+          - { importer: managed-aws-kubernetes, ecosystem: kubernetes }
+          - { importer: managed-azure-database, ecosystem: database }
+          - { importer: managed-azure-kubernetes, ecosystem: kubernetes }
+          - { importer: managed-google-database, ecosystem: database }
+          - { importer: managed-google-kubernetes, ecosystem: kubernetes }
           - { importer: nodejs-schedule, ecosystem: nodejs }
           - { importer: npm-deprecated, ecosystem: npm }
           - { importer: osv, ecosystem: osv }
@@ -117,6 +123,9 @@ jobs:
           && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) || vars.EBB_K8S_HELM_REMOVALS == 'true')
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (matrix.importer != 'container-tags' || vars.EBB_CONTAINER_TAGS == 'true')
+          && (!startsWith(matrix.importer, 'managed-')
+          || (vars.EBB_MANAGED_CALENDARS == 'true'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
         env:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ matrix.importer == 'actions-archived' && github.token || '' }}
@@ -134,6 +143,18 @@ jobs:
             args+=(--nuget-selection tools/importers/selection/nuget-top.json)
           fi
           node dist/tools/importers/run.js "${args[@]}"
+      - name: Record a managed parser failure
+        if: failure() && steps.generate.outcome == 'failure' && startsWith(matrix.importer, 'managed-')
+        env:
+          IMPORTER: ${{ matrix.importer }}
+        run: printf '%s\n' "$IMPORTER" > "${RUNNER_TEMP}/managed-import-failed.txt"
+      - name: Keep the managed parser failure
+        if: failure() && steps.generate.outcome == 'failure' && startsWith(matrix.importer, 'managed-')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: managed-import-failure-${{ matrix.importer }}
+          path: ${{ runner.temp }}/managed-import-failed.txt
+          if-no-files-found: error
       - name: Compare with the registry
         id: diff
         if: steps.generate.outcome == 'success'
@@ -180,6 +201,50 @@ jobs:
             body.md
           if-no-files-found: error
 
+  managed-parser-failures:
+    needs: draft
+    if: >-
+      ${{ always() && needs.draft.result == 'failure'
+      && vars.EBB_MANAGED_CALENDARS == 'true'
+      && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Read managed parser failures
+        id: failures
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: managed-import-failure-*
+          path: managed-failures
+      - name: Report failed calendars
+        if: steps.failures.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          shopt -s nullglob
+          for record in managed-failures/*/managed-import-failed.txt; do
+            importer="$(cat "$record")"
+            if [[ ! "$importer" =~ ^managed-(aws|azure|google)-(database|kubernetes)$ ]]; then
+              echo "::error::Invalid managed importer failure artifact"
+              exit 1
+            fi
+            title="Managed calendar importer failed ($importer)"
+            run_url="$GITHUB_SERVER_URL/$GH_REPO/actions/runs/$GITHUB_RUN_ID"
+            printf 'The %s calendar importer failed.\n\n[Workflow run](%s)\n' "$importer" "$run_url" > failure.md
+            issue="$(gh issue list --search "in:title \"$title\"" --json title,number |
+              jq -r --arg title "$title" '[.[] | select(.title == $title)][0].number // empty')"
+            if [[ -z "$issue" ]]; then
+              gh issue create --title "$title" --body-file failure.md
+            else
+              gh issue edit "$issue" --body-file failure.md
+            fi
+          done
+
   propose:
     name: propose (${{ matrix.importer }})
     needs: draft
@@ -213,6 +278,12 @@ jobs:
           - kubernetes-1
           - kubernetes-gates
           - helm-deprecated
+          - managed-aws-database
+          - managed-aws-kubernetes
+          - managed-azure-database
+          - managed-azure-kubernetes
+          - managed-google-database
+          - managed-google-kubernetes
           - nodejs-schedule
           - npm-deprecated
           - osv
@@ -245,6 +316,9 @@ jobs:
         if: >-
           steps.fetch.outcome == 'success'
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
+          && (!startsWith(matrix.importer, 'managed-')
+          || (vars.EBB_MANAGED_CALENDARS == 'true'
+          && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
           && (matrix.importer != 'dotnet-2' || vars.EBB_NUGET_RANKED == 'true')
           && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer)
           || (vars.EBB_K8S_HELM_REMOVALS == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
@@ -266,7 +340,7 @@ jobs:
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
-          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == container-tags || "$IMPORTER" == kubernetes-gates || "$IMPORTER" == helm-deprecated ]]; then
+          if [[ "$IMPORTER" == actions-archived || "$IMPORTER" == runner-images || "$IMPORTER" == container-tags || "$IMPORTER" == kubernetes-gates || "$IMPORTER" == helm-deprecated || "$IMPORTER" == managed-* ]]; then
             pr_args+=(--draft)
           fi
           mkdir -p importer-drafts

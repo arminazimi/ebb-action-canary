@@ -85,6 +85,12 @@ The drafting jobs have read-only permissions. Proposal jobs can push their draft
 | `kubernetes-gates` | `kubernetes` | The official website front matter and release announcements establish the gate's exact removal minor and release day. Requires `--gate-website` and a local checkout. | none |
 | `helm-deprecated` | `kubernetes` | Publisher index flags from independently checked locations for the committed Artifact Hub selection. Finds chart-wide flags and explicitly deprecated historical versions. | none |
 | `kubernetes-2` | `kubernetes` | The Kubernetes release history: one `end-of-life` rule per minor release among the five newest whose published end-of-life date has passed. These rules describe Kubernetes itself (`pkg:generic/kubernetes`), not an API version, and no detector reads them yet. Not scheduled in the weekly workflow until one does; run it by hand. | none |
+| `managed-aws-database` | `database` | Amazon RDS and Aurora major and minor support calendars. | `tools/importers/managed/calendars.json` |
+| `managed-aws-kubernetes` | `kubernetes` | Amazon EKS standard and extended support calendar. | `tools/importers/managed/calendars.json` |
+| `managed-azure-database` | `database` | Azure Database standard and extended support tables. | `tools/importers/managed/calendars.json` |
+| `managed-azure-kubernetes` | `kubernetes` | AKS release and long-term support calendars. | `tools/importers/managed/calendars.json` |
+| `managed-google-database` | `database` | Cloud SQL version policies and support calendars. | `tools/importers/managed/calendars.json` |
+| `managed-google-kubernetes` | `kubernetes` | GKE standard and extended release schedule. | `tools/importers/managed/calendars.json` |
 | `nodejs-schedule` | `nodejs` | The Node.js Release Working Group's `schedule.json`: one `end-of-life` rule per release line from v18 whose end date has passed. | none |
 | `php-1` | `php` | The PHP release-branch JSON (`/releases/branches.php`), the machine-readable form of the [supported versions](https://www.php.net/supported-versions.php) / eol tables: one `end-of-life` rule per branch from 7.0 whose security-support end date has passed. Older lines are noted and skipped. Replacement is the lowest branch still in active support (`state: stable`), not security-only. | none |
 | `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) and the committed top 5,000 selection, plus direct dependencies in `php-candidates.ts`. Composer metadata confirms each `deprecated` draft. | Ranked packages and watched direct dependencies |
@@ -279,11 +285,25 @@ node dist/tools/importers/managed.js aws kubernetes > /tmp/managed-aws-kubernete
 node dist/tools/coverage/managed-versions.js
 ```
 
-Pass `--live` after the registry to read the official tables instead of the recordings.
-The command writes pending-review drafts to stdout. Kubernetes and database outputs run
-separately because the draft validator and weekly diff target one registry at a time.
-The weekly workflow can publish these drafts once the archive, confidence, and review requirements
-are available and the existing IDs have been reconciled.
+Pass `--live` after the registry to read the official tables instead of the recordings. The draft
+runner also accepts `managed-aws-database`, `managed-aws-kubernetes`, `managed-azure-database`,
+`managed-azure-kubernetes`, `managed-google-database` and `managed-google-kubernetes`. Each has a
+30-day freshness target. The weekly matrix only prepares draft pull requests on the default branch
+when `EBB_MANAGED_CALENDARS` is enabled. Keep the opt-in disabled until the existing IDs, source archives
+and maintainer review are reconciled. A parser error fails the draft job, then opens or updates an issue for the affected calendar.
+
+The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/managed-versions.json)
+records 273 rows, 185 with at least one exact day. It compares exact phase, range and date and
+explains each uncovered calendar row. The [archived sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/managed-versions-archive-sample.json)
+records four pending phases for EKS 1.31, GKE 1.30, RDS PostgreSQL 13 and Azure PostgreSQL 12. It
+keeps the original source row text for maintainers. The current EKS and GKE recordings omit EKS
+1.31 and GKE 1.30. The verified historical rows retain their dates without treating a missing row
+as a date change.
+
+The managed Kubernetes rules live in the Kubernetes registry. The 15 former copies matched the
+canonical rules' VERS, event, date, severity and replacement. The historical
+`pkg:generic/google-kubernetes-engine` and `pkg:generic/azure-kubernetes-service` identifiers
+resolve through the PURL aliases to their Kubernetes rules.
 
 A published month or quarter stays visible in coverage with no inferred day. An extended support start,
 deprecation, forced upgrade date, and end of paid support carry different meanings. Drafts require
@@ -291,12 +311,8 @@ a day-level date for the selected event and an unambiguous product version range
 SQL Server rows, conditional Oracle upgrade dates, vendor build suffixes outside the numeric VERS scheme,
 and Aurora's paid-support eligibility remain explicit in the report.
 
-The current recordings omit EKS 1.31 and GKE 1.30. AKS 1.29 shows the standard and LTS endpoints at month
-precision. Keep existing historical registry evidence for those lines and verify it independently before
-consolidating data. The Terraform registry currently repeats four EKS, five GKE, and six AKS rules.
-Its ranges and dates agree with the corresponding Kubernetes rules. The two legacy PURLs
-`pkg:generic/google-kubernetes-engine` and `pkg:generic/azure-kubernetes-service` will need aliases verified
-against the vendored package before the duplicate rules are removed.
+AKS 1.29 shows the standard and LTS endpoints at month precision. Retain the verified historical
+registry evidence for those lines.
 
 ## Rehearse a ranked npm deprecation import
 

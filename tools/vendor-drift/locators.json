@@ -629,14 +629,6 @@
         {
           "ruleId": "kubernetes.google-gke.1.32",
           "line": "1.32"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-support-1.33",
-          "line": "1.33"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-support-1.32",
-          "line": "1.32"
         }
       ]
     },
@@ -647,10 +639,6 @@
       "targets": [
         {
           "ruleId": "kubernetes.google-gke.1.31",
-          "line": "1.31"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-life-1.31",
           "line": "1.31"
         }
       ]
@@ -1198,14 +1186,6 @@
         },
         {
           "ruleId": "kubernetes.amazon-eks.1-32",
-          "line": "1.32"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-support-1.33",
-          "line": "1.33"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-support-1.32",
           "line": "1.32"
         }
       ]
@@ -2472,10 +2452,6 @@
         {
           "ruleId": "kubernetes.azure-aks.1-31",
           "line": "1.31"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-support-1.31",
-          "line": "1.31"
         }
       ]
     },
@@ -2490,14 +2466,6 @@
         },
         {
           "ruleId": "kubernetes.azure-aks.1-29",
-          "line": "1.29"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-life-1.30",
-          "line": "1.30"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-life-1.29",
           "line": "1.29"
         }
       ]
@@ -3504,41 +3472,6 @@
           "ruleId": "kubernetes.amazon-eks.1-30-and-older",
           "line": "1.30",
           "releaseLine": "1.30"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
-          "line": "1.24",
-          "releaseLine": "1.24"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
-          "line": "1.25",
-          "releaseLine": "1.25"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
-          "line": "1.26",
-          "releaseLine": "1.26"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
-          "line": "1.27",
-          "releaseLine": "1.27"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
-          "line": "1.28",
-          "releaseLine": "1.28"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
-          "line": "1.29",
-          "releaseLine": "1.29"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
-          "line": "1.30",
-          "releaseLine": "1.30"
         }
       ]
     },
@@ -3548,11 +3481,6 @@
       "targets": [
         {
           "ruleId": "kubernetes.amazon-eks.1-30-and-older",
-          "line": "1.23",
-          "releaseLine": "1.23"
-        },
-        {
-          "ruleId": "terraform.eks.end-of-life-1.30-and-older",
           "line": "1.23",
           "releaseLine": "1.23"
         }
@@ -3577,21 +3505,6 @@
         },
         {
           "ruleId": "kubernetes.google-gke.1.29-and-older",
-          "line": "1.29",
-          "releaseLine": "1.29"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-life-1.29-and-older",
-          "line": "1.27",
-          "releaseLine": "1.27"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-life-1.29-and-older",
-          "line": "1.28",
-          "releaseLine": "1.28"
-        },
-        {
-          "ruleId": "terraform.gke.end-of-life-1.29-and-older",
           "line": "1.29",
           "releaseLine": "1.29"
         }
@@ -3690,16 +3603,6 @@
         },
         {
           "ruleId": "kubernetes.azure-aks.1-28-and-older",
-          "line": "1.28",
-          "releaseLine": "1.28"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-life-1.28-and-older",
-          "line": "1.27",
-          "releaseLine": "1.27"
-        },
-        {
-          "ruleId": "terraform.aks.end-of-life-1.28-and-older",
           "line": "1.28",
           "releaseLine": "1.28"
         }
