@@ -4,24 +4,13 @@ This directory contains the automated terminal recording scripts for Ebb.
 
 The [cold-start workflow](https://github.com/velella-sh/ebb/actions/workflows/quickstart-time.yml) records [`terminal.tape`](terminal.tape) using [VHS](https://github.com/charmbracelet/vhs) and the exact published npm tarball. The SVG is generated from the recorded terminal transcript.
 
-## Commands Demonstrated
+## Recorded command
 
-1. **Check component lifecycle**:
-   ```bash
-   npx @velella/ebb check pkg:npm/request@2.88.2 # exit 1
-   ```
-2. **Find recommended replacement**:
-   ```bash
-   npx @velella/ebb replacement pkg:npm/request@2.88.2
-   ```
-3. **Forecast upcoming end-of-life events within a time window**:
-   ```bash
-   npx @velella/ebb upcoming --within 180d --ecosystem nodejs --as-of 2026-11-15
-   ```
-4. **Choose supported version / release line**:
-   ```bash
-   npx @velella/ebb versions node --as-of 2026-11-15
-   ```
+The tape starts in an empty directory, copies in the exact release tarball, and runs the CLI through `npx`. The expected verdict is `deprecated` and the expected exit code is 1.
+
+```bash
+npx -y --package ./ebb-release.tgz ebb check pkg:npm/request@2.88.2 # exit 1
+```
 
 ## Re-recording Instructions
 
@@ -48,8 +37,9 @@ sudo apt update && sudo apt install vhs
    ```
 2. Run VHS against the tape:
    ```bash
+   npm pack @velella/ebb@0.2.1
    export EBB_QUICKSTART_TARBALL="$PWD/velella-ebb-0.2.1.tgz"
    vhs docs/demo/terminal.tape
    node dist/tools/quickstart-time.js recording --out docs/demo/terminal.svg
    ```
-3. Verify that the output files (`docs/demo/terminal.svg` or `docs/demo/terminal.gif`) stay under 2 MB.
+3. Verify that the generated `docs/demo/terminal.svg` is under 2 MB.
