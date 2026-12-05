@@ -1,0 +1,46 @@
+name: Fixture vendor drift 1255
+on:
+  push:
+    branches: [vendor-drift-1255-fixture]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  fixture:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'arminazimi/ebb-action-canary' && github.ref == 'refs/heads/vendor-drift-1255-fixture'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Replay archived fixture through production draft and deduplication code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          node --input-type=module <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          import { readFile } from 'node:fs/promises';
+          import { fileURLToPath } from 'node:url';
+          import { loadRegistries } from './dist/tools/check-sources.js';
+          import { compare } from './dist/tools/vendor-drift/compare.js';
+          import { publish } from './dist/tools/vendor-drift/publish.js';
+          import { contentFingerprint } from './dist/tools/vendor-drift/content.js';
+          const url = 'https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html';
+          const locators = JSON.parse(await readFile('tools/vendor-drift/locators.json', 'utf8'));
+          const fixture = await readFile('tests/fixtures/vendor-drift/vendor-0.html', 'utf8');
+          const registries = await loadRegistries('registry');
+          const rules = new Map(registries.flatMap(({ registry }) => registry.rules.map((rule) => [rule.id, rule])));
+          const result = compare(fixture, locators[url], rules);
+          if (result.errors.length || result.drift.length !== 1 || result.drift[0].observed !== '2027-05-30') throw Error('Expected exactly one synthetic changeset');
+          const day = '2026-12-05';
+          const report = await publish({day, state:{month:'', hashes:{}}, results:[{source:url, hash:contentFingerprint(fixture), errors:[], drift:result.drift, result:'review'}]}, fileURLToPath(new URL('file:///tmp/ebb-vendor-artifact-state.json')), async () => ({capture: {url:'https://example.test/isolated-vendor-fixture', day},content:fixture}), 'vendor-drift-1255-fixture');
+          console.log(report);
+          if (!report.includes('Draft opened') && !report.includes('Draft already open')) throw Error(report);
+          JS
