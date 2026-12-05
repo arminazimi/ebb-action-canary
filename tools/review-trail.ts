@@ -209,7 +209,7 @@ export async function writeReviewTrails(
   const revision =
     options.revision ??
     (JSON.parse(await readFile(new URL("../../package.json", import.meta.url), "utf8")).version as string);
-  const tool = `ebb-review-trail@${revision}`;
+  const tool = `review-trail@${revision}`;
   const schema = JSON.parse(await readFile(new URL("../../schemas/rule.v2.schema.json", import.meta.url), "utf8"));
   const valid = new Ajv2020().compile(schema);
   const lock: SourceLock | undefined = await readFile(join(root, "registry", "sources.lock.json"), "utf8").then(
