@@ -36,7 +36,13 @@ async function previous(path: string): Promise<string | undefined> {
   }
 }
 
-export async function addRule(root: string, rule: RegistryV2Rule, match: string, miss: string): Promise<string[]> {
+export async function addRule(
+  root: string,
+  rule: RegistryV2Rule,
+  match: string,
+  miss: string,
+  review?: { at: string; live: boolean },
+): Promise<string[]> {
   if (!/^[a-z][a-z0-9-]*$/.test(rule.ecosystem)) throw new Error("Invalid registry name.");
   const registryPath = `registry/${rule.ecosystem}.json`;
   const casePath = `cases/${rule.ecosystem}.json`;
@@ -99,6 +105,10 @@ export async function addRule(root: string, rule: RegistryV2Rule, match: string,
     if (lint.issues.length > 0) throw new Error(renderRuleLintText(lint));
     const result = await checkCases(stage, new Set([rule.id]));
     if (result.failures.length > 0) throw new Error(result.failures.map(renderCaseFailure).join("\n"));
+    if (review) {
+      await writeReviewTrails(stage, { today: review.at, ids: [rule.id], live: review.live, write: true });
+      files.set(registryPath, await readFile(join(stage, registryPath), "utf8"));
+    }
   } finally {
     await rm(stage, { recursive: true, force: true });
   }
@@ -129,7 +139,12 @@ function choice<T extends string>(value: string, choices: readonly T[]): T {
 
 type Ask = (label: string, fallback?: string) => Promise<string>;
 
-export async function runNewRule(root: string, ask: Ask, today: string, recordTrail = false): Promise<string[]> {
+export async function runNewRule(
+  root: string,
+  ask: Ask,
+  today: string,
+  review?: { interactive: boolean },
+): Promise<string[]> {
   const purl = await ask("Unversioned package URL");
   const identity = purlIdentity(purl);
   if (purl !== identity || parsePurl(purl).version) throw new Error(`Use the canonical unversioned PURL: ${identity}`);
@@ -142,6 +157,12 @@ export async function runNewRule(root: string, ask: Ask, today: string, recordTr
   const url = await ask("Authoritative HTTPS source URL", prior?.sources[0]?.url);
   const sourceTitle = await ask("Source title", prior?.sources.find((source) => source.url === url)?.title);
   const accessedAt = await ask("Date you read the source", today);
+  const archiveUrl = review?.interactive ? await ask("Verified snapshot URL (Enter if unknown)") : "";
+  const archivedAt = archiveUrl ? await ask("Snapshot UTC capture day") : "";
+  const noDeadline =
+    review?.interactive && !deadline
+      ? await ask("No-date evidence (vendor-states-no-date/vendor-gives-no-date, Enter if unverified)")
+      : "";
   const id = await ask("New rule ID (lowercase, dots and hyphens)");
   const title = await ask("Title");
   const summary = await ask("Summary from the source");
@@ -155,7 +176,7 @@ export async function runNewRule(root: string, ask: Ask, today: string, recordTr
   const miss = await ask("A released version outside the range");
   const answer = await ask(`Write ${id} and cases for ${match} / ${miss}? Type yes to continue`);
   if (answer !== "yes") return [];
-  const files = await addRule(
+  return addRule(
     root,
     {
       id,
@@ -167,14 +188,22 @@ export async function runNewRule(root: string, ask: Ask, today: string, recordTr
       summary,
       severity,
       ...(deadline ? { deadline } : {}),
-      sources: [{ url, title: sourceTitle, accessedAt }],
+      ...(noDeadline
+        ? {
+            noDeadline: {
+              reason: choice(noDeadline, ["vendor-states-no-date", "vendor-gives-no-date"]),
+              source: url,
+              checkedAt: accessedAt,
+            },
+          }
+        : {}),
+      sources: [{ url, title: sourceTitle, accessedAt, ...(archiveUrl ? { archiveUrl, archivedAt } : {}) }],
       provenance: { reviewer, reviewers: [reviewer], observedAt: accessedAt, reviewedAt: today, method: "manual" },
     },
     match,
     miss,
+    review ? { at: today, live: review.interactive } : undefined,
   );
-  if (recordTrail) await writeReviewTrails(root, { today, ids: [id], live: true, write: true });
-  return files;
 }
 
 async function main(): Promise<void> {
@@ -192,7 +221,9 @@ async function main(): Promise<void> {
     return line.value.trim() || fallback || "";
   };
   try {
-    const files = await runNewRule(process.cwd(), ask, new Intl.DateTimeFormat("sv-SE").format(new Date()), true);
+    const files = await runNewRule(process.cwd(), ask, new Intl.DateTimeFormat("sv-SE").format(new Date()), {
+      interactive: process.stdin.isTTY === true,
+    });
     if (files.length === 0) console.log("No files written.");
     else {
       console.log(

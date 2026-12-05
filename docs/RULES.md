@@ -247,7 +247,7 @@ Every rule carries maintainer review metadata in `provenance`:
 | `importerVersion` | no | Version string of the importer tool that drafted the rule. |
 | `checks` | no | Recorded `check`, `result`, UTC day `at` and versioned `tool` (`name@version` or `name@commit`) for each evidence check. |
 
-Checks can be `schema`, `rule-cases`, `source-reachable`, `date-on-source`, `archive-verified`, `second-source` or `vendor-drift`. The result is `pass`, `fail` or `skipped`. Record a pass only when the check ran successfully.
+Checks can be `schema`, `rule-cases`, `source-reachable`, `date-on-source`, `archive-verified`, `second-source` or `vendor-drift`. The result is `pass`, `fail` or `skipped`. Record a pass only when the check ran successfully. The backfill counts skipped checks in its report and omits those outcomes from stored trails.
 
 ### Source-scoped rules
 

@@ -67,6 +67,8 @@ function waybackCapture(archiveUrl: string | undefined, source: string): string 
 function archiveResult(source: RegistryV2Rule["sources"][number], observation?: SourceObservation): Result {
   const expected = waybackCapture(source.archiveUrl, source.url);
   if (!expected || !observation) return "skipped";
+  const captureDay = `${expected.slice(0, 4)}-${expected.slice(4, 6)}-${expected.slice(6, 8)}`;
+  if (!isIsoDate(captureDay) || source.archivedAt !== captureDay) return "fail";
   if (reachability(observation) !== "pass") return reachability(observation);
   const returned = waybackCapture(observation.finalUrl ?? undefined, source.url);
   return returned === expected ? "pass" : "fail";
@@ -268,8 +270,9 @@ export async function writeReviewTrails(
       for (const entry of entries) counts[entry.result]++;
       const failed = entries.filter(({ result }) => result === "fail").map(({ check }) => check);
       if (failed.length) failures.push({ id: rule.id, checks: failed });
-      if (JSON.stringify(rule.provenance.checks ?? []) === JSON.stringify(entries)) continue;
-      rule.provenance.checks = entries;
+      const recorded = refresh ? entries : entries.filter(({ result }) => result !== "skipped");
+      if (JSON.stringify(rule.provenance.checks ?? []) === JSON.stringify(recorded)) continue;
+      rule.provenance.checks = recorded;
       dirty = true;
     }
     if (!dirty) continue;
