@@ -1,34 +1,20 @@
-# VHS Tape: Ebb Terminal Demo
-# Generates terminal.gif / terminal.svg for README and documentation.
-# Re-record using: vhs docs/demo/terminal.tape
-
-Output docs/demo/terminal.gif
-
+# Recorded from the exact published tarball in the cold quickstart workflow.
+Output docs/demo/terminal.txt
 Set Shell "bash"
 Set FontSize 14
-Set Width 860
-Set Height 520
+Set Width 1000
+Set Height 440
 Set Theme "Catppuccin Frappe"
-Set FontFamily "JetBrains Mono, Menlo, monospace"
 Set Padding 20
-Set TypingSpeed 35ms
+Set TypingSpeed 25ms
+Require npx
 
-# 1. Check a deprecated package
-Type "npx @velella/ebb check pkg:npm/request@2.88.2"
+Hide
+Type `cd "$(mktemp -d)" && cp "$EBB_QUICKSTART_TARBALL" ./ebb-release.tgz && export PS1='$ ' npm_config_cache="$PWD/cache" EBB_DATA_DIR="$PWD/data" NO_COLOR=1 && clear`
 Enter
-Sleep 2.5s
-
-# 2. Get recommended replacement
-Type "npx @velella/ebb replacement pkg:npm/request@2.88.2"
+Sleep 500ms
+Show
+Type "npx -y --package ./ebb-release.tgz ebb check pkg:npm/request@2.88.2"
 Enter
-Sleep 2s
-
-# 3. Forecast upcoming end-of-life events
-Type "npx @velella/ebb upcoming --within 180d --ecosystem nodejs --as-of 2026-11-15"
-Enter
-Sleep 2.5s
-
-# 4. Find which version to install
-Type "npx @velella/ebb versions node --as-of 2026-11-15"
-Enter
-Sleep 3s
+Wait+Screen /npm.package.request.deprecated/
+Sleep 1s
