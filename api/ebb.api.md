@@ -156,6 +156,9 @@ export interface EvidenceSource {
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
 
 // @public
+export type NoSuccessor = NonNullable<RegistryV2Rule["noSuccessor"]>;
+
+// @public
 export function preload(ecosystems?: readonly string[]): Promise<void>;
 
 // @public
@@ -273,6 +276,18 @@ export interface ReleaseLine {
 
 // @public
 export type ReleaseLineStatus = "ended" | "ending" | "no-known-end";
+
+// @public
+export interface ReplacementDetails {
+    noSuccessor?: NoSuccessor;
+    replacement: string | null;
+    replacements: ReplacementItem[];
+}
+
+// @public
+export function replacementFor(purl: string, version: string, options: {
+    details: true;
+}): ReplacementDetails;
 
 // @public
 export function replacementFor(purl: string, version: string): string | null;
