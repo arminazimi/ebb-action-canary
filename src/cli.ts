@@ -10,6 +10,25 @@ import type { RegistryV2Rule } from "./registry.js";
 import { statusFromMatches } from "./check-core.js";
 import type { CheckAllItem, CheckAllResult } from "./check-all.js";
 import { createColors, isColorSupported } from "./cli/format/color.js";
+import {
+  formatCheckAllText,
+  formatCheckText,
+  formatForecastText,
+  formatRecentText,
+  formatReplacementText,
+  formatRulesText,
+  formatUpcomingText,
+} from "./cli/format/text.js";
+import {
+  formatCheckAllMarkdown,
+  formatCheckMarkdown,
+  formatForecastMarkdown,
+  formatRecentMarkdown,
+  formatReplacementMarkdown,
+  formatRulesMarkdown,
+  formatStaleMarkdown,
+  formatUpcomingMarkdown,
+} from "./cli/format/markdown.js";
 import type { SyftCheckItem, SyftDocument } from "./xeol/index.js";
 import type { ScannerBridgeInput } from "./bridge/index.js";
 import { EbbError, type EbbErrorCode } from "./errors.js";
@@ -555,8 +574,6 @@ export async function runCli(
     if (first === "check" || first.toLowerCase().startsWith("pkg:") || first.includes("/")) {
       const { check } = await import("./check.js");
       const { dataStatus } = await import("./data-status.js");
-      const { formatCheckMarkdown } = await import("./cli/format/markdown.js");
-      const { formatCheckText } = await import("./cli/format/text.js");
       const isCheckSubcommand = first === "check";
       const purlArg = isCheckSubcommand ? positionals[1] : first;
       const versionArg = isCheckSubcommand ? positionals[2] : positionals[1];
@@ -590,8 +607,6 @@ export async function runCli(
     if (first === "as-of") {
       const { asOf } = await import("./as-of.js");
       const { dataStatus } = await import("./data-status.js");
-      const { formatCheckMarkdown } = await import("./cli/format/markdown.js");
-      const { formatCheckText } = await import("./cli/format/text.js");
       const dateArg = positionals[1];
       const purlArg = positionals[2];
       const versionArg = positionals[3];
@@ -625,8 +640,6 @@ export async function runCli(
     if (first === "check-all") {
       const { checkAll } = await import("./check-all.js");
       const { dataStatus } = await import("./data-status.js");
-      const { formatCheckAllMarkdown } = await import("./cli/format/markdown.js");
-      const { formatCheckAllText } = await import("./cli/format/text.js");
       const { formatCheckAllOpenMetrics } = await import("./cli/format/openmetrics.js");
       const { isSyftDocument, readSyftDocument, mapLookahead, formatXeolJson } = await import("./xeol/index.js");
       const fileArgs = positionals.slice(1);
@@ -914,8 +927,6 @@ export async function runCli(
 
     if (first === "replacement" || first === "replace") {
       const { replacementFor, replacementsFor } = await import("./replacement.js");
-      const { formatReplacementMarkdown } = await import("./cli/format/markdown.js");
-      const { formatReplacementText } = await import("./cli/format/text.js");
       const purlArg = positionals[1];
       const versionArg = positionals[2];
 
@@ -976,8 +987,6 @@ export async function runCli(
 
     if (first === "rules") {
       const { rulesFor } = await import("./rules-for.js");
-      const { formatRulesMarkdown } = await import("./cli/format/markdown.js");
-      const { formatRulesText } = await import("./cli/format/text.js");
       const purlArg = positionals[1];
       if (!purlArg) {
         return inputError("invalid-purl", "Missing package argument.", "Usage: ebb rules <purl> [--event <event>]");
@@ -999,8 +1008,6 @@ export async function runCli(
 
     if (first === "upcoming") {
       const { upcoming } = await import("./upcoming.js");
-      const { formatUpcomingMarkdown } = await import("./cli/format/markdown.js");
-      const { formatUpcomingText } = await import("./cli/format/text.js");
       const withinArg = typeof values.within === "string" ? values.within : undefined;
       const ecoArg = typeof values.ecosystem === "string" ? values.ecosystem : undefined;
       const purlArg = typeof values.purl === "string" ? values.purl : positionals[1];
@@ -1079,8 +1086,6 @@ export async function runCli(
 
     if (first === "forecast") {
       const { DEFAULT_FORECAST_MONTHS, buildForecast } = await import("./forecast.js");
-      const { formatForecastMarkdown } = await import("./cli/format/markdown.js");
-      const { formatForecastText } = await import("./cli/format/text.js");
       const asOfArg = (values["as-of"] as string | undefined) ?? new Date().toISOString().slice(0, 10);
       let monthsArg = DEFAULT_FORECAST_MONTHS;
       if (values.months) {
@@ -1121,8 +1126,6 @@ export async function runCli(
     }
 
     if (first === "recent") {
-      const { formatRecentMarkdown } = await import("./cli/format/markdown.js");
-      const { formatRecentText } = await import("./cli/format/text.js");
       const withinArg = typeof values.within === "string" ? values.within : undefined;
       const ecoArg = typeof values.ecosystem === "string" ? values.ecosystem : undefined;
       const purlArg = typeof values.purl === "string" ? values.purl : positionals[1];
@@ -1149,7 +1152,6 @@ export async function runCli(
 
     if (first === "stale") {
       const { formatStaleText, stale } = await import("./stale.js");
-      const { formatStaleMarkdown } = await import("./cli/format/markdown.js");
       const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
       const olderThanArg = typeof values["older-than"] === "string" ? values["older-than"] : undefined;
       const soonWithinArg = typeof values.within === "string" ? values.within : undefined;

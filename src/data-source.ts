@@ -18,8 +18,6 @@ import { compareStrictSemver } from "./vers/semver.js";
 import { VERSION } from "./version.js";
 import { EbbError } from "./errors.js";
 import { clearLoadedEcosystems, setNodeLoaderProvider } from "./data/load.js";
-import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
-import { addEcosystemOwners, type EcosystemOwners } from "./registry-owners.js";
 
 // Connect active data resolver to the data loader subsystem in Node
 setNodeLoaderProvider(getActiveDataSync);
@@ -53,8 +51,6 @@ export interface ActiveData {
   read(path: string): Promise<unknown>;
   /** Synchronous form of {@link read}; same bytes, no I/O beyond what resolving already did. */
   readSync(path: string): unknown;
-  /** @internal Registries with rules for this identity, when the data has an owner index. */
-  ownersFor?(identity: string): readonly string[] | undefined;
 }
 
 /** Options for selecting the local lifecycle dataset. */
@@ -198,28 +194,6 @@ function readBundledSync(path: string): unknown {
   return JSON.parse(readFileSync(findPackageFileSync(path, import.meta.url), "utf8")) as unknown;
 }
 
-interface RegistryMetadata {
-  reviewedThrough: string;
-  owners: EcosystemOwners;
-}
-
-let packagedMetadata: RegistryMetadata | null | undefined;
-
-function registryMetadata(): RegistryMetadata | null {
-  if (packagedMetadata !== undefined) return packagedMetadata;
-  packagedMetadata = null;
-  if (import.meta.url.startsWith("file:")) {
-    try {
-      packagedMetadata = JSON.parse(
-        readFileSync(new URL("./registry-metadata.json", import.meta.url), "utf8"),
-      ) as RegistryMetadata;
-    } catch {
-      // Older packages and source checkouts derive the same answers by reading the registries.
-    }
-  }
-  return packagedMetadata;
-}
-
 function bundledData(warnings: string[], ebbVersion: string): ActiveData {
   let cachedReviewedThrough: string | undefined;
   const cache = new Map<string, unknown>();
@@ -235,11 +209,8 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
       contentDigest: null,
       get reviewedThrough(): string {
         if (cachedReviewedThrough === undefined) {
-          cachedReviewedThrough = registryMetadata()?.reviewedThrough;
-          if (cachedReviewedThrough === undefined) {
-            const registries = REQUIRED_BUNDLE_PATHS.filter((path) => !path.endsWith("-shas.json")).map(readSync);
-            cachedReviewedThrough = reviewedThrough(registries as Array<Record<string, unknown>>);
-          }
+          const registries = REQUIRED_BUNDLE_PATHS.filter((path) => !path.endsWith("-shas.json")).map(readSync);
+          cachedReviewedThrough = reviewedThrough(registries as Array<Record<string, unknown>>);
         }
         return cachedReviewedThrough;
       },
@@ -247,7 +218,6 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
       warnings,
     },
     readSync,
-    ownersFor: (identity) => registryMetadata()?.owners[identity],
     async read(path) {
       return readSync(path);
     },
@@ -268,7 +238,6 @@ function dataFromBundle(
     if (!content) throw new DataBundleError(`The data bundle has no ${path}.`);
     return content;
   };
-  let owners: EcosystemOwners | undefined;
   return {
     info: {
       source,
@@ -280,14 +249,6 @@ function dataFromBundle(
       warnings,
     },
     readSync,
-    ownersFor(identity) {
-      if (!owners) {
-        owners = Object.create(null) as EcosystemOwners;
-        for (const ecosystem of BUNDLED_ECOSYSTEMS)
-          addEcosystemOwners(owners, ecosystem, bundle.files[`registry/${ecosystem}.json`]);
-      }
-      return owners[identity];
-    },
     async read(path) {
       return readSync(path);
     },

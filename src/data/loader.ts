@@ -15,8 +15,6 @@ export interface DataLoader {
   read(path: string): Promise<unknown>;
   /** Optional synchronous read. If unsupported in this runtime (e.g. pure fetch), may throw or be omitted. */
   readSync?(path: string): unknown;
-  /** All registries that contain the canonical PURL identity, when indexed by the loader. */
-  ownersFor?(identity: string): readonly string[] | undefined;
 }
 
 export interface FetchLoaderOptions {

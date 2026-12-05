@@ -1,15 +1,12 @@
 name: Quickstart cold timing
 
 on:
-  schedule:
-    - cron: "31 8 * * 2"
-  push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
   workflow_dispatch:
     inputs:
       version:
-        description: Exact npm release to measure (blank uses the current release)
+        description: Exact published npm release to measure
         type: string
+        required: true
 
 permissions:
   contents: read
@@ -35,26 +32,14 @@ jobs:
           REQUESTED: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
-            version="${GITHUB_REF_NAME#v}"
-          elif [[ -n "$REQUESTED" ]]; then
-            version="$REQUESTED"
-          else
-            version="$(npm view @velella/ebb version)"
-          fi
+          version="$REQUESTED"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$ ]]
-          # Tag-triggered publication can take a few minutes before npm serves the exact version.
-          for attempt in {1..20}; do
-            if [[ "$(npm view "@velella/ebb@$version" version 2>/dev/null || true)" == "$version" ]]; then
-              echo "package=$version" >> "$GITHUB_OUTPUT"
-              echo "day=$(date --utc +%F)" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "Waiting for npm publication (attempt $attempt/20)."
-            sleep 15
-          done
-          echo "Ebb $version did not appear in the npm registry." >&2
-          exit 1
+          if [[ "$(npm view "@velella/ebb@$version" version)" != "$version" ]]; then
+            echo "Ebb $version is unavailable from the npm registry." >&2
+            exit 1
+          fi
+          echo "package=$version" >> "$GITHUB_OUTPUT"
+          echo "day=$(date --utc +%F)" >> "$GITHUB_OUTPUT"
 
   measure:
     needs: version
@@ -125,7 +110,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-          ref: main
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
@@ -136,7 +120,7 @@ jobs:
           path: quickstart-artifacts
       - run: npm ci
       - run: npm run build --silent
-      - name: Render measured baseline and enforce the release budget
+      - name: Generate the timing report and documentation preview
         env:
           PACKAGE_VERSION: ${{ needs.version.outputs.package }}
           DAY: ${{ needs.version.outputs.day }}
@@ -144,59 +128,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/quickstart"
           cp quickstart-artifacts/quickstart-{macOS,Linux,Windows}/*.json "$RUNNER_TEMP/quickstart/"
           cp quickstart-artifacts/quickstart-recording/terminal.svg docs/demo/terminal.svg
-          budget=()
-          if [[ -f tools/quickstart-budget.json ]]; then budget=(--budget tools/quickstart-budget.json); fi
           node dist/tools/quickstart-time.js report "$RUNNER_TEMP/quickstart" \
             --version "$PACKAGE_VERSION" --date "$DAY" --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --recording /ebb/demo/terminal.svg "${budget[@]}" --out "metrics/quickstart/$DAY.json"
+            --recording /ebb/demo/terminal.svg --out "metrics/quickstart/$DAY.json"
           node dist/tools/quickstart-time.js render "metrics/quickstart/$DAY.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: quickstart-publication
+          name: quickstart-preview
           path: |
             metrics/quickstart/${{ needs.version.outputs.day }}.json
             docs/QUICKSTART.md
             docs/benchmarks.md
             docs/demo/terminal.svg
           if-no-files-found: error
-
-  publish:
-    needs: [version, report]
-    if: github.repository == 'velella-sh/ebb' && (github.ref == 'refs/heads/main' || github.ref_type == 'tag')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: main
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: quickstart-publication
-      - name: Open a metrics and recording pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DAY: ${{ needs.version.outputs.day }}
-        run: |
-          git add -- "metrics/quickstart/$DAY.json" docs/QUICKSTART.md docs/benchmarks.md docs/demo/terminal.svg
-          if git diff --cached --quiet; then exit; fi
-          branch="quickstart/$GITHUB_RUN_ID"
-          if [[ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[0].number // empty')" ]]; then
-            echo "This run already opened a pull request."
-            exit
-          fi
-          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
-            git fetch --no-tags origin "refs/heads/$branch"
-            git diff --cached --exit-code FETCH_HEAD -- \
-              "metrics/quickstart/$DAY.json" docs/QUICKSTART.md docs/benchmarks.md docs/demo/terminal.svg
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git switch -c "$branch"
-            git commit -m "Update measured quickstart for $DAY"
-            git push origin "$branch"
-          fi
-          gh pr create --head "$branch" --base main --title "Update measured quickstart for $DAY" \
-            --body "Uses the published Ebb release measured in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."

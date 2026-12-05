@@ -3,7 +3,6 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
-import { addEcosystemOwners, type EcosystemOwners } from "./registry-owners.js";
 import { findPackageFileSync } from "./package-files.js";
 
 export function deriveRuleSlug(ruleId: string): string {
@@ -18,47 +17,16 @@ export interface PackedRoutes {
   excluded: string[];
   additional: string[];
   overrides: Record<string, string>;
-  catalogue?: string;
 }
 
-/** Derive package metadata without looking at an active cache or external loader. */
-export function bundledRegistryMetadata(directory: string): {
-  ids: string[];
-  reviewedThrough: string;
-  owners: EcosystemOwners;
-} {
-  const ids = new Set<string>();
-  let reviewedThrough = "";
-  const owners: EcosystemOwners = Object.create(null) as EcosystemOwners;
-  for (const ecosystem of BUNDLED_ECOSYSTEMS) {
-    const data = JSON.parse(readFileSync(join(directory, ecosystem + ".json"), "utf8")) as {
-      rules: { id: string; provenance?: { reviewedAt?: string } }[];
-    };
-    addEcosystemOwners(owners, ecosystem, data);
-    for (const { id, provenance } of data.rules) {
-      ids.add(id);
-      const review = provenance?.reviewedAt;
-      if (review && review > reviewedThrough) reviewedThrough = review;
-    }
-  }
-  return { ids: [...ids].sort(), reviewedThrough, owners };
-}
-
+/** Use the installed registry, never an active cache or an external loader, as the compression dictionary. */
 export function bundledRouteIds(directory: string): string[] {
-  return bundledRegistryMetadata(directory).ids;
-}
-
-export function unpackSignedCatalogue(source: string): Map<string, string> {
-  const routes = new Map<string, string>();
-  for (const line of source.split("\n")) {
-    const [prefix, ...entries] = line.split(" ");
-    for (const entry of entries) {
-      const [suffix, slug] = entry.split(":");
-      const id = prefix ? `${prefix}.${suffix}` : suffix!;
-      routes.set(id, slug ?? deriveRuleSlug(id));
-    }
+  const ids = new Set<string>();
+  for (const ecosystem of BUNDLED_ECOSYSTEMS) {
+    const data = JSON.parse(readFileSync(join(directory, ecosystem + ".json"), "utf8")) as { rules: { id: string }[] };
+    for (const { id } of data.rules) ids.add(id);
   }
-  return routes;
+  return [...ids].sort();
 }
 
 export const routeIdsDigest = (ids: readonly string[]) => createHash("sha256").update(ids.join("\n")).digest("hex");
@@ -83,10 +51,7 @@ export function canonicalRuleUrl(ruleId: string): string | undefined {
     const packed = JSON.parse(
       readFileSync(new URL("./public-rule-routes.json", import.meta.url), "utf8"),
     ) as PackedRoutes;
-    slugs =
-      packed.catalogue === undefined
-        ? unpackRuleRoutes(packed, bundledRouteIds(findPackageFileSync("registry", import.meta.url)))
-        : unpackSignedCatalogue(packed.catalogue);
+    slugs = unpackRuleRoutes(packed, bundledRouteIds(findPackageFileSync("registry", import.meta.url)));
   }
   const slug = slugs.get(ruleId);
   return slug === undefined ? undefined : `https://velella.sh/ebb/rules/${slug}/`;

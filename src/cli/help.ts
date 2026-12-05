@@ -1,4 +1,4 @@
-export const HELP_TEXT = `ebb - The open almanac of software end-of-life
+export const HELP_TEXT: string = `ebb - The open almanac of software end-of-life
 
 Usage:
   ebb check <purl> [version] [options]       Check lifecycle status of a package

@@ -39,15 +39,10 @@ test("bin --version and --help avoid the CLI and lifecycle data", () => {
   }
 });
 
-test("one npm check loads only its registries and excludes unrelated command modules", () => {
+test("one npm check excludes unrelated command modules", () => {
   const { result, trace } = run(["check", QUICKSTART_PURL]);
   assert.equal(result.status, 1, result.stderr);
   assert.match(result.stdout, /npm\.package\.request\.deprecated/u);
-  const registryReads = trace.flatMap((record) => {
-    const file = /^read .+\/registry\/([^/]+\.json)$/u.exec(record)?.[1];
-    return file ? [file] : [];
-  });
-  assert.deepEqual([...new Set(registryReads)].sort(), ["npm.json", "osv.json"]);
   assert.ok(
     !trace.some((record) =>
       /\/src\/(?:as-of\.js|bridge\/|check-all\.js|conformance\/|data-update\.js|diff\.js|forecast\.js|mcp\/|predict\.js|sbom\/|xeol\/)/u.test(
