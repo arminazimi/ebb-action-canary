@@ -2,7 +2,7 @@
 
 This directory contains the automated terminal recording scripts for Ebb.
 
-The recording is generated from [`terminal.tape`](terminal.tape) using [VHS](https://github.com/charmbracelet/vhs). It is reproducible across releases because every time-sensitive command fixes the evaluation date with `--as-of 2026-11-15`.
+The [cold-start workflow](https://github.com/velella-sh/ebb/actions/workflows/quickstart-time.yml) records [`terminal.tape`](terminal.tape) using [VHS](https://github.com/charmbracelet/vhs) and the exact published npm tarball. The SVG is generated from the recorded terminal transcript.
 
 ## Commands Demonstrated
 
@@ -48,6 +48,8 @@ sudo apt update && sudo apt install vhs
    ```
 2. Run VHS against the tape:
    ```bash
+   export EBB_QUICKSTART_TARBALL="$PWD/velella-ebb-0.2.1.tgz"
    vhs docs/demo/terminal.tape
+   node dist/tools/quickstart-time.js recording --out docs/demo/terminal.svg
    ```
 3. Verify that the output files (`docs/demo/terminal.svg` or `docs/demo/terminal.gif`) stay under 2 MB.

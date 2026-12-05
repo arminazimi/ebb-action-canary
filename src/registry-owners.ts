@@ -1,4 +1,4 @@
-import { purlIdentity } from "../purl.js";
+import { purlIdentity } from "./purl.js";
 
 export type EcosystemOwners = Record<string, string[]>;
 

@@ -183,10 +183,20 @@ jobs:
           git add -- "metrics/quickstart/$DAY.json" docs/QUICKSTART.md docs/benchmarks.md docs/demo/terminal.svg
           if git diff --cached --quiet; then exit; fi
           branch="quickstart/$GITHUB_RUN_ID"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git commit -m "Update measured quickstart for $DAY"
-          git push origin "$branch"
+          if [[ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[0].number // empty')" ]]; then
+            echo "This run already opened a pull request."
+            exit
+          fi
+          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            git diff --cached --exit-code FETCH_HEAD -- \
+              "metrics/quickstart/$DAY.json" docs/QUICKSTART.md docs/benchmarks.md docs/demo/terminal.svg
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch -c "$branch"
+            git commit -m "Update measured quickstart for $DAY"
+            git push origin "$branch"
+          fi
           gh pr create --head "$branch" --base main --title "Update measured quickstart for $DAY" \
             --body "Uses the published Ebb release measured in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
