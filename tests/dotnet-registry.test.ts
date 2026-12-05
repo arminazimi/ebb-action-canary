@@ -25,12 +25,13 @@ test("each .NET component rule cites an authoritative source", async () => {
         if (rule.purl.startsWith("pkg:nuget/")) {
           const id = rule.purl.slice("pkg:nuget/".length);
           const url = new URL(source.url);
+          const registration = `/v3/registration5-gz-semver2/${id.toLowerCase()}/`;
           return (
             (url.hostname === "www.nuget.org" &&
               url.pathname.split("/")[2] === id &&
               url.pathname.startsWith("/packages/")) ||
             (url.hostname === "api.nuget.org" &&
-              url.pathname === `/v3/registration5-gz-semver2/${id.toLowerCase()}/index.json`)
+              (url.pathname === `${registration}index.json` || url.pathname.startsWith(`${registration}page/`)))
           );
         }
         return /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json)$/.test(

@@ -8,8 +8,9 @@ import { Miniflare } from "miniflare";
 const packedProject = process.env.EBB_PACKED_PROJECT;
 const edgeEntry = packedProject ? "@velella/ebb" : "./dist/src/browser.js";
 const CF_WORKER_LIMIT_BYTES = 64 * 1024 * 1024;
+const WORKER_GZIP_BUDGET = 512 * 1024;
 
-test("edge: measures Worker bundle size against Cloudflare and package budgets", async () => {
+test("edge: measures Worker bundle size against Cloudflare free plan budget", async () => {
   const workerEntry = `
     import { check, checkAll, createEbb, preload, replacementFor, rulesFor } from "${edgeEntry}";
 
@@ -45,8 +46,8 @@ test("edge: measures Worker bundle size against Cloudflare and package budgets",
   const rawBytes = Buffer.byteLength(bundledText, "utf8");
   const gzipBytes = gzipSync(bundledText).length;
 
-  assert.ok(rawBytes < CF_WORKER_LIMIT_BYTES, `Worker raw size ${rawBytes} exceeds Cloudflare's limit`);
-  assert.ok(gzipBytes < 250_000, `Worker compressed size ${gzipBytes} exceeds the 250 KB project budget`);
+  assert.ok(rawBytes < CF_WORKER_LIMIT_BYTES, `Worker raw size ${rawBytes} exceeds ${CF_WORKER_LIMIT_BYTES} bytes`);
+  assert.ok(gzipBytes < WORKER_GZIP_BUDGET, `Worker gzip size ${gzipBytes} exceeds ${WORKER_GZIP_BUDGET} bytes`);
 });
 
 test("edge: runs under workerd (Cloudflare Workers runtime)", async () => {

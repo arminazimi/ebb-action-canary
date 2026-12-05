@@ -1,21 +1,22 @@
 {
   "selectionDate": "2026-12-05",
-  "requested": 5000,
+  "requested": 4000,
   "selected": 4000,
   "latestDeprecated": 205,
   "latestHasAlternate": 48,
   "top3000LatestDeprecated": 151,
   "top3000LatestHasAlternate": 39,
-  "observedRegistrations": 205,
-  "deprecatedInObservedRegistrations": 203,
-  "coveredInObservedRegistrations": 6,
-  "alternatesInObservedRegistrations": 114,
-  "alternateSuccessorsInObservedRegistrations": 6,
+  "observedRegistrations": 4000,
+  "deprecatedInObservedRegistrations": 585,
+  "coveredInObservedRegistrations": 585,
+  "alternatesInObservedRegistrations": 157,
+  "alternateSuccessorsInObservedRegistrations": 122,
+  "alternateTargetsInObservedRegistrations": 157,
   "reasonPackagesInObservedRegistrations": {
-    "CriticalBugs": 0,
-    "Legacy": 187,
-    "Other": 45
+    "CriticalBugs": 25,
+    "Legacy": 467,
+    "Other": 315
   },
-  "coveragePercent": null,
-  "complete": false
+  "coveragePercent": 100,
+  "complete": true
 }

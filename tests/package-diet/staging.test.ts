@@ -30,7 +30,10 @@ test("packing compacts JavaScript while preserving script directives, JSON value
     for (const path of [...registries, ...schemas, ...conformance]) {
       const repositoryPath = path.slice("package/".length);
       const original = readFileSync(repositoryPath, "utf8");
-      const shipped = execFileSync("tar", ["-xOzf", tarball, path], { encoding: "utf8" });
+      const shipped = execFileSync("tar", ["-xOzf", tarball, path], {
+        encoding: "utf8",
+        maxBuffer: Buffer.byteLength(original),
+      });
       assert.deepEqual(JSON.parse(shipped), JSON.parse(original), repositoryPath);
       if (repositoryPath === "registry/tables/predictions.json") {
         assert.equal(shipped, original, "preserve the signed dataset's prediction table");

@@ -41,8 +41,7 @@ jobs:
     name: draft (${{ matrix.importer }})
     runs-on: ubuntu-latest
     timeout-minutes: >-
-      ${{ ((startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')
-      || (matrix.importer == 'dotnet-2' && vars.EBB_NUGET_RANKED == 'true')) && 55 || 20 }}
+      ${{ (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false') && 55 || 20 }}
     permissions:
       contents: read
     strategy:
@@ -60,7 +59,6 @@ jobs:
           {"importer":"database-1","ecosystem":"database"},
           {"importer":"database-2","ecosystem":"database"},
           {"importer":"dotnet-1","ecosystem":"dotnet"},
-          {"importer":"dotnet-2","ecosystem":"dotnet"},
           {"importer":"endoflife-date","ecosystem":"container"},
           {"importer":"actions-archived","ecosystem":"github-actions"},
           {"importer":"github-actions-runtime","ecosystem":"github-actions"},
@@ -137,7 +135,6 @@ jobs:
           IMPORTER: ${{ matrix.importer }}
           GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags"]'), matrix.importer) && github.token || '' }}
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
-          NUGET_RANKED: ${{ vars.EBB_NUGET_RANKED }}
         run: |
           args=("$IMPORTER" --out drafts.json)
           if [[ "$IMPORTER" == kubernetes-gates ]]; then
@@ -145,9 +142,6 @@ jobs:
           fi
           if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" != false ]]; then
             args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status)
-          fi
-          if [[ "$IMPORTER" == dotnet-2 && "$NUGET_RANKED" == true ]]; then
-            args+=(--nuget-selection tools/importers/selection/nuget-top.json)
           fi
           node dist/tools/importers/run.js "${args[@]}"
       - name: Record a managed parser failure
@@ -197,7 +191,6 @@ jobs:
       - name: Keep every draft for the source comparison
         if: >-
           steps.generate.outcome == 'success'
-          && matrix.importer != 'dotnet-2'
           && (!startsWith(matrix.importer, 'pypi-')
           || (matrix.importer == 'pypi-status' && vars.EBB_PYPI_RANKED == 'false'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -209,7 +202,6 @@ jobs:
         if: >-
           steps.diff.outputs.changed == 'true'
           && (matrix.importer != 'pypi-inactive' || vars.EBB_PYPI_RANKED != 'false')
-          && (matrix.importer != 'dotnet-2' || vars.EBB_NUGET_RANKED == 'true')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: drafts-${{ matrix.importer }}
@@ -281,7 +273,7 @@ jobs:
           && '{"importer":["kubernetes-gates","helm-deprecated"]}'
           || '{"importer":[
           "ci-images-1", "cle", "container-official-images", "container-tags", "cpp-1",
-          "dart-1", "database-1", "database-2", "dotnet-1", "dotnet-2",
+          "dart-1", "database-1", "database-2", "dotnet-1",
           "endoflife-date", "actions-archived", "github-actions-runtime", "runner-images", "go-1",
           "go-2", "java-1", "java-2", "kubernetes-1", "kubernetes-gates",
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
@@ -313,10 +305,9 @@ jobs:
           && (!startsWith(matrix.importer, 'managed-')
           || (vars.EBB_MANAGED_CALENDARS == 'true'
           && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
-          && (matrix.importer != 'dotnet-2' || vars.EBB_NUGET_RANKED == 'true')
           && (!contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer)
           || (vars.EBB_K8S_HELM_REMOVALS == 'true' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)))
-          && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","dotnet-2","container-tags"]'), matrix.importer))
+          && ((!startsWith(matrix.importer, 'pypi-') && !contains(fromJSON('["actions-archived","runner-images","php-2","container-tags"]'), matrix.importer))
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
         env:
           GH_TOKEN: ${{ github.token }}
@@ -330,7 +321,7 @@ jobs:
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
-          if [[ "$IMPORTER" == php-2 || "$IMPORTER" == dotnet-2 ]]; then
+          if [[ "$IMPORTER" == php-2 ]]; then
             branch="$branch-ranked"
             pr_args+=(--draft)
           fi
@@ -392,7 +383,6 @@ jobs:
           - database-1
           - database-2
           - dotnet-1
-          - dotnet-2
           - endoflife-date
           - github-actions-runtime
           - go-1
@@ -435,7 +425,6 @@ jobs:
           steps.fetch.outcome == 'success'
           && matrix.importer != 'php-2'
           && (matrix.importer != 'pypi-status' || vars.EBB_PYPI_RANKED == 'false')
-          && matrix.importer != 'dotnet-2'
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/importers/candidate-issues.js drafts.json --max-open 10

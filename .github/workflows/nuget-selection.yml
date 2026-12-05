@@ -15,7 +15,7 @@ jobs:
   select:
     if: vars.EBB_NUGET_RANKED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     permissions:
       contents: read
     steps:

@@ -3,23 +3,32 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
-import { versContains } from "../../src/vers.js";
+import { parseVers, versContains } from "../../src/vers.js";
 import { hasArchiveReference, matchesCaptureSource } from "../../tools/archive-reference.js";
 import { PENDING_REVIEWER } from "../../tools/importers/types.js";
 
-test("the NuGet review sample agrees with promoted rules and keeps pending evidence", async () => {
+test("the published NuGet rules agree with the original review sample", async () => {
   const { ecosystem, rules } = JSON.parse(await readFile("importer-drafts/dotnet-2-ranked-review-sample.json", "utf8"));
   const registry = validateRegistryV2({ schemaVersion: "ebb.registry.v2", ecosystem, rules });
   assert.equal(registry.rules.length, 9);
   const shipped = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
-  let promoted = 0;
   for (const rule of registry.rules) {
     assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
     const published = shipped.rules.find(({ id }) => id === rule.id);
-    if (published) {
-      promoted++;
-      for (const field of ["purl", "vers", "event", "summary", "replacements"] as const) {
-        assert.deepEqual(published[field], rule[field], `${rule.id} ${field}`);
+    assert.ok(published, rule.id);
+    for (const field of ["purl", "vers", "event", "summary"] as const) {
+      assert.deepEqual(published[field], rule[field], `${rule.id} ${field}`);
+    }
+    for (const alternate of rule.replacements ?? []) {
+      const target = published.replacements?.find(
+        ({ purl, kind }) => purl === alternate.purl && kind === alternate.kind,
+      );
+      assert.ok(target, alternate.purl);
+      if (target.vers !== alternate.vers) {
+        const { constraints } = parseVers(target.vers!);
+        assert.equal(constraints.length, 1);
+        assert.equal(constraints[0]?.comparator, "=");
+        assert.ok(versContains(alternate.vers ?? "vers:nuget/*", constraints[0]!.version));
       }
     }
     for (const source of rule.sources) {
@@ -30,7 +39,6 @@ test("the NuGet review sample agrees with promoted rules and keeps pending evide
     }
   }
 
-  assert.equal(promoted, 6);
   const nest = registry.rules.find(({ purl }) => purl === "pkg:nuget/NEST")!;
   assert.ok(versContains(nest.vers, "7.17.5"));
   assert.ok(!versContains(nest.vers, "7.17.4"));

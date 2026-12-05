@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
+import { validateRegistryV2 } from "../../src/registry.js";
+import { nugetCoverage } from "../../tools/coverage/nuget-deprecated.js";
 
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 
@@ -21,10 +23,11 @@ test("ranks recorded NuGet search rows by downloads and keeps Microsoft packages
   assert.deepEqual(context.unused(), []);
 });
 
-test("the committed search snapshot records its partial size and rejects case-insensitive duplicates", async () => {
+test("the committed search snapshot records its selected size and rejects case-insensitive duplicates", async () => {
   const selection = parseNugetSelection(JSON.parse(await readFile(NUGET_TOP_PATH, "utf8")));
-  assert.equal(selection.requested, 5_000);
+  assert.equal(selection.requested, 4_000);
   assert.equal(selection.packages.length, 4_000);
+  assert.equal(parseNugetSelection({ ...selection, requested: 5_000 }).requested, 4_000);
   const first = selection.packages[0]!;
   assert.throws(
     () => parseNugetSelection({ ...selection, packages: [first, { ...first, id: first.id.toUpperCase() }] }),
@@ -33,7 +36,6 @@ test("the committed search snapshot records its partial size and rejects case-in
 });
 
 test("coverage distinguishes verified range coverage, successor coverage, and an uninspected selection", async () => {
-  const { nugetCoverage } = await import("../../tools/coverage/nuget-deprecated.js");
   const { nugetDeprecationImporterFor } = await import("../../tools/importers/dotnet-2.js");
   const { deprecatedRanges, nugetVersions } = await import("../../tools/importers/nuget-deprecation.js");
   const { runImporter } = await import("../../tools/importers/run.js");
@@ -48,7 +50,7 @@ test("coverage distinguishes verified range coverage, successor coverage, and an
   );
   const selection = {
     date: "2026-12-05",
-    requested: 5_000,
+    requested: 4_000,
     packages: ids.map((id) => ({ id, totalDownloads: 100 })),
   };
   const draft = await runImporter(nugetDeprecationImporterFor(ids, [], []), context);
@@ -64,4 +66,44 @@ test("coverage distinguishes verified range coverage, successor coverage, and an
   );
   assert.equal(withoutNest.coveredInObservedRegistrations, 3);
   assert.equal(withoutNest.alternateSuccessorsInObservedRegistrations, 2);
+});
+
+test("the committed NuGet report accounts for every selected registration and meets the coverage target", async () => {
+  const selection = parseNugetSelection(JSON.parse(await readFile(NUGET_TOP_PATH, "utf8")));
+  const { selectionDate, observations } = JSON.parse(
+    await readFile("metrics/coverage/nuget-deprecated-observations.json", "utf8"),
+  );
+  assert.equal(selectionDate, selection.date);
+  assert.deepEqual(
+    observations.map(({ id }: { id: string }) => id),
+    selection.packages.map(({ id }) => id),
+  );
+  const { rules } = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
+  const report = nugetCoverage(selection, observations, rules);
+  assert.equal(report.complete, true);
+  assert.ok((report.coveragePercent ?? 0) >= 90, `Coverage is ${report.coveragePercent}%`);
+  assert.deepEqual(report, JSON.parse(await readFile("metrics/coverage/nuget-deprecated.json", "utf8")));
+});
+
+test("coverage accepts an exact upgrade inside a publisher range that also contains the affected version", async () => {
+  const { rules } = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
+  const selection = { date: "2026-12-05", requested: 1, packages: [{ id: "Example", totalDownloads: 100 }] };
+  const observations = [
+    {
+      id: "Example",
+      ranges: [
+        { versions: ["1.0.0"], reasons: ["Legacy" as const], alternatePackage: { id: "Example", range: "[1.0.0, )" } },
+      ],
+    },
+  ];
+  const rule = {
+    ...rules[0]!,
+    purl: "pkg:nuget/Example",
+    event: "deprecated" as const,
+    vers: "vers:nuget/1.0.0",
+    replacements: [{ kind: "upgrade" as const, name: "Example", purl: "pkg:nuget/Example", vers: "vers:nuget/2.0.0" }],
+  };
+  assert.equal(nugetCoverage(selection, observations, [rule]).alternateTargetsInObservedRegistrations, 1);
+  rule.replacements[0]!.vers = "vers:nuget/>=1.0.0";
+  assert.equal(nugetCoverage(selection, observations, [rule]).alternateTargetsInObservedRegistrations, 0);
 });

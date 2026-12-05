@@ -66,7 +66,10 @@ for (const { key, kind, component, version, outside, rule } of input.cases) {
   }
 
   const packedMatch = packed.matches.find(({ ruleId }) => ruleId === rule.id);
-  if (!packedMatch) assert.deepEqual(packed.matches, [], key);
+  if (!packedMatch) {
+    const separateNuGetDeprecation = component.startsWith("pkg:nuget/") && rule.event !== "deprecated";
+    assert.deepEqual(packed.matches.filter(({ event }) => !separateNuGetDeprecation || event !== "deprecated"), [], key);
+  }
   const found = candidate.check(component, version).matches.find(({ ruleId }) => ruleId === rule.id);
   assert.ok(found, key);
   assert.equal(found.date, rule.deadline ?? null, key);

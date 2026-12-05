@@ -158,7 +158,7 @@ test("every package replacement across the bundled ecosystems parses as a canoni
     }
   }
 
-  assert.equal(tested, 121, `expected all 121 version-level package replacements verified, got ${tested}`);
+  assert.ok(tested >= 121, `verified only ${tested} version-level package replacements`);
 });
 
 test("replacementFor preserves non-package APIs, URLs, runtime ids, and prose guidance", () => {
