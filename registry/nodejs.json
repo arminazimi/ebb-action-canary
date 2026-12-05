@@ -90,7 +90,9 @@
           "name": "Node.js 22 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-18",
@@ -180,7 +182,9 @@
           "name": "Node.js 22 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.legacy",
@@ -274,7 +278,9 @@
           "name": "Node.js 22 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-19",
@@ -365,7 +371,9 @@
           "name": "Node.js 22 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-21",
@@ -456,7 +464,9 @@
           "name": "Node.js 22 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-23",
@@ -547,7 +557,9 @@
           "name": "Node.js 22 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-25",
@@ -638,7 +650,9 @@
           "name": "Node.js 22 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-24",
@@ -730,7 +744,9 @@
           "name": "Node.js 24 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-26",
@@ -822,7 +838,9 @@
           "name": "Node.js 24 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-27",
@@ -914,7 +932,9 @@
           "name": "Node.js 26 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.fs.exists",
@@ -992,7 +1012,9 @@
           "symbol": "exists",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.buffer.constructor",
@@ -1080,7 +1102,9 @@
           "symbol": "Buffer",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isarray",
@@ -1158,7 +1182,9 @@
           "symbol": "isArray",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.extend",
@@ -1236,7 +1262,9 @@
           "symbol": "_extend",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isstring",
@@ -1314,7 +1342,9 @@
           "symbol": "isString",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.url.parse",
@@ -1392,7 +1422,9 @@
           "symbol": "parse",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.createcipher",
@@ -1484,7 +1516,9 @@
           "symbol": "createDecipher",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.process.binding",
@@ -1560,7 +1594,9 @@
           "symbol": "process.binding",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.fs.rmdir-recursive",
@@ -1660,7 +1696,9 @@
           "option": "recursive",
           "argument": 1
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.tls.createsecurepair",
@@ -1738,7 +1776,9 @@
           "symbol": "createSecurePair",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isboolean",
@@ -1816,7 +1856,9 @@
           "symbol": "isBoolean",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isbuffer",
@@ -1894,7 +1936,9 @@
           "symbol": "isBuffer",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isdate",
@@ -1972,7 +2016,9 @@
           "symbol": "isDate",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.iserror",
@@ -2050,7 +2096,9 @@
           "symbol": "isError",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isfunction",
@@ -2128,7 +2176,9 @@
           "symbol": "isFunction",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isnull",
@@ -2206,7 +2256,9 @@
           "symbol": "isNull",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isnullorundefined",
@@ -2284,7 +2336,9 @@
           "symbol": "isNullOrUndefined",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isnumber",
@@ -2362,7 +2416,9 @@
           "symbol": "isNumber",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isobject",
@@ -2440,7 +2496,9 @@
           "symbol": "isObject",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isprimitive",
@@ -2518,7 +2576,9 @@
           "symbol": "isPrimitive",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isregexp",
@@ -2596,7 +2656,9 @@
           "symbol": "isRegExp",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.issymbol",
@@ -2674,7 +2736,9 @@
           "symbol": "isSymbol",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.isundefined",
@@ -2752,7 +2816,9 @@
           "symbol": "isUndefined",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.log",
@@ -2830,7 +2896,9 @@
           "symbol": "log",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.print",
@@ -2908,7 +2976,9 @@
           "symbol": "print",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.puts",
@@ -2986,7 +3056,9 @@
           "symbol": "puts",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.debug",
@@ -3064,7 +3136,9 @@
           "symbol": "debug",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.error",
@@ -3142,7 +3216,9 @@
           "symbol": "error",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.slowbuffer",
@@ -3234,7 +3310,9 @@
           "symbol": "SlowBuffer",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.os.tmpdir",
@@ -3312,7 +3390,9 @@
           "symbol": "tmpDir",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.os.getnetworkinterfaces",
@@ -3390,7 +3470,9 @@
           "symbol": "getNetworkInterfaces",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.createcredentials",
@@ -3468,7 +3550,9 @@
           "symbol": "createCredentials",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.credentials",
@@ -3546,7 +3630,9 @@
           "symbol": "Credentials",
           "shape": "construct"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.prng",
@@ -3652,7 +3738,9 @@
           "symbol": "rng",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.fips",
@@ -3730,7 +3818,9 @@
           "symbol": "fips",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.default-encoding",
@@ -3807,7 +3897,9 @@
           "symbol": "DEFAULT_ENCODING",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.process.assert",
@@ -3883,7 +3975,9 @@
           "symbol": "process.assert",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.module.createrequirefrompath",
@@ -3961,7 +4055,9 @@
           "symbol": "createRequireFromPath",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.process.mainmodule",
@@ -4037,7 +4133,9 @@
           "symbol": "process.mainModule",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.module.parent",
@@ -4113,7 +4211,9 @@
           "symbol": "module.parent",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.process.getactive",
@@ -4201,7 +4301,9 @@
           "symbol": "process._getActiveHandles",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.process.tickcallback",
@@ -4276,7 +4378,9 @@
           "symbol": "process._tickCallback",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.tousvstring",
@@ -4354,7 +4458,9 @@
           "symbol": "toUSVString",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.util.types.isnativeerror",
@@ -4432,7 +4538,9 @@
           "symbol": "types.isNativeError",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.fs.access-constants",
@@ -4552,7 +4660,9 @@
           "symbol": "X_OK",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.timers.enroll",
@@ -4630,7 +4740,9 @@
           "symbol": "enroll",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.timers.unenroll",
@@ -4708,7 +4820,9 @@
           "symbol": "unenroll",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.timers.active",
@@ -4786,7 +4900,9 @@
           "symbol": "active",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.timers.unrefactive",
@@ -4864,7 +4980,9 @@
           "symbol": "_unrefActive",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.child-process.customfds",
@@ -4964,7 +5082,9 @@
           "option": "customFds",
           "argument": 2
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.vm.script.producecacheddata",
@@ -5046,7 +5166,9 @@
           "option": "produceCachedData",
           "argument": 1
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.rsa-pss-options",
@@ -5182,7 +5304,9 @@
           "option": "mgf1Hash",
           "argument": 1
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.hash",
@@ -5274,7 +5398,9 @@
           "symbol": "Hash",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.hmac",
@@ -5366,7 +5492,9 @@
           "symbol": "Hmac",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.fs.stats",
@@ -5457,7 +5585,9 @@
           "symbol": "Stats",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.crypto.certificate",
@@ -5535,7 +5665,9 @@
           "symbol": "Certificate",
           "shape": "construct"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.assert.calltracker",
@@ -5612,7 +5744,9 @@
           "symbol": "CallTracker",
           "shape": "construct"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.module.register",
@@ -5690,7 +5824,9 @@
           "symbol": "register",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.path.makelong",
@@ -5768,7 +5904,9 @@
           "symbol": "_makeLong",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.async-hooks.currentid",
@@ -5846,7 +5984,9 @@
           "symbol": "currentId",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.async-hooks.triggerid",
@@ -5924,7 +6064,9 @@
           "symbol": "triggerId",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.tls.convertnpnprotocols",
@@ -6001,7 +6143,9 @@
           "symbol": "convertNPNProtocols",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.tls.parsecertstring",
@@ -6078,7 +6222,9 @@
           "symbol": "parseCertString",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.tls.cryptostream",
@@ -6156,7 +6302,9 @@
           "symbol": "CryptoStream",
           "shape": "construct"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.tls.securepair",
@@ -6234,7 +6382,9 @@
           "symbol": "SecurePair",
           "shape": "construct"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.net.setsimultaneousaccepts",
@@ -6311,7 +6461,9 @@
           "symbol": "_setSimultaneousAccepts",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.intl.v8breakiterator",
@@ -6387,7 +6539,9 @@
           "symbol": "Intl.v8BreakIterator",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.vm.runindebugcontext",
@@ -6464,7 +6618,9 @@
           "symbol": "runInDebugContext",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.fs.lchmod",
@@ -6555,7 +6711,9 @@
           "symbol": "lchmodSync",
           "shape": "call"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.require.extensions",
@@ -6630,7 +6788,9 @@
           "symbol": "require.extensions",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.repl.builtinmodules",
@@ -6708,7 +6868,9 @@
           "symbol": "builtinModules",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.symbol.repl.builtinlibs",
@@ -6786,7 +6948,9 @@
           "symbol": "_builtinLibs",
           "shape": "reference"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note."
     },
     {
       "id": "nodejs.runtime.eol-22",
@@ -6877,7 +7041,9 @@
           "name": "Node.js 24 LTS",
           "kind": "upgrade"
         }
-      ]
+      ],
+      "confidence": "likely",
+      "confidenceNote": "No second official document or sole-publisher note."
     }
   ]
 }
