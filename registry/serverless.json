@@ -509,14 +509,14 @@
           "note": "AWS lists this identifier as a supported Lambda runtime. Validate the function and dependencies before changing runtimes."
         }
       ],
-      "deadline": "2027-04-30",
+      "deadline": "2027-05-30",
       "sources": [
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-11-28",
-          "archiveUrl": "https://web.archive.org/web/20261030000000/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "archivedAt": "2026-10-30"
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://example.test/isolated-vendor-fixture",
+          "archivedAt": "2026-12-05"
         }
       ],
       "provenance": {
@@ -555,6 +555,9 @@
             "purpose": "Validate the updated SAM, Serverless Framework, or Terraform declaration before deploy."
           }
         ]
+      },
+      "x-ical": {
+        "sequence": 1
       }
     },
     {
