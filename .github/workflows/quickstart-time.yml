@@ -243,6 +243,8 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: fixture-1265-recording-output-20261205
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: quickstart-recording
@@ -254,8 +256,7 @@ jobs:
           git add docs/demo/terminal.svg
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          branch="fixture-1265-recording-$GITHUB_RUN_ID"
-          git switch -c "$branch"
+          branch="fixture-1265-recording-output-20261205"
           git commit -m "Capture Ebb 0.2.1 terminal baseline"
           git push origin "$branch"
           gh pr create --head "$branch" --base validate-1265-candidate-20261205 \
