@@ -23,7 +23,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2020-08-13",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release."
@@ -49,7 +81,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2020-11-13",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release."
@@ -75,7 +139,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2026-09-09",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release."
@@ -101,7 +197,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2027-02-10",
       "replacement": "Follow the Helm upgrade documentation to move to a maintained release."
@@ -127,7 +255,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2024-10-31",
       "x-infrastructure": {
@@ -155,7 +315,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2025-09-30",
       "x-infrastructure": {
@@ -183,7 +375,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2026-09-30",
       "x-infrastructure": {
@@ -211,7 +435,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       }
     },
     {
@@ -235,7 +491,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       }
     },
     {
@@ -259,7 +547,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2026-12-31",
       "x-infrastructure": {
@@ -287,7 +607,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2026-12-31",
       "x-infrastructure": {
@@ -315,7 +667,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2027-12-31",
       "x-infrastructure": {
@@ -343,7 +727,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2027-12-31",
       "x-infrastructure": {
@@ -371,7 +787,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2028-12-31",
       "x-infrastructure": {
@@ -399,7 +847,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2028-12-31",
       "x-infrastructure": {
@@ -432,7 +912,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2027-01-31",
       "x-infrastructure": {
@@ -465,7 +977,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2029-01-31",
       "x-infrastructure": {
@@ -498,7 +1042,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2031-01-31",
       "x-infrastructure": {
@@ -531,7 +1107,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2033-08-31",
       "x-infrastructure": {
@@ -564,7 +1172,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2035-06-30",
       "x-infrastructure": {
@@ -592,7 +1232,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       },
       "deadline": "2025-12-03"
     },
@@ -622,7 +1294,39 @@
         "observedAt": "2026-11-28",
         "reviewedAt": "2026-11-28",
         "reviewer": "unreviewed",
-        "method": "manual"
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          }
+        ]
       }
     }
   ]
