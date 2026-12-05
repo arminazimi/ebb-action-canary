@@ -101,3 +101,16 @@ Exit code `1` when at least one rule is already stale; `0` when the list is empt
 [`.github/workflows/stale-rules.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/stale-rules.yml) runs every Monday, writes `stale-rules.json` for the badge endpoint, and opens or updates **one** issue labeled `good first issue` with the stale and soon-stale checklists.
 
 The shields endpoint file is `stale-rules.json` (produced by `npm run badges` / the Badges workflow).
+
+
+Each finding includes `reviewDue`, the last day in the review window.
+The rule becomes stale on the following UTC day. When an evidence trail is
+recorded, the finding also returns the original `checks` entries.
+
+```ts
+import { stale } from "@velella/ebb";
+
+for (const rule of stale({ asOf: "2027-01-01" }).stale) {
+  console.log(rule.ruleId, rule.reviewDue, rule.checks ?? []);
+}
+```

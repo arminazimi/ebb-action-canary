@@ -12,6 +12,7 @@ import { lifecycleEvents, validateRegistryV2 } from "../src/registry.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { defaultRuleFiles, lintRuleFiles, renderRuleLintText } from "../src/rule-lint.js";
 import { parseVers, versContains, versionScheme } from "../src/vers/index.js";
+import { writeReviewTrails } from "./review-trail.js";
 import { checkCases, matchingRules, readCases, registryRules, renderCaseFailure } from "./rule-cases.js";
 
 const toolRoot = fileURLToPath(new URL("../../", import.meta.url));
@@ -128,7 +129,7 @@ function choice<T extends string>(value: string, choices: readonly T[]): T {
 
 type Ask = (label: string, fallback?: string) => Promise<string>;
 
-export async function runNewRule(root: string, ask: Ask, today: string): Promise<string[]> {
+export async function runNewRule(root: string, ask: Ask, today: string, recordTrail = false): Promise<string[]> {
   const purl = await ask("Unversioned package URL");
   const identity = purlIdentity(purl);
   if (purl !== identity || parsePurl(purl).version) throw new Error(`Use the canonical unversioned PURL: ${identity}`);
@@ -154,7 +155,7 @@ export async function runNewRule(root: string, ask: Ask, today: string): Promise
   const miss = await ask("A released version outside the range");
   const answer = await ask(`Write ${id} and cases for ${match} / ${miss}? Type yes to continue`);
   if (answer !== "yes") return [];
-  return addRule(
+  const files = await addRule(
     root,
     {
       id,
@@ -167,11 +168,13 @@ export async function runNewRule(root: string, ask: Ask, today: string): Promise
       severity,
       ...(deadline ? { deadline } : {}),
       sources: [{ url, title: sourceTitle, accessedAt }],
-      provenance: { reviewer, observedAt: accessedAt, reviewedAt: today, method: "manual" },
+      provenance: { reviewer, reviewers: [reviewer], observedAt: accessedAt, reviewedAt: today, method: "manual" },
     },
     match,
     miss,
   );
+  if (recordTrail) await writeReviewTrails(root, { today, ids: [id], live: true, write: true });
+  return files;
 }
 
 async function main(): Promise<void> {
@@ -189,7 +192,7 @@ async function main(): Promise<void> {
     return line.value.trim() || fallback || "";
   };
   try {
-    const files = await runNewRule(process.cwd(), ask, new Intl.DateTimeFormat("sv-SE").format(new Date()));
+    const files = await runNewRule(process.cwd(), ask, new Intl.DateTimeFormat("sv-SE").format(new Date()), true);
     if (files.length === 0) console.log("No files written.");
     else {
       console.log(
