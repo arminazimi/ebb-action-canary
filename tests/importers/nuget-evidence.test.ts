@@ -59,10 +59,8 @@ test("published NuGet capture links name the matching package evidence", async (
   for (const rule of rules) {
     for (const source of rule.sources.filter(({ archiveUrl }) => archiveUrl?.startsWith(archivePrefix))) {
       const path = source.archiveUrl!.slice(archivePrefix.length + 41);
-      assert.equal(
-        path,
-        `importer-evidence/nuget/${source.archivedAt}/${rule.purl.slice("pkg:nuget/".length).toLowerCase()}.json`,
-      );
+      const packageId = new URL(source.url).pathname.split("/")[3];
+      assert.equal(path, `importer-evidence/nuget/${source.archivedAt}/${packageId}.json`);
       const key = `${path}:${source.url}`;
       if (checked.has(key)) continue;
       checked.add(key);

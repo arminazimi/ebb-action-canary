@@ -83,7 +83,12 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   const expected = importers
     .filter((importer) => {
       const file = `${importer.ecosystem}.json`;
-      return isRegistryFile(file) && existsSync(resolve("registry", file)) && !UNSCHEDULED_IMPORTERS.has(importer.id);
+      return (
+        isRegistryFile(file) &&
+        existsSync(resolve("registry", file)) &&
+        !UNSCHEDULED_IMPORTERS.has(importer.id) &&
+        importer.id !== "dotnet-2"
+      );
     })
     .map((importer) => [importer.id, importer.ecosystem])
     .sort();
@@ -115,4 +120,18 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   assert.deepEqual(workflow.permissions, {});
   assert.deepEqual(workflow.jobs.draft.permissions, { contents: "read" });
   assert.deepEqual(workflow.jobs.propose.permissions, { contents: "write", "pull-requests": "write" });
+});
+
+test("the dedicated NuGet workflow is scheduled and uses the pinned selection", async () => {
+  const { parse } = await import("yaml");
+  const workflow = parse(await read(".github/workflows/nuget-drafts.yml"));
+  assert.ok(workflow.on.schedule.length);
+  assert.ok(workflow.on.workflow_dispatch);
+  assert.deepEqual(workflow.jobs.draft.permissions, { contents: "read" });
+  assert.deepEqual(workflow.jobs.publish.permissions, { contents: "write", "pull-requests": "write" });
+  assert.ok(
+    workflow.jobs.draft.steps.some(({ run }: { run?: string }) =>
+      run?.includes("dotnet-2 --nuget-selection tools/importers/selection/nuget-top.json"),
+    ),
+  );
 });

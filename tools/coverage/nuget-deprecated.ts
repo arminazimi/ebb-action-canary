@@ -59,8 +59,9 @@ export function nugetCoverage(
               )
                 return false;
               const targetVers = replacement.vers ?? "vers:nuget/*";
-              if (kind === "successor") return expectedVers === undefined || targetVers === expectedVers;
-              if (range.versions.some((affected) => versContains(targetVers, affected))) return false;
+              if (kind === "successor" && (expectedVers === undefined || targetVers === expectedVers)) return true;
+              if (kind === "upgrade" && range.versions.some((affected) => versContains(targetVers, affected)))
+                return false;
               if (expectedVers === undefined || targetVers === expectedVers) return true;
               const { constraints } = parseVers(targetVers);
               return (

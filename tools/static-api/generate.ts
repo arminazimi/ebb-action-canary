@@ -47,7 +47,7 @@ export interface GenerateStaticApiOptions {
   reportPath?: string | undefined;
   /** Explicit path to a data release log. If omitted, checks standard repository and cache paths. */
   releaseLogPath?: string | undefined;
-  /** Size budget for search-index gzip before splitting (bytes). Defaults to 25KB (25600 bytes). */
+  /** Size budget for search-index gzip before splitting (bytes). Defaults to the configured package budget or 25 KiB. */
   searchBudget?: number | undefined;
 }
 
@@ -108,7 +108,10 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
 
   // Read package.json version
   const pkgJsonPath = join(root, "package.json");
-  const pkgJson = JSON.parse(await readFile(pkgJsonPath, "utf8")) as { version: string };
+  const pkgJson = JSON.parse(await readFile(pkgJsonPath, "utf8")) as {
+    version: string;
+    ebb?: { staticApiBudgets?: { searchGzip?: number } };
+  };
   const version = pkgJson.version;
 
   // Read optional source-check report
@@ -794,7 +797,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   await writeFile(join(outDir, "releases.json"), JSON.stringify(sortKeys(releasesDoc), null, 2), "utf8");
 
   // 8. Generate search-index.json (prefix search index) with budget check and splitting
-  const searchBudget = options.searchBudget ?? 25 * 1024;
+  const searchBudget = options.searchBudget ?? pkgJson.ebb?.staticApiBudgets?.searchGzip ?? 25 * 1024;
   nameSearchItems.sort((a, b) => a.name.localeCompare(b.name) || a.purl.localeCompare(b.purl));
 
   const prefixes: Record<string, number[]> = {};

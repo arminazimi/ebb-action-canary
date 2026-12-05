@@ -2305,6 +2305,13 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20261205150641id_/https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json"
+        },
+        {
+          "title": "Microsoft.Identity.Client NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
         }
       ],
       "provenance": {
@@ -2350,17 +2357,14 @@
           "purl": "pkg:nuget/Microsoft.Identity.Client",
           "name": "Microsoft.Identity.Client",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/4.93.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
         "checkedAt": "2026-12-05"
-      },
-      "singleSource": {
-        "reason": "second-source-unavailable",
-        "note": "NuGet registration contains the exact publisher flags and alternate package. A replay of the Gallery notice could not be verified."
       }
     },
     {
@@ -3432,7 +3436,9 @@
         {
           "purl": "pkg:nuget/Microsoft.Identity.Client",
           "name": "Microsoft.Identity.Client",
-          "kind": "successor"
+          "kind": "upgrade",
+          "vers": "vers:nuget/4.93.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -3458,6 +3464,13 @@
         {
           "title": "Microsoft.Identity.Client NuGet registration page",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.55.0/4.77.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
+        },
+        {
+          "title": "Microsoft.Identity.Client NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json",
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
@@ -4384,7 +4397,9 @@
         {
           "purl": "pkg:nuget/Microsoft.Identity.Client",
           "name": "Microsoft.Identity.Client",
-          "kind": "successor"
+          "kind": "successor",
+          "vers": "vers:nuget/4.93.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -4406,6 +4421,13 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.extensions.msal.json"
+        },
+        {
+          "title": "Microsoft.Identity.Client NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.client/page/4.77.1/4.93.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.client.json"
         }
       ],
       "provenance": {
@@ -12706,7 +12728,9 @@
         {
           "purl": "pkg:nuget/Microsoft.Identity.Abstractions",
           "name": "Microsoft.Identity.Abstractions",
-          "kind": "successor"
+          "kind": "upgrade",
+          "vers": "vers:nuget/12.8.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -21533,7 +21557,8 @@
           "purl": "pkg:nuget/OpenTelemetry",
           "name": "OpenTelemetry",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/1.21.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -21548,12 +21573,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentracing.json"
+        },
+        {
+          "title": "OpenTelemetry NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -22499,7 +22527,8 @@
           "purl": "pkg:nuget/Azure.Identity",
           "name": "Azure.Identity",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/1.21.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -22514,12 +22543,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.rest.clientruntime.azure.authentication.json"
+        },
+        {
+          "title": "Azure.Identity NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/azure.identity/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/azure.identity.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -30474,7 +30506,8 @@
           "purl": "pkg:nuget/Microsoft.Identity.Web.UI",
           "name": "Microsoft.Identity.Web.UI",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/4.18.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -30489,12 +30522,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.authentication.azuread.ui.json"
+        },
+        {
+          "title": "Microsoft.Identity.Web.UI NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/3.6.1/4.18.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.ui.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -30546,7 +30582,8 @@
           "purl": "pkg:nuget/Microsoft.Identity.Web.UI",
           "name": "Microsoft.Identity.Web.UI",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/4.18.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -30575,6 +30612,13 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.aspnetcore.authentication.azuread.ui.json"
+        },
+        {
+          "title": "Microsoft.Identity.Web.UI NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identity.web.ui/page/3.6.1/4.18.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/microsoft.identity.web.ui.json"
         }
       ],
       "provenance": {
@@ -30905,7 +30949,8 @@
           "purl": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "name": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/1.21.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -30920,12 +30965,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.jaeger.json"
+        },
+        {
+          "title": "OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.opentelemetryprotocol.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -30977,7 +31025,8 @@
           "purl": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "name": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/1.21.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -30992,12 +31041,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.zipkin.json"
+        },
+        {
+          "title": "OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.opentelemetryprotocol.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -31049,7 +31101,8 @@
           "purl": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "name": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/1.21.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -31064,12 +31117,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.zipkin.json"
+        },
+        {
+          "title": "OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.opentelemetryprotocol.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -31115,13 +31171,14 @@
       "title": "OpenTelemetry.Exporter.Zipkin is deprecated on NuGet",
       "summary": "NuGet marks 1 listed stable version(s) of OpenTelemetry.Exporter.Zipkin as deprecated (reasons: Other). The publisher's message: \"This version has a bug and it is recommended to upgrade to version 1.5.1.\"",
       "severity": "medium",
-      "replacement": "OpenTelemetry.Exporter.Zipkin",
+      "replacement": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
       "replacements": [
         {
-          "purl": "pkg:nuget/OpenTelemetry.Exporter.Zipkin",
-          "name": "OpenTelemetry.Exporter.Zipkin",
-          "kind": "upgrade",
-          "vers": "vers:nuget/1.5.1"
+          "purl": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol",
+          "name": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
+          "kind": "successor",
+          "vers": "vers:nuget/1.21.0",
+          "note": "The publisher’s originally recommended 1.5.1 now has its own deprecation flag. That release names this successor."
         }
       ],
       "noDeadline": {
@@ -31136,12 +31193,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.zipkin.json"
+        },
+        {
+          "title": "OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.opentelemetryprotocol.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -31193,7 +31253,8 @@
           "purl": "pkg:nuget/OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "name": "OpenTelemetry.Exporter.OpenTelemetryProtocol",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/1.21.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -31208,12 +31269,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.zipkin.json"
+        },
+        {
+          "title": "OpenTelemetry.Exporter.OpenTelemetryProtocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry.exporter.opentelemetryprotocol/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.exporter.opentelemetryprotocol.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -37343,7 +37407,8 @@
           "purl": "pkg:nuget/NuGet.Protocol",
           "name": "NuGet.Protocol",
           "kind": "alternative",
-          "note": "Use the modern NuGet client SDK package for working with package feeds."
+          "note": "Use the modern NuGet client SDK package for working with package feeds. Verified unaffected release in the target package registration.",
+          "vers": "vers:nuget/8.0.0"
         }
       ],
       "noDeadline": {
@@ -37363,6 +37428,13 @@
           "title": "NuGet Client SDK and NuGet.Protocol guidance",
           "url": "https://learn.microsoft.com/en-us/nuget/reference/nuget-client-sdk",
           "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "NuGet.Protocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/6.11.2/8.0.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.json"
         }
       ],
       "provenance": {
@@ -38863,7 +38935,8 @@
           "purl": "pkg:nuget/Sentry",
           "name": "Sentry",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/7.1.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -38878,12 +38951,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sharpraven.json"
+        },
+        {
+          "title": "Sentry NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -41585,7 +41661,8 @@
           "purl": "pkg:nuget/Sentry",
           "name": "Sentry",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/7.1.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -41600,12 +41677,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.protocol.json"
+        },
+        {
+          "title": "Sentry NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -42293,7 +42373,8 @@
           "purl": "pkg:nuget/Sentry",
           "name": "Sentry",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/7.1.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -42308,12 +42389,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.platformabstractions.json"
+        },
+        {
+          "title": "Sentry NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/sentry/page/6.11.1/14.12.1-dump1.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/sentry.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -43373,7 +43457,8 @@
           "purl": "pkg:nuget/EPPlus",
           "name": "EPPlus",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/8.7.3",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -43388,12 +43473,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/epplus.core.json"
+        },
+        {
+          "title": "EPPlus NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/epplus/page/8.6.4/9.0.0-preview2.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/epplus.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -43855,7 +43943,8 @@
           "purl": "pkg:nuget/OpenTelemetry",
           "name": "OpenTelemetry",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/1.21.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -43870,12 +43959,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentracing.contrib.netcore.json"
+        },
+        {
+          "title": "OpenTelemetry NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/opentelemetry/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/opentelemetry.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -48799,7 +48891,8 @@
           "purl": "pkg:nuget/Prism.Plugin.Popups",
           "name": "Prism.Plugin.Popups",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/8.0.76",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -48814,12 +48907,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/prism.plugin.popups.unity.json"
+        },
+        {
+          "title": "Prism.Plugin.Popups NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/prism.plugin.popups/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/prism.plugin.popups.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -59678,7 +59774,8 @@
           "purl": "pkg:nuget/NuGet.Protocol",
           "name": "NuGet.Protocol",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/8.0.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -59693,12 +59790,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.core.types.json"
+        },
+        {
+          "title": "NuGet.Protocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/6.11.2/8.0.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -59822,7 +59922,8 @@
           "purl": "pkg:nuget/NuGet.Protocol",
           "name": "NuGet.Protocol",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/8.0.0",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -59837,12 +59938,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.core.v3.json"
+        },
+        {
+          "title": "NuGet.Protocol NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/nuget.protocol/page/6.11.2/8.0.0.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/nuget.protocol.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",
@@ -60593,7 +60697,8 @@
           "purl": "pkg:nuget/OpenIddict.AspNetCore",
           "name": "OpenIddict.AspNetCore",
           "kind": "successor",
-          "vers": "vers:nuget/*"
+          "vers": "vers:nuget/7.10.1",
+          "note": "Verified unaffected release in the target package registration."
         }
       ],
       "noDeadline": {
@@ -60608,12 +60713,15 @@
           "accessedAt": "2026-12-05",
           "archivedAt": "2026-12-05",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/aspnet.security.openidconnect.primitives.json"
+        },
+        {
+          "title": "OpenIddict.AspNetCore NuGet registration for the replacement release",
+          "url": "https://api.nuget.org/v3/registration5-gz-semver2/openiddict.aspnetcore/index.json",
+          "accessedAt": "2026-12-05",
+          "archivedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/openiddict.aspnetcore.json"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "NuGet registration contains the publisher notice for these versions."
-      },
       "provenance": {
         "observedAt": "2026-12-05",
         "reviewedAt": "2026-12-05",

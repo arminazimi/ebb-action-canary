@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
-import { versContains } from "../../src/vers.js";
+import { parseVers, versContains } from "../../src/vers.js";
 import { hasArchiveReference, matchesCaptureSource } from "../../tools/archive-reference.js";
 import { PENDING_REVIEWER } from "../../tools/importers/types.js";
 
@@ -16,8 +16,20 @@ test("the published NuGet rules agree with the original review sample", async ()
     assert.equal(rule.provenance.reviewer, PENDING_REVIEWER);
     const published = shipped.rules.find(({ id }) => id === rule.id);
     assert.ok(published, rule.id);
-    for (const field of ["purl", "vers", "event", "summary", "replacements"] as const) {
+    for (const field of ["purl", "vers", "event", "summary"] as const) {
       assert.deepEqual(published[field], rule[field], `${rule.id} ${field}`);
+    }
+    for (const alternate of rule.replacements ?? []) {
+      const target = published.replacements?.find(
+        ({ purl, kind }) => purl === alternate.purl && kind === alternate.kind,
+      );
+      assert.ok(target, alternate.purl);
+      if (target.vers !== alternate.vers) {
+        const { constraints } = parseVers(target.vers!);
+        assert.equal(constraints.length, 1);
+        assert.equal(constraints[0]?.comparator, "=");
+        assert.ok(versContains(alternate.vers ?? "vers:nuget/*", constraints[0]!.version));
+      }
     }
     for (const source of rule.sources) {
       if (!source.archiveUrl) continue;

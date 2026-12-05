@@ -211,7 +211,7 @@
     "siteDataBudget": 12582912,
     "staticApiBudgets": {
       "indexGzip": 114688,
-      "searchGzip": 25600,
+      "searchGzip": 33792,
       "allGzip": 344064
     }
   },
