@@ -84,3 +84,26 @@ test("the committed NuGet report accounts for every selected registration and me
   assert.ok((report.coveragePercent ?? 0) >= 90, `Coverage is ${report.coveragePercent}%`);
   assert.deepEqual(report, JSON.parse(await readFile("metrics/coverage/nuget-deprecated.json", "utf8")));
 });
+
+test("coverage accepts an exact upgrade inside a publisher range that also contains the affected version", async () => {
+  const { rules } = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
+  const selection = { date: "2026-12-05", requested: 1, packages: [{ id: "Example", totalDownloads: 100 }] };
+  const observations = [
+    {
+      id: "Example",
+      ranges: [
+        { versions: ["1.0.0"], reasons: ["Legacy" as const], alternatePackage: { id: "Example", range: "[1.0.0, )" } },
+      ],
+    },
+  ];
+  const rule = {
+    ...rules[0]!,
+    purl: "pkg:nuget/Example",
+    event: "deprecated" as const,
+    vers: "vers:nuget/1.0.0",
+    replacements: [{ kind: "upgrade" as const, name: "Example", purl: "pkg:nuget/Example", vers: "vers:nuget/2.0.0" }],
+  };
+  assert.equal(nugetCoverage(selection, observations, [rule]).alternateTargetsInObservedRegistrations, 1);
+  rule.replacements[0]!.vers = "vers:nuget/>=1.0.0";
+  assert.equal(nugetCoverage(selection, observations, [rule]).alternateTargetsInObservedRegistrations, 0);
+});

@@ -7,7 +7,7 @@ permalink: /size/
 
 # Package Size and Budget
 
-The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 550,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 4,850,000 bytes (`ebb.unpackedSizeBudget`).
+The npm package has no runtime dependencies. CI enforces both limits in [package.json](https://github.com/velella-sh/ebb/blob/main/package.json). The compressed npm tarball may be at most 660,000 bytes (`ebb.sizeBudget`). Its extracted files may total at most 6,900,000 bytes (`ebb.unpackedSizeBudget`).
 
 Consumers can import `@velella/ebb/data/<ecosystem>` to bundle a single ecosystem. See the [dated performance measurements](/benchmarks/) for application bundle sizes and timings.
 
@@ -48,3 +48,5 @@ The eval-task, source-heal, and source-report schemas serve repository tooling. 
 Document why the increase is needed and the measured change. Update the affected `ebb.sizeBudget` or `ebb.unpackedSizeBudget` in `package.json`, then run `npm run size`. The release workflow checks both limits again against the exact published npm artifact.
 
 The Kubernetes gate and Helm chart preview measured 4,665,768 unpacked npm bytes, 63,042 gzip API index bytes, and 8,910,823 site data bytes. The follow-up Helm import measured 4,815,268 unpacked bytes and 66,547 gzip API index bytes. The adjusted limits are 4,850,000 unpacked bytes, 66 KiB for the gzip API index, and 9 MiB for site data.
+
+The full NuGet cohort ships 793 additional deprecation ranges in the offline registry. The measured candidate contained 642,825 packed npm bytes and 6,784,416 unpacked bytes. Its gzip API index and all-rules response measured 111,079 and 334,039 bytes. Generated site data measured 12,333,805 bytes. The adjusted limits reserve 660,000 packed bytes, 6,900,000 unpacked bytes, 112 KiB for the gzip API index, 336 KiB for the gzip all-rules response, and 12 MiB for site data.

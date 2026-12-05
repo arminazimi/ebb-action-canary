@@ -2,7 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { versContains } from "../../src/vers.js";
+import { parseVers, versContains } from "../../src/vers.js";
 import { alternateVers, deprecatedRanges, nugetVersions } from "../importers/nuget-deprecation.js";
 import type { NuGetObservation, NuGetObservationSample, NuGetReason } from "../importers/nuget-deprecation.js";
 import { readRecording, replayContext } from "../importers/recording.js";
@@ -52,12 +52,23 @@ export function nugetCoverage(
         matches.some(
           (rule) =>
             versContains(rule.vers, version) &&
-            rule.replacements?.some(
-              (replacement) =>
-                replacement.kind === kind &&
-                replacement.purl.toLowerCase() === `pkg:nuget/${expected.id.toLowerCase()}` &&
-                (expectedVers === undefined || (replacement.vers ?? "vers:nuget/*") === expectedVers),
-            ),
+            rule.replacements?.some((replacement) => {
+              if (
+                replacement.kind !== kind ||
+                replacement.purl.toLowerCase() !== `pkg:nuget/${expected.id.toLowerCase()}`
+              )
+                return false;
+              const targetVers = replacement.vers ?? "vers:nuget/*";
+              if (kind === "successor") return expectedVers === undefined || targetVers === expectedVers;
+              if (range.versions.some((affected) => versContains(targetVers, affected))) return false;
+              if (expectedVers === undefined || targetVers === expectedVers) return true;
+              const { constraints } = parseVers(targetVers);
+              return (
+                constraints.length === 1 &&
+                constraints[0]?.comparator === "=" &&
+                versContains(expectedVers, constraints[0].version)
+              );
+            }),
         ),
       );
     });

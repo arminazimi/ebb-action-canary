@@ -206,13 +206,13 @@
     "node": ">=22"
   },
   "ebb": {
-    "sizeBudget": 550000,
-    "unpackedSizeBudget": 4850000,
-    "siteDataBudget": 9437184,
+    "sizeBudget": 660000,
+    "unpackedSizeBudget": 6900000,
+    "siteDataBudget": 12582912,
     "staticApiBudgets": {
-      "indexGzip": 67584,
+      "indexGzip": 114688,
       "searchGzip": 25600,
-      "allGzip": 256000
+      "allGzip": 344064
     }
   },
   "devDependencies": {
