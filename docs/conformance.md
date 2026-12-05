@@ -28,3 +28,11 @@ Replace `node` and its argument with your adapter command. Append any adapter op
 For offline integration outside npm, download the `ebb-conformance` archive from [GitHub Releases](https://github.com/velella-sh/ebb/releases). Its README explains how to pass the same messages to your adapter from any runner. The [adapter protocol](https://github.com/velella-sh/ebb/blob/main/conformance/adapters/README.md) is line-delimited JSON.
 
 The default suite includes boundary cases for SemVer, PEP 440 (`pypi`), Go and Maven, undated and historical cases, and canonical PURL aliases. The optional `replacements` profile compares the primary matched rule’s ordered targets and any target version ranges. To run just one vector file, pass `--vectors` with its path in the extracted archive.
+
+## Requirement coverage
+
+The conformance archive includes `conformance/requirements.json`, with each specification requirement's normative sentences, conformance vectors, and named tests. Entries for publication requirements link them to the CI checks that apply.
+
+`conformance/vectors/producer.json` includes valid and invalid registry, compatibility, and image-variant documents. Run each vector's document through `ebb conformance producer`. The expected answer records whether the document passes and, for an invalid document, the expected requirement ID.
+
+`conformance/vectors/requirements.json` exercises evidence presentation, extensions, scoped removals, compatibility, and image tag and digest lookups. Select that file and the `spec-requirements` profile when running the bundled `requirements-js.mjs` adapter.
