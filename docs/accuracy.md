@@ -20,7 +20,7 @@ An endoflife.date value never becomes evidence for an Ebb rule. Each disagreemen
 
 Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 
-- Compared **85** of **1692** rows across **34** mapped products.
+- Compared **85** of **1701** rows across **34** mapped products.
 - Exact-day agreement: **81.2%** (69/85).
 - Agreement including coarser dates: **87.1%** (74/85).
 - [Download the raw benchmark JSON](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/2026-12.json).
@@ -35,8 +35,8 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 | Agree at coarser precision | 5 |
 | Differ | 11 |
 | Missing in Ebb | 300 |
-| Missing in endoflife.date | 0 |
-| Not comparable | 1307 |
+| Missing in endoflife.date | 3 |
+| Not comparable | 1313 |
 
 ### Results by product
 
@@ -60,17 +60,17 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 | mariadb | 0 | 0 | 0 | 0 | 0 | 93 |
 | mysql | 0 | 0 | 0 | 0 | 0 | 69 |
 | nextjs | 0 | 0 | 0 | 0 | 0 | 24 |
-| nodejs | 9 | 0 | 0 | 37 | 0 | 32 |
+| nodejs | 9 | 0 | 0 | 37 | 1 | 34 |
 | php | 14 | 0 | 0 | 34 | 0 | 24 |
 | phpmyadmin | 0 | 0 | 0 | 0 | 0 | 39 |
 | postgresql | 6 | 0 | 0 | 24 | 0 | 69 |
 | powershell | 0 | 0 | 0 | 0 | 0 | 33 |
 | protractor | 0 | 0 | 0 | 0 | 0 | 21 |
-| python | 13 | 5 | 0 | 15 | 0 | 36 |
+| python | 13 | 5 | 0 | 15 | 1 | 38 |
 | rails | 4 | 0 | 0 | 18 | 0 | 11 |
 | react-native | 0 | 0 | 0 | 0 | 0 | 87 |
 | redis | 0 | 0 | 0 | 0 | 0 | 39 |
-| ruby | 7 | 0 | 3 | 6 | 0 | 32 |
+| ruby | 7 | 0 | 3 | 6 | 1 | 34 |
 | spring-boot | 8 | 0 | 8 | 20 | 0 | 18 |
 | terraform | 0 | 0 | 0 | 0 | 0 | 54 |
 | traefik | 0 | 0 | 0 | 0 | 0 | 66 |

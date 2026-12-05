@@ -9257,6 +9257,48 @@
     },
     {
       "product": "nodejs",
+      "cycle": "27",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2030-04-30",
+          "ruleId": "nodejs.runtime.eol-27",
+          "sources": [
+            {
+              "title": "Node.js Release Working Group schedule",
+              "url": "https://github.com/nodejs/Release/blob/main/schedule.json",
+              "accessedAt": "2026-11-27"
+            }
+          ]
+        }
+      ],
+      "upstream": null,
+      "ebbPolicy": "https://nodejs.org/en/about/previous-releases",
+      "upstreamPolicy": "https://nodejs.org/en/about/previous-releases",
+      "outcome": "missing in endoflife.date"
+    },
+    {
+      "product": "nodejs",
+      "cycle": "27",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://nodejs.org/en/about/previous-releases",
+      "upstreamPolicy": "https://nodejs.org/en/about/previous-releases",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "nodejs",
+      "cycle": "27",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://nodejs.org/en/about/previous-releases",
+      "upstreamPolicy": "https://nodejs.org/en/about/previous-releases",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "nodejs",
       "cycle": "3",
       "field": "eol",
       "ebb": [],
@@ -13257,6 +13299,58 @@
     },
     {
       "product": "python",
+      "cycle": "3.16",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2032-10",
+          "ruleId": "python.runtime.eol-3.16",
+          "sources": [
+            {
+              "title": "Status of Python versions",
+              "url": "https://devguide.python.org/versions/",
+              "accessedAt": "2026-11-27"
+            },
+            {
+              "title": "Python release cycle (machine-readable)",
+              "url": "https://peps.python.org/api/release-cycle.json",
+              "accessedAt": "2026-11-27"
+            },
+            {
+              "title": "PEP 826 — Python 3.16 release schedule",
+              "url": "https://peps.python.org/pep-0826/",
+              "accessedAt": "2026-11-27"
+            }
+          ]
+        }
+      ],
+      "upstream": null,
+      "ebbPolicy": "https://devguide.python.org/versions/",
+      "upstreamPolicy": "https://devguide.python.org/versions/",
+      "outcome": "missing in endoflife.date"
+    },
+    {
+      "product": "python",
+      "cycle": "3.16",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://devguide.python.org/versions/",
+      "upstreamPolicy": "https://devguide.python.org/versions/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "python",
+      "cycle": "3.16",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://devguide.python.org/versions/",
+      "upstreamPolicy": "https://devguide.python.org/versions/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "python",
       "cycle": "3.2",
       "field": "eol",
       "ebb": [
@@ -15592,6 +15686,50 @@
     {
       "product": "ruby",
       "cycle": "1.9.3",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://www.ruby-lang.org/en/downloads/branches/",
+      "upstreamPolicy": "https://www.ruby-lang.org/en/downloads/branches/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "ruby",
+      "cycle": "2.0",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2016-02-24",
+          "ruleId": "ruby.runtime.eol-2.0.0",
+          "sources": [
+            {
+              "title": "Ruby maintenance branches",
+              "url": "https://www.ruby-lang.org/en/downloads/branches/",
+              "accessedAt": "2026-11-28",
+              "archiveUrl": "https://web.archive.org/web/20261020000000/https://www.ruby-lang.org/en/downloads/branches/",
+              "archivedAt": "2026-10-20"
+            }
+          ]
+        }
+      ],
+      "upstream": null,
+      "ebbPolicy": "https://www.ruby-lang.org/en/downloads/branches/",
+      "upstreamPolicy": "https://www.ruby-lang.org/en/downloads/branches/",
+      "outcome": "missing in endoflife.date"
+    },
+    {
+      "product": "ruby",
+      "cycle": "2.0",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://www.ruby-lang.org/en/downloads/branches/",
+      "upstreamPolicy": "https://www.ruby-lang.org/en/downloads/branches/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "ruby",
+      "cycle": "2.0",
       "field": "extendedSupport",
       "ebb": [],
       "upstream": null,

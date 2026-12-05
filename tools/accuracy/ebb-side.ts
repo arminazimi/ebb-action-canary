@@ -59,6 +59,21 @@ function ruleDate(rule: RegistryV2Rule, cycle: Cycle, preferred?: string): strin
   return undefined;
 }
 
+export function ebbCycles(mapping: Mapping, lookup = rulesFor): string[] {
+  const events = new Set(Object.values(mapping.fields).flat());
+  if (!events.size) return [];
+  return [
+    ...new Set(
+      lookup(mapping.purl).flatMap((rule) => {
+        if (!events.has(rule.event)) return [];
+        if (rule["x-release-line-deadlines"]) return Object.keys(rule["x-release-line-deadlines"]);
+        const line = releaseLineFromVers(rule.vers)?.id.replace(/\.x$/u, "");
+        return rule.deadline && line && line !== "*" ? [line] : [];
+      }),
+    ),
+  ];
+}
+
 export function ebbDates(
   mapping: Mapping,
   cycle: Cycle,

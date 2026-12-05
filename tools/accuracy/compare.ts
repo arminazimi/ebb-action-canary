@@ -3,7 +3,7 @@ import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { configureActiveData, getActiveDataSync } from "../../src/data-source.js";
 import { isIsoDate } from "../../src/registry.js";
-import { type DatedRule, type Mapping, ebbDates } from "./ebb-side.js";
+import { type DatedRule, type Mapping, ebbCycles, ebbDates } from "./ebb-side.js";
 import { type Field, type Snapshot, fields, productIds } from "./fetch.js";
 
 export const outcomes = [
@@ -62,6 +62,7 @@ export function compare(
   ebbDataVersion: string,
   samples: Map<string, string>,
   getDates = ebbDates,
+  getCycles = ebbCycles,
 ): Report {
   const products = [...snapshot.products].sort((a, b) => a.product.localeCompare(b.product, "en"));
   return {
@@ -72,7 +73,18 @@ export function compare(
     rows: products.flatMap(({ product, cycles, policy }) => {
       const match = mapping[product];
       if (!match) throw new Error(`Missing benchmark mapping for ${product}`);
-      return [...cycles]
+      const releases = new Map(cycles.map((cycle) => [cycle.name, cycle]));
+      for (const name of getCycles(match)) {
+        if (!releases.has(name)) {
+          releases.set(name, {
+            name,
+            latest: null,
+            released: null,
+            dates: { eol: null, support: null, extendedSupport: null },
+          });
+        }
+      }
+      return [...releases.values()]
         .sort((a, b) => a.name.localeCompare(b.name, "en"))
         .flatMap((cycle) =>
           fields.map((field): Row => {
