@@ -1,0 +1,482 @@
+{
+  "[\"https://developer.android.com/google/play/billing/deprecation-faq\",\"20261128120000\"]": {
+    "timestamp": "20260622035055",
+    "archiveUrl": "https://web.archive.org/web/20260622035055/https://developer.android.com/google/play/billing/deprecation-faq",
+    "archivedAt": "2026-06-22"
+  },
+  "[\"https://developer.android.com/google/play/billing/deprecation-faq\",\"20261019120000\"]": {
+    "timestamp": "20260622035055",
+    "archiveUrl": "https://web.archive.org/web/20260622035055/https://developer.android.com/google/play/billing/deprecation-faq",
+    "archivedAt": "2026-06-22"
+  },
+  "[\"https://developer.android.com/google/play/requirements/target-sdk\",\"20261128120000\"]": {
+    "timestamp": "20261201183542",
+    "archiveUrl": "https://web.archive.org/web/20261201183542/https://developer.android.com/google/play/requirements/target-sdk",
+    "archivedAt": "2026-12-01"
+  },
+  "[\"https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/\",\"20261128120000\"]": {
+    "timestamp": "20261124165425",
+    "archiveUrl": "https://web.archive.org/web/20261124165425/https://devblogs.microsoft.com/devops/upcoming-updates-for-azure-pipelines-agents-images/",
+    "archivedAt": "2026-11-24"
+  },
+  "[\"https://nodejs.org/en/about/eol\",\"20261203120000\"]": {
+    "timestamp": "20261203111338",
+    "archiveUrl": "https://web.archive.org/web/20261203111338/https://nodejs.org/en/about/eol",
+    "archivedAt": "2026-12-03"
+  },
+  "[\"https://github.com/nodejs/Release/blob/main/schedule.json\",\"20261203120000\"]": {
+    "timestamp": "20261103211635",
+    "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+    "archivedAt": "2026-11-03"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/node\",\"20261203120000\"]": {
+    "timestamp": "20261129170207",
+    "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+    "archivedAt": "2026-11-29"
+  },
+  "[\"https://nodejs.org/en/about/eol\",\"20261128120000\"]": {
+    "timestamp": "20261129163841",
+    "archiveUrl": "https://web.archive.org/web/20261129163841/https://nodejs.org/en/about/eol",
+    "archivedAt": "2026-11-29"
+  },
+  "[\"https://github.com/nodejs/Release/blob/main/schedule.json\",\"20261128120000\"]": {
+    "timestamp": "20261103211635",
+    "archiveUrl": "https://web.archive.org/web/20261103211635/https://github.com/nodejs/Release/blob/main/schedule.json",
+    "archivedAt": "2026-11-03"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/node\",\"20261128120000\"]": {
+    "timestamp": "20261129170207",
+    "archiveUrl": "https://web.archive.org/web/20261129170207/https://github.com/docker-library/official-images/blob/master/library/node",
+    "archivedAt": "2026-11-29"
+  },
+  "[\"https://devguide.python.org/versions/\",\"20261128120000\"]": {
+    "timestamp": "20261128223941",
+    "archiveUrl": "https://web.archive.org/web/20261128223941/https://devguide.python.org/versions/",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://peps.python.org/api/release-cycle.json\",\"20261128120000\"]": {
+    "timestamp": "20261031163015",
+    "archiveUrl": "https://web.archive.org/web/20261031163015/https://peps.python.org/api/release-cycle.json",
+    "archivedAt": "2026-10-31"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/python\",\"20261128120000\"]": {
+    "timestamp": "20261127052442",
+    "archiveUrl": "https://web.archive.org/web/20261127052442/https://github.com/docker-library/official-images/blob/master/library/python",
+    "archivedAt": "2026-11-27"
+  },
+  "[\"https://www.postgresql.org/support/versioning/\",\"20261128120000\"]": {
+    "timestamp": "20261129021120",
+    "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+    "archivedAt": "2026-11-29"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/postgres\",\"20261128120000\"]": {
+    "timestamp": "20261128124036",
+    "archiveUrl": "https://web.archive.org/web/20261128124036/https://github.com/docker-library/official-images/blob/master/library/postgres",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://www.mysql.com/support/eol-notice.html\",\"20261203120000\"]": {
+    "timestamp": "20261116134458",
+    "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+    "archivedAt": "2026-11-16"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/mysql\",\"20261203120000\"]": {
+    "timestamp": "20261202040013",
+    "archiveUrl": "https://web.archive.org/web/20261202040013/https://github.com/docker-library/official-images/blob/master/library/mysql",
+    "archivedAt": "2026-12-02"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/caddy\",\"20261128120000\"]": {
+    "timestamp": "20261012042822",
+    "archiveUrl": "https://web.archive.org/web/20261012042822/https://github.com/docker-library/official-images/blob/master/library/caddy",
+    "archivedAt": "2026-10-12"
+  },
+  "[\"https://mariadb.org/about/#maintenance-policy\",\"20261128120000\"]": {
+    "timestamp": "20261120001940",
+    "archiveUrl": "https://web.archive.org/web/20261120001940/https://mariadb.org/about/",
+    "archivedAt": "2026-11-20"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/mariadb\",\"20261128120000\"]": {
+    "timestamp": "20261021203004",
+    "archiveUrl": "https://web.archive.org/web/20261021203004/https://github.com/docker-library/official-images/blob/master/library/mariadb",
+    "archivedAt": "2026-10-21"
+  },
+  "[\"https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/\",\"20261128120000\"]": {
+    "timestamp": "20261030180244",
+    "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+    "archivedAt": "2026-10-30"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/redis\",\"20261128120000\"]": {
+    "timestamp": "20261024093844",
+    "archiveUrl": "https://web.archive.org/web/20261024093844/https://github.com/docker-library/official-images/blob/master/library/redis",
+    "archivedAt": "2026-10-24"
+  },
+  "[\"https://zookeeper.apache.org/releases/\",\"20261128120000\"]": {
+    "timestamp": "20261121145705",
+    "archiveUrl": "https://web.archive.org/web/20261121145705/https://zookeeper.apache.org/releases/",
+    "archivedAt": "2026-11-21"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/zookeeper\",\"20261128120000\"]": {
+    "timestamp": "20261120010817",
+    "archiveUrl": "https://web.archive.org/web/20261120010817/https://github.com/docker-library/official-images/blob/master/library/zookeeper",
+    "archivedAt": "2026-11-20"
+  },
+  "[\"https://www.drupal.org/about/core/policies/core-release-cycles/schedule\",\"20261128120000\"]": {
+    "timestamp": "20261124002033",
+    "archiveUrl": "https://web.archive.org/web/20261124002033/https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+    "archivedAt": "2026-11-24"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/drupal\",\"20261128120000\"]": {
+    "timestamp": "20261005003246",
+    "archiveUrl": "https://web.archive.org/web/20261005003246/https://github.com/docker-library/official-images/blob/master/library/drupal",
+    "archivedAt": "2026-10-05"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/traefik\",\"20261128120000\"]": {
+    "timestamp": "20261118142714",
+    "archiveUrl": "https://web.archive.org/web/20261118142714/https://github.com/docker-library/official-images/blob/master/library/traefik",
+    "archivedAt": "2026-11-18"
+  },
+  "[\"https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md\",\"20261128120000\"]": {
+    "timestamp": "20260813170228",
+    "archiveUrl": "https://web.archive.org/web/20260813170228/https://github.com/ClickHouse/ClickHouse/blob/master/SECURITY.md",
+    "archivedAt": "2026-08-13"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/clickhouse\",\"20261128120000\"]": {
+    "timestamp": "20260705122335",
+    "archiveUrl": "https://web.archive.org/web/20260705122335/https://github.com/docker-library/official-images/blob/master/library/clickhouse",
+    "archivedAt": "2026-07-05"
+  },
+  "[\"https://www.couchbase.com/support-policy/enterprise-software/\",\"20261128120000\"]": {
+    "timestamp": "20260516024404",
+    "archiveUrl": "https://web.archive.org/web/20260516024404/https://www.couchbase.com/support-policy/enterprise-software/",
+    "archivedAt": "2026-05-16"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/couchbase\",\"20261128120000\"]": {
+    "timestamp": "20261021193813",
+    "archiveUrl": "https://web.archive.org/web/20261021193813/https://github.com/docker-library/official-images/blob/master/library/couchbase",
+    "archivedAt": "2026-10-21"
+  },
+  "[\"https://docs.couchdb.org/en/stable/cve/index.html\",\"20261128120000\"]": {
+    "timestamp": "20261114203700",
+    "archiveUrl": "https://web.archive.org/web/20261114203700/https://docs.couchdb.org/en/stable/cve/index.html",
+    "archivedAt": "2026-11-14"
+  },
+  "[\"https://couchdb.apache.org/\",\"20261128120000\"]": {
+    "timestamp": "20261128174601",
+    "archiveUrl": "https://web.archive.org/web/20261128174601/https://couchdb.apache.org/",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/couchdb\",\"20261128120000\"]": {
+    "timestamp": "20261015035327",
+    "archiveUrl": "https://web.archive.org/web/20261015035327/https://github.com/docker-library/official-images/blob/master/library/couchdb",
+    "archivedAt": "2026-10-15"
+  },
+  "[\"https://www.phpmyadmin.net/downloads/\",\"20261128120000\"]": {
+    "timestamp": "20261129102027",
+    "archiveUrl": "https://web.archive.org/web/20261129102027/https://www.phpmyadmin.net/downloads/",
+    "archivedAt": "2026-11-29"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/debian\",\"20261128120000\"]": {
+    "timestamp": "20261128135412",
+    "archiveUrl": "https://web.archive.org/web/20261128135412/https://github.com/docker-library/official-images/blob/c788a3606c4d0231711ae26d9e6de137e60d1002/library/debian",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://www.debian.org/releases/\",\"20261128120000\"]": {
+    "timestamp": "20261202144300",
+    "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
+    "archivedAt": "2026-12-02"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/debian\",\"20261128120000\"]": {
+    "timestamp": "20261201123248",
+    "archiveUrl": "https://web.archive.org/web/20261201123248/https://github.com/docker-library/official-images/blob/master/library/debian",
+    "archivedAt": "2026-12-01"
+  },
+  "[\"https://alpinelinux.org/releases/\",\"20261203120000\"]": {
+    "timestamp": "20261204041655",
+    "archiveUrl": "https://web.archive.org/web/20261204041655/https://alpinelinux.org/releases/",
+    "archivedAt": "2026-12-04"
+  },
+  "[\"https://alpinelinux.org/releases/\",\"20261128120000\"]": {
+    "timestamp": "20261126103318",
+    "archiveUrl": "https://web.archive.org/web/20261126103318/https://alpinelinux.org/releases/",
+    "archivedAt": "2026-11-26"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/alpine\",\"20261128120000\"]": {
+    "timestamp": "20261029014201",
+    "archiveUrl": "https://web.archive.org/web/20261029014201/https://github.com/docker-library/official-images/blob/master/library/alpine",
+    "archivedAt": "2026-10-29"
+  },
+  "[\"https://docs.docker.com/reference/build-checks/maintainer-deprecated/\",\"20261031120000\"]": {
+    "timestamp": "20260811164316",
+    "archiveUrl": "https://web.archive.org/web/20260811164316/https://docs.docker.com/reference/build-checks/maintainer-deprecated/",
+    "archivedAt": "2026-08-11"
+  },
+  "[\"https://docs.docker.com/reference/build-checks/legacy-key-value-format/\",\"20261031120000\"]": {
+    "timestamp": "20261102210440",
+    "archiveUrl": "https://web.archive.org/web/20261102210440/https://docs.docker.com/reference/build-checks/legacy-key-value-format/",
+    "archivedAt": "2026-11-02"
+  },
+  "[\"https://www.debian.org/releases/\",\"20261202120000\"]": {
+    "timestamp": "20261202144300",
+    "archiveUrl": "https://web.archive.org/web/20261202144300/https://www.debian.org/releases/",
+    "archivedAt": "2026-12-02"
+  },
+  "[\"https://www.debian.org/News/2026/2026071102\",\"20261202120000\"]": {
+    "timestamp": "20261128035930",
+    "archiveUrl": "https://web.archive.org/web/20261128035930/https://www.debian.org/News/2026/2026071102",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://www.debian.org/releases/trixie/\",\"20261128120000\"]": {
+    "timestamp": "20261128210722",
+    "archiveUrl": "https://web.archive.org/web/20261128210722/https://www.debian.org/releases/trixie/",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance\",\"20261128120000\"]": {
+    "timestamp": "20261128113333",
+    "archiveUrl": "https://web.archive.org/web/20261128113333/https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/rhel-7-end-of-maintenance",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://access.redhat.com/support/policy/updates/errata\",\"20261128120000\"]": {
+    "timestamp": "20261127091543",
+    "archiveUrl": "https://web.archive.org/web/20261127091543/https://access.redhat.com/support/policy/updates/errata",
+    "archivedAt": "2026-11-27"
+  },
+  "[\"https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview\",\"20261128120000\"]": {
+    "timestamp": "20261030153452",
+    "archiveUrl": "https://web.archive.org/web/20261030153452/https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/8.10_release_notes/overview",
+    "archivedAt": "2026-10-30"
+  },
+  "[\"https://www.centos.org/centos-linux/\",\"20261128120000\"]": {
+    "timestamp": "20261105093908",
+    "archiveUrl": "https://web.archive.org/web/20261105093908/https://www.centos.org/centos-linux/",
+    "archivedAt": "2026-11-05"
+  },
+  "[\"https://www.centos.org/centos-stream/\",\"20261128120000\"]": {
+    "timestamp": "20261110075100",
+    "archiveUrl": "https://web.archive.org/web/20261110075100/https://www.centos.org/centos-stream/",
+    "archivedAt": "2026-11-10"
+  },
+  "[\"https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html\",\"20261128120000\"]": {
+    "timestamp": "20260716120630",
+    "archiveUrl": "https://web.archive.org/web/20260716120630/https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2.html",
+    "archivedAt": "2026-07-16"
+  },
+  "[\"https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html\",\"20261128120000\"]": {
+    "timestamp": "20261125140820",
+    "archiveUrl": "https://web.archive.org/web/20261125140820/https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+    "archivedAt": "2026-11-25"
+  },
+  "[\"https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html\",\"20261202120000\"]": {
+    "timestamp": "20261125140820",
+    "archiveUrl": "https://web.archive.org/web/20261125140820/https://docs.aws.amazon.com/linux/al2023/ug/release-cadence.html",
+    "archivedAt": "2026-11-25"
+  },
+  "[\"https://ubuntu.com/about/release-cycle\",\"20261127120000\"]": {
+    "timestamp": "20261127080410",
+    "archiveUrl": "https://web.archive.org/web/20261127080410/https://ubuntu.com/about/release-cycle",
+    "archivedAt": "2026-11-27"
+  },
+  "[\"https://wiki.debian.org/LTS/Extended\",\"20261127120000\"]": {
+    "timestamp": "20261115203958",
+    "archiveUrl": "https://web.archive.org/web/20261115203958/https://wiki.debian.org/LTS/Extended",
+    "archivedAt": "2026-11-15"
+  },
+  "[\"https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html\",\"20261019120000\"]": {
+    "timestamp": "20261031232511",
+    "archiveUrl": "https://web.archive.org/web/20261031232511/https://cmake.org/cmake/help/latest/command/cmake_minimum_required.html",
+    "archivedAt": "2026-10-31"
+  },
+  "[\"https://github.com/Kitware/CMake/releases/tag/v4.0.0\",\"20261019120000\"]": {
+    "timestamp": "20260304041555",
+    "archiveUrl": "https://web.archive.org/web/20260304041555/https://github.com/Kitware/CMake/releases/tag/v4.0.0",
+    "archivedAt": "2026-03-04"
+  },
+  "[\"https://cmake.org/cmake/help/latest/release/3.31.html\",\"20261019120000\"]": {
+    "timestamp": "20261018001426",
+    "archiveUrl": "https://web.archive.org/web/20261018001426/https://cmake.org/cmake/help/latest/release/3.31.html",
+    "archivedAt": "2026-10-18"
+  },
+  "[\"https://github.com/Kitware/CMake/releases/tag/v3.31.0\",\"20261019120000\"]": {
+    "timestamp": "20260211074522",
+    "archiveUrl": "https://web.archive.org/web/20260211074522/https://github.com/Kitware/CMake/releases/tag/v3.31.0",
+    "archivedAt": "2026-02-11"
+  },
+  "[\"https://cmake.org/cmake/help/latest/generator/Visual%20Studio%2012%202013.html\",\"20261019120000\"]": {
+    "timestamp": "20261015085153",
+    "archiveUrl": "https://web.archive.org/web/20261015085153/https://cmake.org/cmake/help/latest/generator/Visual%20Studio%2012%202013.html",
+    "archivedAt": "2026-10-15"
+  },
+  "[\"https://cmake.org/cmake/help/latest/module/FindGDAL.html\",\"20261019120000\"]": {
+    "timestamp": "20260610222549",
+    "archiveUrl": "https://web.archive.org/web/20260610222549/https://cmake.org/cmake/help/latest/module/FindGDAL.html",
+    "archivedAt": "2026-06-10"
+  },
+  "[\"https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html\",\"20261019120000\"]": {
+    "timestamp": "20260102183014",
+    "archiveUrl": "https://web.archive.org/web/20260102183014/https://cmake.org/cmake/help/latest/module/CMakeFindFrameworks.html",
+    "archivedAt": "2026-01-02"
+  },
+  "[\"https://dart.dev/changelog\",\"20261128120000\"]": {
+    "timestamp": "20261120021106",
+    "archiveUrl": "https://web.archive.org/web/20261120021106/https://dart.dev/changelog",
+    "archivedAt": "2026-11-20"
+  },
+  "[\"https://pub.dev/packages/analysis_server_client\",\"20261021120000\"]": {
+    "timestamp": "20251014083519",
+    "archiveUrl": "https://web.archive.org/web/20251014083519/https://pub.dev/packages/analysis_server_client",
+    "archivedAt": "2025-10-14"
+  },
+  "[\"https://endoflife.date/postgresql\",\"20261128120000\"]": {
+    "timestamp": "20261130113639",
+    "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+    "archivedAt": "2026-11-30"
+  },
+  "[\"https://www.postgresql.org/support/versioning/\",\"20261202120000\"]": {
+    "timestamp": "20261130141315",
+    "archiveUrl": "https://web.archive.org/web/20261130141315/https://www.postgresql.org/support/versioning/",
+    "archivedAt": "2026-11-30"
+  },
+  "[\"https://endoflife.date/mysql\",\"20261128120000\"]": {
+    "timestamp": "20261006100709",
+    "archiveUrl": "https://web.archive.org/web/20261006100709/https://endoflife.date/mysql",
+    "archivedAt": "2026-10-06"
+  },
+  "[\"https://www.mysql.com/support/eol-notice.html\",\"20261128120000\"]": {
+    "timestamp": "20261116134458",
+    "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+    "archivedAt": "2026-11-16"
+  },
+  "[\"https://endoflife.date/redis\",\"20261128120000\"]": {
+    "timestamp": "20261117223524",
+    "archiveUrl": "https://web.archive.org/web/20261117223524/https://endoflife.date/redis",
+    "archivedAt": "2026-11-17"
+  },
+  "[\"https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy\",\"20261128120000\"]": {
+    "timestamp": "20260217080714",
+    "archiveUrl": "https://web.archive.org/web/20260217080714/https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy",
+    "archivedAt": "2026-02-17"
+  },
+  "[\"https://cloud.google.com/sql/docs/postgres/db-versions\",\"20261128120000\"]": {
+    "timestamp": "20251203083258",
+    "archiveUrl": "https://web.archive.org/web/20251203083258/https://cloud.google.com/sql/docs/postgres/db-versions",
+    "archivedAt": "2025-12-03"
+  },
+  "[\"https://www.ruby-lang.org/en/downloads/branches/\",\"20261128120000\"]": {
+    "timestamp": "20261118045641",
+    "archiveUrl": "https://web.archive.org/web/20261118045641/https://www.ruby-lang.org/en/downloads/branches/",
+    "archivedAt": "2026-11-18"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/ruby\",\"20261128120000\"]": {
+    "timestamp": "20261115230737",
+    "archiveUrl": "https://web.archive.org/web/20261115230737/https://github.com/docker-library/official-images/blob/master/library/ruby",
+    "archivedAt": "2026-11-15"
+  },
+  "[\"https://github.com/caddyserver/caddy/security\",\"20261128120000\"]": {
+    "timestamp": "20260928194925",
+    "archiveUrl": "https://web.archive.org/web/20260928194925/https://github.com/caddyserver/caddy/security",
+    "archivedAt": "2026-09-28"
+  },
+  "[\"https://github.com/caddyserver/caddy/releases/tag/v2.11.9\",\"20261128120000\"]": {
+    "timestamp": "20261126064029",
+    "archiveUrl": "https://web.archive.org/web/20261126064029/https://github.com/caddyserver/caddy/releases/tag/v2.11.9",
+    "archivedAt": "2026-11-26"
+  },
+  "[\"https://go.dev/doc/devel/release#policy\",\"20261203120000\"]": {
+    "timestamp": "20261130162406",
+    "archiveUrl": "https://web.archive.org/web/20261130162406/https://go.dev/doc/devel/release",
+    "archivedAt": "2026-11-30"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/golang\",\"20261203120000\"]": {
+    "timestamp": "20261111193117",
+    "archiveUrl": "https://web.archive.org/web/20261111193117/https://github.com/docker-library/official-images/blob/master/library/golang",
+    "archivedAt": "2026-11-11"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/phpmyadmin\",\"20261128120000\"]": {
+    "timestamp": "20260220022654",
+    "archiveUrl": "https://web.archive.org/web/20260220022654/https://github.com/docker-library/official-images/blob/master/library/phpmyadmin",
+    "archivedAt": "2026-02-20"
+  },
+  "[\"https://ubuntu.com/about/release-cycle\",\"20261128120000\"]": {
+    "timestamp": "20261128210756",
+    "archiveUrl": "https://web.archive.org/web/20261128210756/https://ubuntu.com/about/release-cycle",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/ubuntu\",\"20261128120000\"]": {
+    "timestamp": "20261129052751",
+    "archiveUrl": "https://web.archive.org/web/20261129052751/https://github.com/docker-library/official-images/blob/master/library/ubuntu",
+    "archivedAt": "2026-11-29"
+  },
+  "[\"https://www.debian.org/releases/bookworm/\",\"20261128120000\"]": {
+    "timestamp": "20261128135427",
+    "archiveUrl": "https://web.archive.org/web/20261128135427/https://www.debian.org/releases/bookworm/",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://wiki.debian.org/LTS\",\"20261128120000\"]": {
+    "timestamp": "20261128113331",
+    "archiveUrl": "https://web.archive.org/web/20261128113331/https://wiki.debian.org/LTS",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://github.com/docker-library/official-images/blob/master/library/alpine\",\"20261203120000\"]": {
+    "timestamp": "20261029014201",
+    "archiveUrl": "https://web.archive.org/web/20261029014201/https://github.com/docker-library/official-images/blob/master/library/alpine",
+    "archivedAt": "2026-10-29"
+  },
+  "[\"https://docs.docker.com/reference/dockerfile/#maintainer-deprecated\",\"20261031120000\"]": {
+    "timestamp": "20261031042335",
+    "archiveUrl": "https://web.archive.org/web/20261031042335/https://docs.docker.com/reference/dockerfile/",
+    "archivedAt": "2026-10-31"
+  },
+  "[\"https://docs.docker.com/reference/dockerfile/#env\",\"20261031120000\"]": {
+    "timestamp": "20261031042335",
+    "archiveUrl": "https://web.archive.org/web/20261031042335/https://docs.docker.com/reference/dockerfile/",
+    "archivedAt": "2026-10-31"
+  },
+  "[\"https://access.redhat.com/product-life-cycles\",\"20261128120000\"]": {
+    "timestamp": "20261116180307",
+    "archiveUrl": "https://web.archive.org/web/20261116180307/https://access.redhat.com/product-life-cycles",
+    "archivedAt": "2026-11-16"
+  },
+  "[\"https://alpinelinux.org/releases/\",\"20261202120000\"]": {
+    "timestamp": "20261204041655",
+    "archiveUrl": "https://web.archive.org/web/20261204041655/https://alpinelinux.org/releases/",
+    "archivedAt": "2026-12-04"
+  },
+  "[\"https://www.suse.com/lifecycle/\",\"20261128120000\"]": {
+    "timestamp": "20261128113329",
+    "archiveUrl": "https://web.archive.org/web/20261128113329/https://www.suse.com/lifecycle/",
+    "archivedAt": "2026-11-28"
+  },
+  "[\"https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html\",\"20261128120000\"]": {
+    "timestamp": "20251106024403",
+    "archiveUrl": "https://web.archive.org/web/20251106024403/https://documentation.suse.com/sles/15-SP6/html/SLES-all/cha-upgrade-background.html",
+    "archivedAt": "2025-11-06"
+  },
+  "[\"https://wiki.debian.org/LTS/Extended\",\"20261128120000\"]": {
+    "timestamp": "20261115203958",
+    "archiveUrl": "https://web.archive.org/web/20261115203958/https://wiki.debian.org/LTS/Extended",
+    "archivedAt": "2026-11-15"
+  },
+  "[\"https://cmake.org/cmake/help/latest/release/4.0.html\",\"20261019120000\"]": {
+    "timestamp": "20261019164919",
+    "archiveUrl": "https://web.archive.org/web/20261019164919/https://cmake.org/cmake/help/latest/release/4.0.html",
+    "archivedAt": "2026-10-19"
+  },
+  "[\"https://dart.dev/security\",\"20261128120000\"]": {
+    "timestamp": "20261120042040",
+    "archiveUrl": "https://web.archive.org/web/20261120042040/https://dart.dev/security",
+    "archivedAt": "2026-11-20"
+  },
+  "[\"https://github.com/dart-lang/pub/blob/master/doc/repository-spec-v2.md\",\"20261021120000\"]": {
+    "timestamp": "20261029120001",
+    "archiveUrl": "https://web.archive.org/web/20261029120001/https://github.com/dart-lang/pub/blob/master/doc/repository-spec-v2.md",
+    "archivedAt": "2026-10-29"
+  },
+  "[\"https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html\",\"20261202120000\"]": {
+    "timestamp": "20261202122442",
+    "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+    "archivedAt": "2026-12-02"
+  },
+  "[\"https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html\",\"20261202120000\"]": {
+    "timestamp": "20261202215258",
+    "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+    "archivedAt": "2026-12-02"
+  }
+}

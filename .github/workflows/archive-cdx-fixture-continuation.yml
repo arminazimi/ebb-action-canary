@@ -1,0 +1,102 @@
+name: Source archive CDX continuation (fixture)
+on:
+  push:
+    branches: [codex/1247-cdx-continue]
+permissions:
+  contents: read
+concurrency:
+  group: archive-1247-cdx-inventory
+  cancel-in-progress: false
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      EBB_ARCHIVE_COMMIT: 'cdbc2f676c100959cd7d5c480b90722cf2048c32'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          path: fixture
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: velella-sh/ebb
+          ref: ${{ env.EBB_ARCHIVE_COMMIT }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: candidate/package-lock.json
+      - name: Resume exact public CDX lookups without requesting captures
+        working-directory: candidate
+        env:
+          EBB_ARCHIVE_OUTPUT: ${{ runner.temp }}/ebb-cdx-continuation
+          EBB_ARCHIVE_SEED: ${{ github.workspace }}/fixture/.github/fixtures/archive-cdx-continued-progress.json
+        run: |
+          test "$(git rev-parse HEAD)" = "$EBB_ARCHIVE_COMMIT"
+          npm ci --no-audit --no-fund
+          npm run build --silent
+          mkdir -p "$EBB_ARCHIVE_OUTPUT"
+          cp "$EBB_ARCHIVE_SEED" "$EBB_ARCHIVE_OUTPUT/progress.json"
+          node --input-type=module <<'JS'
+          import { appendFile, readFile, readdir, writeFile } from 'node:fs/promises';
+          import { join } from 'node:path';
+          import { createArchiveVerifier } from './dist/tools/archive-verify.js';
+          const output = process.env.EBB_ARCHIVE_OUTPUT;
+          const started = Date.now();
+          const progressPath = join(output, 'progress.json');
+          const known = JSON.parse(await readFile(progressPath, 'utf8'));
+          const targets = new Map();
+          for (const name of (await readdir('registry')).filter(n => n.endsWith('.json')).sort()) {
+            const registry = JSON.parse(await readFile(`registry/${name}`, 'utf8'));
+            if (registry.schemaVersion !== 'ebb.registry.v2') continue;
+            for (const rule of registry.rules) for (const source of rule.sources) {
+              const stamp = `${source.accessedAt.replaceAll('-', '')}120000`;
+              targets.set(JSON.stringify([source.url, stamp]), source);
+            }
+          }
+          const counts = { targets: targets.size, seeded: [...targets.keys()].filter(key => Boolean(known[key])).length, checked: 0, listed: 0, empty: 0, unrelated: 0, errors: 0, stop: null };
+          const verify = await createArchiveVerifier({ requestsPerMinute: 4, requestLimit: 100, progressPath });
+          let consecutiveErrors = 0;
+          for (const [key, source] of targets) {
+            if (Object.hasOwn(known, key)) continue;
+            if (Date.now() - started > 42 * 60_000) { counts.stop = 'time budget'; break; }
+            if (counts.checked >= 100) { counts.stop = '100-target budget'; break; }
+            const row = { url: source.url, accessedAt: source.accessedAt };
+            try {
+              row.result = await verify(source.url, source.accessedAt);
+              if (row.result.kind === 'none') counts.empty += 1;
+              else counts.listed += 1;
+              consecutiveErrors = 0;
+            } catch (error) {
+              row.error = error.message;
+              row.errorCode = error.cause?.code;
+              if (/rows without a verified capture/.test(error.message)) {
+                counts.unrelated += 1;
+                consecutiveErrors = 0;
+              } else {
+                counts.errors += 1;
+                consecutiveErrors += 1;
+                if (/HTTP (?:403|429|5\d\d)|budget exhausted/.test(error.message)) counts.stop = error.message;
+                if (counts.stop === null && consecutiveErrors >= 2) counts.stop = 'two consecutive transport or service errors';
+              }
+            }
+            counts.checked++;
+            await appendFile(join(output, 'results.jsonl'), `${JSON.stringify(row)}\n`);
+            if (counts.checked % 10 === 0 || counts.stop !== null) console.log(counts);
+            if (counts.stop !== null) break;
+          }
+          const report = { ebbCommit: process.env.EBB_ARCHIVE_COMMIT, ...counts };
+          await writeFile(join(output, 'inventory.json'), `${JSON.stringify(report, null, 2)}\n`);
+          console.log(report);
+          JS
+      - name: Save resumable progress and source outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-archive-1247-cdx-continued
+          path: ${{ runner.temp }}/ebb-cdx-continuation/
+          if-no-files-found: warn
+          retention-days: 30
