@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { parseWithinWindow, upcoming, UpcomingError } from "../src/upcoming.js";
+import { upcoming } from "../src/index.js";
+import { parseWithinWindow, UpcomingError } from "../src/upcoming.js";
 import { runCli } from "../src/cli.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 

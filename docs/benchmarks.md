@@ -7,6 +7,14 @@ permalink: /benchmarks/
 
 The [Benchmark workflow](https://github.com/velella-sh/ebb/actions/workflows/bench.yml) uploads `bench-results.json` for each successful run. It records the Node version, platform, runner label, commit, command, and raw timing summaries. Pull requests compare against the last successful main run. MCP process startup has its own median limit in the same job.
 
+## Cold CLI quickstart
+
+<!-- quickstart-time -->
+
+The [cold-start workflow](https://github.com/velella-sh/ebb/actions/workflows/quickstart-time.yml) measures download, extraction, startup, and the complete first check separately.
+
+<!-- /quickstart-time -->
+
 ## Recorded CI measurement
 
 [28 November 2026, main commit `e199df7`](https://github.com/velella-sh/ebb/actions/runs/46109190211) ran on GitHub Actions `ubuntu-latest` (Linux x64) using Node v22.23.5. The numbers are specific to that checkout, runner and workload.
