@@ -69,5 +69,9 @@ function answer({ rules, query, predictions, aliases, profiles }) {
 }
 
 for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
-  process.stdout.write(`${JSON.stringify(answer(JSON.parse(line)))}\n`);
+  const request = JSON.parse(line);
+  const response = request.profiles?.includes("signed-distribution")
+    ? (await import("./distribution-js.mjs")).answerDistribution(request)
+    : answer(request);
+  process.stdout.write(`${JSON.stringify(response)}\n`);
 }
