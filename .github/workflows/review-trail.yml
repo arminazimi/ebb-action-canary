@@ -1,6 +1,8 @@
 name: Refresh evidence checks
 
 on:
+  push:
+    branches: [validate-1256-review-trail]
   workflow_run:
     workflows: ["Source freshness"]
     types: [completed]
@@ -32,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           persist-credentials: false
       - uses: ./.github/actions/setup
         with:
@@ -47,7 +49,7 @@ jobs:
           [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" \
             --jq '[.path, .head_branch, .head_repository.full_name] | @tsv' |
-            grep -Fx "$(printf '.github/workflows/sources.yml\tmain\t%s' "$GITHUB_REPOSITORY")"
+            grep -Fx "$(printf '.github/workflows/sources.yml\t%s\t%s' "$GITHUB_REF_NAME" "$GITHUB_REPOSITORY")"
           gh run download "$SOURCE_RUN" --name source-report --dir "$RUNNER_TEMP/review-trail"
       - name: Refresh the reviewed check outcomes
         run: |
@@ -80,4 +82,4 @@ jobs:
             commit -m 'chore(data): refresh evidence checks'
           gh auth setup-git
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title 'Refresh evidence checks' --body-file "$summary"
+          gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title 'Refresh evidence checks' --body-file "$summary"
