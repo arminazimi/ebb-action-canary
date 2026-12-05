@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-05",
+  "packageVersion": "0.2.1",
+  "runUrl": "https://github.com/arminazimi/ebb-action-canary/actions/runs/47463898582",
+  "runners": [
+    {
+      "os": "linux",
+      "architecture": "x64",
+      "nodeVersion": "v22.23.5",
+      "packageVersion": "0.2.1",
+      "samples": {
+        "fetchAndExtract": [
+          1185.280678,
+          596.8981219999998,
+          680.5758959999998,
+          640.0153950000004,
+          563.1794440000003
+        ],
+        "startup": [
+          61.96390899999983,
+          61.75818900000013,
+          67.01202300000023,
+          62.119854999999916,
+          60.52646100000038
+        ],
+        "coldCheck": [
+          319.5452250000001,
+          296.16713500000014,
+          311.970135,
+          298.28732200000013,
+          291.2935429999998
+        ]
+      },
+      "summary": {
+        "fetchAndExtract": {
+          "medianMs": 640,
+          "minMs": 563,
+          "maxMs": 1185
+        },
+        "startup": {
+          "medianMs": 62,
+          "minMs": 61,
+          "maxMs": 67
+        },
+        "coldCheck": {
+          "medianMs": 298,
+          "minMs": 291,
+          "maxMs": 320
+        }
+      }
+    },
+    {
+      "os": "darwin",
+      "architecture": "arm64",
+      "nodeVersion": "v22.23.5",
+      "packageVersion": "0.2.1",
+      "samples": {
+        "fetchAndExtract": [
+          850.849001,
+          625.567292,
+          642.8001669999999,
+          635.5773339999996,
+          664.0501260000001
+        ],
+        "startup": [
+          63.91179199999999,
+          68.27554200000009,
+          65.77416700000003,
+          73.0902500000002,
+          72.86383300000034
+        ],
+        "coldCheck": [
+          312.88933299999997,
+          316.54150000000004,
+          337.8955000000001,
+          368.6854169999997,
+          334.345875
+        ]
+      },
+      "summary": {
+        "fetchAndExtract": {
+          "medianMs": 643,
+          "minMs": 626,
+          "maxMs": 851
+        },
+        "startup": {
+          "medianMs": 68,
+          "minMs": 64,
+          "maxMs": 73
+        },
+        "coldCheck": {
+          "medianMs": 334,
+          "minMs": 313,
+          "maxMs": 369
+        }
+      }
+    }
+  ],
+  "failures": [
+    {
+      "os": "win32",
+      "jobUrl": "https://github.com/arminazimi/ebb-action-canary/actions/runs/47463898582/job/145495899118",
+      "reason": "The installed published bin exited 0 without printing its version."
+    }
+  ]
+}

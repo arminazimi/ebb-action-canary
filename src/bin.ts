@@ -5,8 +5,9 @@
  */
 
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { VERSION } from "./version.js";
 
 export const MIN_NODE_MAJOR = 22;
 
@@ -41,10 +42,10 @@ export function ensureNodeMeetsEngines(
   return { ok: true };
 }
 
+const entry = process.argv[1];
 const isBinEntry =
-  import.meta.url === `file://${process.argv[1]}` ||
-  (process.argv[1] !== undefined &&
-    (process.argv[1].endsWith("/bin.js") || process.argv[1].endsWith("/bin/ebb") || process.argv[1].endsWith("/ebb")));
+  entry !== undefined &&
+  (pathToFileURL(resolve(entry)).href === import.meta.url || ["bin.js", "ebb"].includes(basename(entry)));
 
 if (isBinEntry) {
   const gate = ensureNodeMeetsEngines();
@@ -52,6 +53,15 @@ if (isBinEntry) {
     process.stderr.write(gate.message);
     process.exit(1);
   }
-  const cliUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), "cli.js")).href;
-  await import(cliUrl);
+  const args = process.argv.slice(2);
+  const flag = args.length === 1 ? args[0] : undefined;
+  if (flag === "--version" || flag === "-v" || flag === "version") {
+    process.stdout.write(`ebb ${VERSION}\n`);
+  } else if (args.length === 0 || flag === "--help" || flag === "-h" || flag === "help") {
+    const { HELP_TEXT } = await import("./cli/help.js");
+    process.stdout.write(HELP_TEXT);
+  } else {
+    const { startCli } = await import("./cli.js");
+    await startCli(args);
+  }
 }

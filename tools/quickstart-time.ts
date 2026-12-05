@@ -120,7 +120,11 @@ export async function measure(packageVersion: string, tarball?: string): Promise
       // npm exec uses the local installation if it exists. Use a second empty cwd and cache for the actual cold command.
       const cold = join(cwd, "cold");
       await mkdir(cold);
-      const full = await run(npx, ["-y", target, "check", QUICKSTART_PURL], cold, {
+      const command =
+        tarball === undefined
+          ? ["-y", target, "check", QUICKSTART_PURL]
+          : ["-y", "--package", target, "ebb", "check", QUICKSTART_PURL];
+      const full = await run(npx, command, cold, {
         ...env,
         npm_config_cache: join(cold, "npm-cache"),
       });
@@ -183,15 +187,16 @@ export function render(report: Report): string {
 export function recordingSvg(transcript: string): string {
   const clean = stripVTControlCharacters(transcript).replaceAll("\r", "");
   const rows = clean.split("\n");
-  const start = rows.findIndex((row) => row.includes("npx -y") && row.includes(QUICKSTART_PURL));
-  if (start < 0) throw new Error("VHS did not record the quickstart command.");
-  const output = rows.slice(start + 1);
-  const prompt = output.findIndex((row) => /^\s*\$\s*$/u.test(row));
-  const result = output.slice(0, prompt < 0 ? undefined : prompt).filter((row) => row.trim());
+  const last = [...rows].reverse().findIndex((row) => row.includes("npx -y") && row.includes(QUICKSTART_PURL));
+  if (last < 0) throw new Error("VHS did not record the quickstart command.");
+  const start = rows.length - 1 - last;
+  const command = rows[start]!;
+  const end = rows.findIndex((row, index) => index > start && /^Data: bundled \(/u.test(row));
+  const result = end < 0 ? [] : rows.slice(start + 1, end + 1).filter((row) => row.trim());
   if (!result.some((row) => row.includes("npm.package.request.deprecated"))) {
     throw new Error("VHS did not record the lifecycle verdict.");
   }
-  const lines = [`$ npx -y --package ./ebb-release.tgz ebb check ${QUICKSTART_PURL}`, ...result];
+  const lines = [`$ ${command.slice(command.indexOf("npx -y"))}`, ...result];
   const xml = (line: string) => line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
   const height = 60 + lines.length * 22;
   return [

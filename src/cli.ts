@@ -1,161 +1,23 @@
 #!/usr/bin/env node
 import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import {
-  asOf,
-  check,
-  checkAll,
-  replacementFor,
-  replacementsFor,
-  rulesFor,
-  sourcesOf,
-  stale,
-  supportedVersions,
-  upcoming,
-} from "./index.js";
-import { BUNDLE_FILE, defaultCacheDirectory } from "./data-source.js";
-import { dataStatus } from "./data-status.js";
-import { rollback, update, writeAtomically } from "./data-update.js";
-import { diff, formatDiffMarkdown, formatDiffText } from "./diff.js";
-import { verify, verifyArtifactSignature, type VerifiedSigner } from "./verify.js";
+import { pathToFileURL } from "node:url";
+import { defaultCacheDirectory } from "./cache-paths.js";
+import type { VerifiedSigner } from "./verify.js";
 import type { CheckResult } from "./check.js";
 import type { RegistryV2Rule } from "./registry.js";
 import { statusFromMatches } from "./check-core.js";
 import type { CheckAllItem, CheckAllResult } from "./check-all.js";
-import {
-  createColors,
-  formatCheckAllMarkdown,
-  formatCheckAllOpenMetrics,
-  formatCheckAllText,
-  formatCheckMarkdown,
-  formatCheckText,
-  formatForecastMarkdown,
-  formatForecastText,
-  formatRecentMarkdown,
-  formatRecentText,
-  formatReplacementMarkdown,
-  formatReplacementText,
-  formatRulesMarkdown,
-  formatRulesText,
-  formatSourcesMarkdown,
-  formatSourcesText,
-  formatStaleMarkdown,
-  formatUpcomingMarkdown,
-  formatUpcomingOpenMetrics,
-  formatUpcomingText,
-  formatVersionsMarkdown,
-  formatVersionsText,
-  formatXeolJson,
-  isColorSupported,
-} from "./cli/format/index.js";
-import { isSyftDocument, readSyftDocument, type SyftCheckItem, type SyftDocument, mapLookahead } from "./xeol/index.js";
-import {
-  formatBridgeMarkdown,
-  mergeBridgeReport,
-  readGrypeReport,
-  readTrivyReport,
-  type ScannerBridgeInput,
-} from "./bridge/index.js";
-import { DEFAULT_FORECAST_MONTHS } from "./forecast.js";
+import { createColors, isColorSupported } from "./cli/format/color.js";
+import type { SyftCheckItem, SyftDocument } from "./xeol/index.js";
+import type { ScannerBridgeInput } from "./bridge/index.js";
 import { EbbError, type EbbErrorCode } from "./errors.js";
 import { wantsJson, writeCliError } from "./cli/errors.js";
+import { HELP_TEXT } from "./cli/help.js";
 import { formatPurl, parsePurl } from "./purl.js";
 import type { RuleEvent } from "./rules-for.js";
-import { formatStaleText } from "./stale.js";
 import { VERSION } from "./version.js";
-import { predictions } from "./predict.js";
-
-const HELP_TEXT = `ebb - The open almanac of software end-of-life
-
-Usage:
-  ebb check <purl> [version] [options]       Check lifecycle status of a package
-  ebb as-of <date> <purl> [version]          Evaluate lifecycle status as of a specific date
-  ebb check-all [file...] [options]          Batch check packages (file, stdin, SBOM)
-  ebb sbom enrich <file> [--out <file>] [--format cyclonedx|spdx]
-  ebb replacement <purl> [version] [options] Show suggested replacement for a package
-  ebb versions <purl> [options]              List release lines and recommend one
-  ebb rules <purl> [options]                 List registered lifecycle rules for a package
-  ebb upcoming [options]                     List upcoming end-of-life events
-  ebb forecast [options]                     Forecast end-of-life events grouped by month
-  ebb recent [options]                       List recent end-of-life events
-  ebb stale [options]                        List rules whose review window has expired
-  ebb sources <rule-id> [options]            Show evidence sources and review status for a rule
-  ebb verify <file> [options]                Verify a data bundle or artifact signature
-  ebb update [options]                       Update lifecycle data safely and reversibly
-  ebb diff [from] [to] [options]             Compare two data releases, versions, or files
-  ebb cache <path|info|clear> [options]      Inspect or clear the lifecycle data cache
-  ebb data-status [options]                  Show active lifecycle data freshness and origin
-  ebb release-log [options]                  List signed data releases known to the local log
-  ebb bridge <trivy|grype> <report|-> [options] Pair scanner report with lifecycle findings
-  ebb conformance <producer|consumer>        Run Lifecycle Format conformance checks
-  ebb validate [path] [--kind declaration|document] [--format text|json|github]
-                                            Validate a lifecycle declaration or registry
-  ebb mcp                                    Start the Model Context Protocol stdio server
-  ebb mcp --print-config <agent>             Print MCP config snippet for an agent
-  ebb mcp --self-test                        Verify MCP data load with one known check
-
-Options:
-  --format <text|markdown|json|xeol-json|ical|openmetrics> Output format (default: text)
-  --json                        Shortcut for --format json
-  --as-of <YYYY-MM-DD>          Reference date for time-travel lifecycle evaluation (UTC)
-  --within <span|days>          Time window: 30d, 2w, 3m, 1y, or days (default: 90d)
-  --fail-within <span|days>     Fail if a deadline falls within window (upcoming command)
-  --months <count>              Forecast window in months (default: 12)
-  --countdown                   Show live or static countdown view (upcoming command)
-  --older-than <span|days>     Override review age for stale (e.g. 90d); default uses each registry
-  --max-age <days>              Freshness warning threshold in days (default: 30)
-  --ecosystem <name>            Filter by ecosystem (e.g. npm, python)
-  --purl <purl>                 Filter by package URL
-  --fail-on <threshold>         Fail threshold: scheduled, deprecated, unsupported, end-of-life, removed, error (default: deprecated)
-  --fail-on-eol-found           Xeol-compatible failure flag (alias for --fail-on end-of-life)
-  --lookahead <span|days>       Xeol-compatible lookahead window (none, 1d, 1w, 1m, 1y)
-  --min-confidence <level>      Filter by minimum confidence: tentative, likely, confirmed
-  --event <name>                Filter rules by event (rules command only)
-  --signature <file>            Explicit signature file path (default: <file>.sigstore.json)
-  --check                       Check for data updates without downloading
-  --rollback                    Roll back to previous cached data version or bundled
-  --if-older-than <span|days>   Skip update check if cached data is newer than window
-  --channel <stable|next>       Update channel: stable (default) or next
-  --allow-downgrade             Allow updating to an older data version
-  --data-version <version>      Specify a data version to download
-  --since <version>             Diff active data against a specific release log version
-  --fetch                       Download older release bundle when diffing with --since
-  --color                       Force colored output
-  --no-color                    Disable colored output (respects NO_COLOR env)
-  --no-hint                     Deprecated (no-op)
-  --offline                     Run in offline mode; block any network requests
-  --from <file>                 Update data from a local bundle file and adjacent signature
-  -q, --quiet                   Silence warnings on stderr
-  -h, --help                    Show help
-  -v, --version                 Show version
-
-Examples:
-  ebb check pkg:npm/request@2.88.2
-  ebb check node 16.0.0 --format markdown
-  ebb check-all bom.json --json
-  ebb check-all bom.json sbom.spdx.json
-  cat purls.txt | ebb check-all --fail-on scheduled
-  ebb replacement pkg:npm/request 2.88.2
-  ebb versions node --as-of 2026-11-15
-  ebb rules pkg:npm/express
-  ebb upcoming --within 90d --ecosystem npm
-  ebb upcoming --purl pkg:npm/express --json
-  ebb forecast --months 6
-  ebb recent --within 30d
-  ebb stale --as-of 2026-11-14
-  ebb stale --older-than 90d --json
-  ebb verify dist/data/bundle.json
-  ebb verify bundle.json --signature bundle.json.sigstore.json
-  ebb update
-  ebb update --check
-  ebb update --rollback
-  ebb diff
-  ebb diff 2026.10.01 2026.10.16
-  ebb diff --format markdown
-  ebb bridge trivy report.json
-  grype alpine:3.14 -o json | ebb bridge grype -
-`;
 
 export interface CliIo {
   stdout: { write(str: string): unknown };
@@ -472,6 +334,7 @@ async function runSbom(args: string[], io: CliIo): Promise<number> {
     const output = `${JSON.stringify(document, null, 2)}\n`;
     const report = `${JSON.stringify(summary)}\n`;
     if (values.out !== undefined) {
+      const { writeAtomically } = await import("./data-update.js");
       await writeAtomically(values.out, output);
       io.stdout.write(report);
     } else {
@@ -651,9 +514,10 @@ export async function runCli(
   }
 
   let warnedStale = false;
-  const emitStaleWarningIfNeeded = () => {
+  const emitStaleWarningIfNeeded = async () => {
     if (warnedStale || values.quiet) return;
     try {
+      const { dataStatus } = await import("./data-status.js");
       const status = dataStatus();
       if (status.stale) {
         warnedStale = true;
@@ -685,10 +549,14 @@ export async function runCli(
       first.toLowerCase().startsWith("pkg:") ||
       first.includes("/")
     ) {
-      emitStaleWarningIfNeeded();
+      await emitStaleWarningIfNeeded();
     }
 
     if (first === "check" || first.toLowerCase().startsWith("pkg:") || first.includes("/")) {
+      const { check } = await import("./check.js");
+      const { dataStatus } = await import("./data-status.js");
+      const { formatCheckMarkdown } = await import("./cli/format/markdown.js");
+      const { formatCheckText } = await import("./cli/format/text.js");
       const isCheckSubcommand = first === "check";
       const purlArg = isCheckSubcommand ? positionals[1] : first;
       const versionArg = isCheckSubcommand ? positionals[2] : positionals[1];
@@ -720,6 +588,10 @@ export async function runCli(
     }
 
     if (first === "as-of") {
+      const { asOf } = await import("./as-of.js");
+      const { dataStatus } = await import("./data-status.js");
+      const { formatCheckMarkdown } = await import("./cli/format/markdown.js");
+      const { formatCheckText } = await import("./cli/format/text.js");
       const dateArg = positionals[1];
       const purlArg = positionals[2];
       const versionArg = positionals[3];
@@ -751,6 +623,12 @@ export async function runCli(
     }
 
     if (first === "check-all") {
+      const { checkAll } = await import("./check-all.js");
+      const { dataStatus } = await import("./data-status.js");
+      const { formatCheckAllMarkdown } = await import("./cli/format/markdown.js");
+      const { formatCheckAllText } = await import("./cli/format/text.js");
+      const { formatCheckAllOpenMetrics } = await import("./cli/format/openmetrics.js");
+      const { isSyftDocument, readSyftDocument, mapLookahead, formatXeolJson } = await import("./xeol/index.js");
       const fileArgs = positionals.slice(1);
       const items: CheckAllItem[] = [];
       const syftItems: SyftCheckItem[] = [];
@@ -948,6 +826,9 @@ export async function runCli(
     }
 
     if (first === "bridge") {
+      const { formatBridgeMarkdown, mergeBridgeReport, readGrypeReport, readTrivyReport } = await import(
+        "./bridge/index.js"
+      );
       const scanner = positionals[1]?.toLowerCase();
       if (!scanner || (scanner !== "trivy" && scanner !== "grype")) {
         return inputError(
@@ -1032,6 +913,9 @@ export async function runCli(
     }
 
     if (first === "replacement" || first === "replace") {
+      const { replacementFor, replacementsFor } = await import("./replacement.js");
+      const { formatReplacementMarkdown } = await import("./cli/format/markdown.js");
+      const { formatReplacementText } = await import("./cli/format/text.js");
       const purlArg = positionals[1];
       const versionArg = positionals[2];
 
@@ -1061,6 +945,9 @@ export async function runCli(
     }
 
     if (first === "versions") {
+      const { supportedVersions } = await import("./pick-version.js");
+      const { predictions } = await import("./predict.js");
+      const { formatVersionsMarkdown, formatVersionsText } = await import("./cli/format/versions.js");
       const purlArg = positionals[1];
       if (!purlArg) {
         return inputError(
@@ -1088,6 +975,9 @@ export async function runCli(
     }
 
     if (first === "rules") {
+      const { rulesFor } = await import("./rules-for.js");
+      const { formatRulesMarkdown } = await import("./cli/format/markdown.js");
+      const { formatRulesText } = await import("./cli/format/text.js");
       const purlArg = positionals[1];
       if (!purlArg) {
         return inputError("invalid-purl", "Missing package argument.", "Usage: ebb rules <purl> [--event <event>]");
@@ -1108,6 +998,9 @@ export async function runCli(
     }
 
     if (first === "upcoming") {
+      const { upcoming } = await import("./upcoming.js");
+      const { formatUpcomingMarkdown } = await import("./cli/format/markdown.js");
+      const { formatUpcomingText } = await import("./cli/format/text.js");
       const withinArg = typeof values.within === "string" ? values.within : undefined;
       const ecoArg = typeof values.ecosystem === "string" ? values.ecosystem : undefined;
       const purlArg = typeof values.purl === "string" ? values.purl : positionals[1];
@@ -1164,7 +1057,9 @@ export async function runCli(
         io.stdout.write(formatUpcomingMarkdown(result));
       } else if (format === "openmetrics") {
         const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
+        const { dataStatus } = await import("./data-status.js");
         const status = dataStatus({ now: result.asOf, maxAgeDays: maxAgeArg });
+        const { formatUpcomingOpenMetrics } = await import("./cli/format/openmetrics.js");
         io.stdout.write(formatUpcomingOpenMetrics(result, { dataStatus: status, asOf: result.asOf }));
       } else {
         io.stdout.write(formatUpcomingText(result, { colors }));
@@ -1183,6 +1078,9 @@ export async function runCli(
     }
 
     if (first === "forecast") {
+      const { DEFAULT_FORECAST_MONTHS, buildForecast } = await import("./forecast.js");
+      const { formatForecastMarkdown } = await import("./cli/format/markdown.js");
+      const { formatForecastText } = await import("./cli/format/text.js");
       const asOfArg = (values["as-of"] as string | undefined) ?? new Date().toISOString().slice(0, 10);
       let monthsArg = DEFAULT_FORECAST_MONTHS;
       if (values.months) {
@@ -1195,7 +1093,6 @@ export async function runCli(
       const ecoArg = values.ecosystem as string | undefined;
       const { BUNDLED_ECOSYSTEMS } = await import("./data/ecosystems.js");
       const { loadEcosystemSync } = await import("./data/load.js");
-      const { buildForecast } = await import("./forecast.js");
 
       const candidateRules: RegistryV2Rule[] = [];
       if (ecoArg) {
@@ -1224,6 +1121,8 @@ export async function runCli(
     }
 
     if (first === "recent") {
+      const { formatRecentMarkdown } = await import("./cli/format/markdown.js");
+      const { formatRecentText } = await import("./cli/format/text.js");
       const withinArg = typeof values.within === "string" ? values.within : undefined;
       const ecoArg = typeof values.ecosystem === "string" ? values.ecosystem : undefined;
       const purlArg = typeof values.purl === "string" ? values.purl : positionals[1];
@@ -1249,6 +1148,8 @@ export async function runCli(
     }
 
     if (first === "stale") {
+      const { formatStaleText, stale } = await import("./stale.js");
+      const { formatStaleMarkdown } = await import("./cli/format/markdown.js");
       const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
       const olderThanArg = typeof values["older-than"] === "string" ? values["older-than"] : undefined;
       const soonWithinArg = typeof values.within === "string" ? values.within : undefined;
@@ -1271,6 +1172,8 @@ export async function runCli(
     }
 
     if (first === "sources" || first === "sources-of") {
+      const { sourcesOf } = await import("./sources-of.js");
+      const { formatSourcesMarkdown, formatSourcesText } = await import("./cli/format/sources.js");
       const ruleId = positionals[1];
       if (!ruleId) {
         return inputError("rule-not-found", "Missing rule id argument.", "Usage: ebb sources <rule-id>");
@@ -1291,6 +1194,8 @@ export async function runCli(
     }
 
     if (first === "verify") {
+      const { BUNDLE_FILE } = await import("./data-source.js");
+      const { verify, verifyArtifactSignature } = await import("./verify.js");
       let fileArg = positionals[1];
       if (!fileArg) {
         const activeBundle = join(defaultCacheDirectory(), "current", BUNDLE_FILE);
@@ -1410,6 +1315,7 @@ export async function runCli(
     }
 
     if (first === "update") {
+      const { rollback, update } = await import("./data-update.js");
       const rollbackFlag = Boolean(values.rollback);
       const checkFlag = Boolean(values.check);
       const allowDowngrade = Boolean(values["allow-downgrade"]);
@@ -1485,6 +1391,7 @@ export async function runCli(
     }
 
     if (first === "diff") {
+      const { diff, formatDiffMarkdown, formatDiffText } = await import("./diff.js");
       const sinceArg = values.since as string | undefined;
       const fetchFlag = Boolean(values.fetch);
       let fromArg = positionals[1];
@@ -1516,6 +1423,7 @@ export async function runCli(
     }
 
     if (first === "data-status" || first === "status" || first === "freshness") {
+      const { dataStatus } = await import("./data-status.js");
       const nowArg = values["as-of"] as string | undefined;
       const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
       const status = dataStatus({ now: nowArg, maxAgeDays: maxAgeArg });
@@ -1600,21 +1508,18 @@ export async function runCli(
   }
 }
 
-// Run CLI when invoked directly from shell
-const isMain =
-  import.meta.url === `file://${process.argv[1]}` ||
-  (process.argv[1] &&
-    (process.argv[1].endsWith("/cli.js") ||
-      process.argv[1].endsWith("/bin.js") ||
-      process.argv[1].endsWith("/bin/ebb") ||
-      process.argv[1].endsWith("/ebb")));
+/** Start the CLI with process IO and preserve the exit code for npm's bin wrapper. */
+export async function startCli(args: string[]): Promise<void> {
+  try {
+    process.exitCode = await runCli(args);
+  } catch (error) {
+    process.exitCode = writeCliError(process.stderr, error, { json: wantsJson(args), exit: 2 });
+  }
+}
 
-if (isMain) {
-  runCli(process.argv.slice(2))
-    .then((code) => {
-      process.exitCode = code;
-    })
-    .catch((err) => {
-      process.exitCode = writeCliError(process.stderr, err, { json: wantsJson(process.argv.slice(2)), exit: 2 });
-    });
+if (
+  process.argv[1] &&
+  (basename(process.argv[1]) === "cli.js" || pathToFileURL(resolve(process.argv[1])).href === import.meta.url)
+) {
+  await startCli(process.argv.slice(2));
 }
