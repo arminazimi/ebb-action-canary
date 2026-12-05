@@ -1,15 +1,15 @@
 import { createHash } from "node:crypto";
-import { setTimeout as sleep } from "node:timers/promises";
 import { isIsoDate } from "../../src/registry.js";
+import { versContains } from "../../src/vers.js";
 import { NUGET_CANDIDATES, NUGET_LEGACY_CANDIDATES } from "./dotnet-candidates.js";
 import {
   alternateVers,
   deprecatedRanges,
   NUGET_PACKAGE_ID,
-  nugetVersions,
   registrationUrl,
+  scanNugetRegistrations,
 } from "./nuget-deprecation.js";
-import type { DraftRule, Importer, ImporterContext } from "./types.js";
+import type { DraftRule, Importer } from "./types.js";
 
 export { registrationUrl } from "./nuget-deprecation.js";
 
@@ -45,36 +45,28 @@ export function nugetDeprecationImporterFor(
     ],
 
     async import(context) {
-      const rules: DraftRule[] = [];
-      const notes = [...notesOnSelection];
       const ids = [...new Map([...selection, ...seeds].map((id) => [id.toLowerCase(), id])).values()];
-      const slowContext: ImporterContext =
-        ids.length > 100
-          ? {
-              now: context.now,
-              async fetchText(url, options) {
-                // Bulk scans stop on failed requests and cap every registration page at four requests per second.
-                await sleep(250);
-                return context.fetchText(url, options);
-              },
-            }
-          : context;
-      for (const id of ids) {
-        const versions = await nugetVersions(slowContext, id);
+      const packages = await scanNugetRegistrations(context, ids, (id, versions) => {
+        const rules: DraftRule[] = [];
+        const notes: string[] = [];
         const stable = versions.filter((entry) => entry.stable);
         const ranges = deprecatedRanges(versions);
         if (!ranges.length) {
           if (!selection.length) notes.push(`${id}: no listed stable release has a qualifying deprecation range.`);
-          continue;
+          return { rules, notes };
         }
+        const sourceByVersion = new Map(versions.map(({ version, source }) => [version, source]));
+        const index = registrationUrl(id);
         for (const range of ranges) {
           const alternate = range.alternatePackage;
           const successorVers = alternate?.range === undefined ? undefined : alternateVers(alternate.range);
+          const samePackage = alternate?.id.toLowerCase() === id.toLowerCase();
           const successor =
             alternate &&
             NUGET_PACKAGE_ID.test(alternate.id) &&
-            alternate.id.toLowerCase() !== id.toLowerCase() &&
-            (alternate.range === undefined || successorVers !== undefined)
+            (alternate.range === undefined || successorVers !== undefined) &&
+            (!samePackage ||
+              (successorVers && range.versions.every((version) => !versContains(successorVers, version))))
               ? alternate.id
               : undefined;
           if (alternate && !successor)
@@ -101,7 +93,7 @@ export function nugetDeprecationImporterFor(
                     {
                       purl: `pkg:nuget/${successor}`,
                       name: successor,
-                      kind: "successor",
+                      kind: samePackage ? "upgrade" : "successor",
                       ...(successorVers ? { vers: successorVers } : {}),
                     },
                   ],
@@ -110,12 +102,19 @@ export function nugetDeprecationImporterFor(
             ...(deadline ? { deadline } : {}),
             sources: [
               { title: `${id} on NuGet (deprecation metadata)`, url: `https://www.nuget.org/packages/${id}` },
-              { title: `${id} NuGet registration`, url: registrationUrl(id) },
+              { title: `${id} NuGet registration`, url: index },
+              ...[...new Set(range.versions.map((version) => sourceByVersion.get(version)!))]
+                .filter((url) => url !== index)
+                .map((url) => ({ title: `${id} NuGet registration page`, url })),
             ],
           });
         }
-      }
-      return { rules, notes };
+        return { rules, notes };
+      });
+      return {
+        rules: packages.flatMap(({ rules }) => rules),
+        notes: [...notesOnSelection, ...packages.flatMap(({ notes }) => notes)],
+      };
     },
   };
 }

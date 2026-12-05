@@ -21,10 +21,11 @@ test("ranks recorded NuGet search rows by downloads and keeps Microsoft packages
   assert.deepEqual(context.unused(), []);
 });
 
-test("the committed search snapshot records its partial size and rejects case-insensitive duplicates", async () => {
+test("the committed search snapshot records its selected size and rejects case-insensitive duplicates", async () => {
   const selection = parseNugetSelection(JSON.parse(await readFile(NUGET_TOP_PATH, "utf8")));
-  assert.equal(selection.requested, 5_000);
+  assert.equal(selection.requested, 4_000);
   assert.equal(selection.packages.length, 4_000);
+  assert.equal(parseNugetSelection({ ...selection, requested: 5_000 }).requested, 4_000);
   const first = selection.packages[0]!;
   assert.throws(
     () => parseNugetSelection({ ...selection, packages: [first, { ...first, id: first.id.toUpperCase() }] }),
@@ -48,7 +49,7 @@ test("coverage distinguishes verified range coverage, successor coverage, and an
   );
   const selection = {
     date: "2026-12-05",
-    requested: 5_000,
+    requested: 4_000,
     packages: ids.map((id) => ({ id, totalDownloads: 100 })),
   };
   const draft = await runImporter(nugetDeprecationImporterFor(ids, [], []), context);

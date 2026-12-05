@@ -286,22 +286,22 @@ export async function main(argv: string[]): Promise<number> {
   const nugetSelectionPath = values.get("--nuget-selection");
   if (nugetSelectionPath) {
     if (id !== "dotnet-2") throw new ImporterError("--nuget-selection is only supported by dotnet-2.");
-    const { parseNugetSelection, NUGET_TOP_COUNT } = await import("./selection/nuget-top.js");
+    const { parseNugetSelection } = await import("./selection/nuget-top.js");
     const { nugetDeprecationImporterFor } = await import("./dotnet-2.js");
     const { NUGET_CANDIDATES } = await import("./dotnet-candidates.js");
     const selection = parseNugetSelection(JSON.parse(await readFile(nugetSelectionPath, "utf8")));
-    const complete = selection.packages.length === NUGET_TOP_COUNT;
+    if (selection.packages.length !== selection.requested) {
+      throw new ImporterError(`NuGet selection has ${selection.packages.length}/${selection.requested} names.`);
+    }
     const { rules } = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
     const tracked = rules
       .filter(({ purl, provenance }) => purl.startsWith("pkg:nuget/") && provenance.importer === "dotnet-2")
       .map(({ purl }) => purl.slice("pkg:nuget/".length));
     importer = nugetDeprecationImporterFor(
-      selection.packages.filter(({ latestDeprecated }) => complete || latestDeprecated).map(({ id }) => id),
-      complete
-        ? []
-        : [
-            `NuGet exposed ${selection.packages.length}/${NUGET_TOP_COUNT} names. Scanning packages with a latest-version deprecation flag, explicit seeds and registry entries already tracked by dotnet-2. Older-only deprecations may be missing.`,
-          ],
+      selection.packages.map(({ id }) => id),
+      [
+        `Checked ${selection.packages.length} NuGet registrations from the ${selection.date} pinned selection plus tracked packages and seeds.`,
+      ],
       [...NUGET_CANDIDATES, ...tracked],
     );
   }

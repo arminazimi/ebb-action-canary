@@ -136,7 +136,11 @@ test("recorded NEST, xunit, ADAL and the MVC old range produce reviewable drafts
   assert.equal(nest.confidence, "likely");
   assert.deepEqual(
     nest.sources.map(({ url }) => url),
-    ["https://www.nuget.org/packages/NEST", registrationUrl("NEST")],
+    [
+      "https://www.nuget.org/packages/NEST",
+      registrationUrl("NEST"),
+      "https://api.nuget.org/v3/registration5-gz-semver2/nest/page/7.17.0/7.17.5.json",
+    ],
   );
   assert.ok(
     drafts.rules
@@ -166,4 +170,18 @@ test("obsoleteDate reads the Azure SDK wording and nothing else", () => {
   assert.equal(obsoleteDate("Obsolete as of 9/30/2026."), "2026-09-30");
   assert.equal(obsoleteDate("obsolete as of 13/45/2023"), undefined);
   assert.equal(obsoleteDate("use something else"), undefined);
+});
+
+test("dotnet-2 retains a publisher's same-package upgrade range", async () => {
+  const url = registrationUrl("Example");
+  const ctx = inline({
+    [url]: registration(
+      leaf("1.0.0", { reasons: ["Legacy"], alternatePackage: { id: "example", range: "[2.0.0, )" } }),
+      leaf("2.0.0"),
+    ),
+  });
+  const { rules } = await runImporter(nugetDeprecationImporterFor(["Example"], [], []), ctx);
+  assert.deepEqual(rules[0]?.replacements, [
+    { purl: "pkg:nuget/example", kind: "upgrade", name: "example", vers: "vers:nuget/>=2.0.0" },
+  ]);
 });

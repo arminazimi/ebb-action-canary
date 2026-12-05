@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "requested": 5000,
+  "requested": 4000,
   "packages": [
     {
       "id": "Newtonsoft.Json",

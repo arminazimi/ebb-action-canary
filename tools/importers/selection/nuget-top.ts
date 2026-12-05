@@ -7,9 +7,8 @@ import { fetchJson } from "../types.js";
 import type { ImporterContext } from "../types.js";
 
 export const NUGET_TOP_PATH = "tools/importers/selection/nuget-top.json";
-export const NUGET_TOP_COUNT = 5_000;
 // The public NuGet search API permits skip <= 3,000 and take <= 1,000.
-const NUGET_SEARCH_COUNT = 4_000;
+export const NUGET_TOP_COUNT = 4_000;
 
 export interface NuGetSearchPackage {
   id: string;
@@ -32,7 +31,7 @@ export interface NuGetSelection {
 export async function nugetSelection(
   context: ImporterContext,
   pageSize = 1_000,
-  pageCount = 5,
+  pageCount = 4,
 ): Promise<NuGetSelection> {
   const byId = new Map<string, NuGetSearchPackage>();
   for (let page = 0; page < pageCount; page++) {
@@ -81,7 +80,7 @@ export function parseNugetSelection(value: unknown): NuGetSelection {
     !snapshot ||
     typeof snapshot.date !== "string" ||
     !isIsoDate(snapshot.date) ||
-    snapshot.requested !== NUGET_TOP_COUNT ||
+    (snapshot.requested !== NUGET_TOP_COUNT && snapshot.requested !== 5_000) ||
     !Array.isArray(snapshot.packages)
   ) {
     throw new Error("Invalid NuGet ranking snapshot.");
@@ -106,19 +105,16 @@ export function parseNugetSelection(value: unknown): NuGetSelection {
     previous = entry;
   }
   if (names.size > NUGET_TOP_COUNT) throw new Error("NuGet ranking has too many packages.");
-  return snapshot as NuGetSelection;
+  return { ...(snapshot as NuGetSelection), requested: NUGET_TOP_COUNT };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { liveContext } = await import("../run.js");
-  const selection = await nugetSelection(liveContext(), 1_000, NUGET_SEARCH_COUNT / 1_000);
-  if (selection.packages.length !== NUGET_SEARCH_COUNT) {
+  const selection = await nugetSelection(liveContext());
+  if (selection.packages.length !== NUGET_TOP_COUNT) {
     throw new Error(
-      `NuGet returned only ${selection.packages.length} distinct results of ${NUGET_SEARCH_COUNT} accessible results. The prior selection is unchanged.`,
+      `NuGet returned only ${selection.packages.length} distinct results of ${NUGET_TOP_COUNT} accessible results. The prior selection is unchanged.`,
     );
   }
-  await writeFile(
-    process.argv[2] ?? NUGET_TOP_PATH,
-    JSON.stringify({ ...selection, requested: NUGET_TOP_COUNT }, null, 2) + "\n",
-  );
+  await writeFile(process.argv[2] ?? NUGET_TOP_PATH, JSON.stringify(selection, null, 2) + "\n");
 }

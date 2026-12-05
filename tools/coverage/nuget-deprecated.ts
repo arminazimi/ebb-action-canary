@@ -21,6 +21,7 @@ export function nugetCoverage(
   let covered = 0;
   let alternates = 0;
   let alternateSuccessors = 0;
+  let alternateTargets = 0;
   for (const { id } of selection.packages) {
     const ranges = byId.get(id.toLowerCase());
     if (!ranges) continue;
@@ -42,26 +43,28 @@ export function nugetCoverage(
     const stated = ranges.filter((range) => range.alternatePackage);
     if (!stated.length) continue;
     alternates++;
-    if (
-      stated.every((range) => {
-        const expected = range.alternatePackage!;
-        const expectedVers = expected.range === undefined ? undefined : alternateVers(expected.range);
-        if (expected.range !== undefined && expectedVers === undefined) return false;
-        return range.versions.every((version) =>
-          matches.some(
-            (rule) =>
-              versContains(rule.vers, version) &&
-              rule.replacements?.some(
-                (replacement) =>
-                  replacement.kind === "successor" &&
-                  replacement.purl.toLowerCase() === `pkg:nuget/${expected.id.toLowerCase()}` &&
-                  (expectedVers === undefined || (replacement.vers ?? "vers:nuget/*") === expectedVers),
-              ),
-          ),
-        );
-      })
-    )
-      alternateSuccessors++;
+    const hasAllTargets = stated.every((range) => {
+      const expected = range.alternatePackage!;
+      const expectedVers = expected.range === undefined ? undefined : alternateVers(expected.range);
+      if (expected.range !== undefined && expectedVers === undefined) return false;
+      const kind = expected.id.toLowerCase() === id.toLowerCase() ? "upgrade" : "successor";
+      return range.versions.every((version) =>
+        matches.some(
+          (rule) =>
+            versContains(rule.vers, version) &&
+            rule.replacements?.some(
+              (replacement) =>
+                replacement.kind === kind &&
+                replacement.purl.toLowerCase() === `pkg:nuget/${expected.id.toLowerCase()}` &&
+                (expectedVers === undefined || (replacement.vers ?? "vers:nuget/*") === expectedVers),
+            ),
+        ),
+      );
+    });
+    if (hasAllTargets) {
+      alternateTargets++;
+      if (stated.every((range) => range.alternatePackage!.id.toLowerCase() !== id.toLowerCase())) alternateSuccessors++;
+    }
   }
   const complete = selection.packages.length === selection.requested && inspected === selection.requested;
   const top3000 = selection.packages.slice(0, 3_000);
@@ -78,6 +81,7 @@ export function nugetCoverage(
     coveredInObservedRegistrations: covered,
     alternatesInObservedRegistrations: alternates,
     alternateSuccessorsInObservedRegistrations: alternateSuccessors,
+    alternateTargetsInObservedRegistrations: alternateTargets,
     reasonPackagesInObservedRegistrations: reasons,
     coveragePercent: complete && deprecated ? Math.round((1000 * covered) / deprecated) / 10 : null,
     complete,
@@ -97,13 +101,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 async function readNugetObservationSample(selection: NuGetSelection): Promise<NuGetObservation[]> {
   const path = "metrics/coverage/nuget-deprecated-observations.json";
   const sample = JSON.parse(await readFile(path, "utf8")) as NuGetObservationSample;
-  const flagged = selection.packages.filter(({ latestDeprecated }) => latestDeprecated);
   if (
     sample.selectionDate !== selection.date ||
-    sample.observations.length !== flagged.length ||
-    sample.observations.some(({ id }, index) => id !== flagged[index]?.id)
+    sample.observations.length !== selection.packages.length ||
+    sample.observations.some(({ id }, index) => id !== selection.packages[index]?.id)
   ) {
-    throw new Error("NuGet observation sample must match the pinned search flags. Refresh it with nuget-audit.");
+    throw new Error(
+      "NuGet observation sample must contain one registration for every pinned package, in selection order. Refresh it with nuget-audit.",
+    );
   }
   return sample.observations;
 }

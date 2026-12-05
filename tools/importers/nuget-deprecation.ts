@@ -1,3 +1,4 @@
+import { setTimeout as sleep } from "node:timers/promises";
 import { formatVers, validateVersVersions, versionScheme } from "../../src/vers.js";
 import type { VersConstraint } from "../../src/vers.js";
 import { fetchJson } from "./types.js";
@@ -19,6 +20,7 @@ interface Deprecation {
 interface Version {
   version: string;
   stable: boolean;
+  source: string;
   deprecation?: Deprecation;
 }
 
@@ -84,16 +86,16 @@ function deprecationOf(value: unknown): Deprecation | undefined {
 }
 
 // Follow discovered links on NuGet's official host, independently of the page path shape.
-async function pageItems(context: ImporterContext, page: RegistrationPage, root: string): Promise<RegistrationItem[]> {
-  if (Array.isArray(page.items)) return page.items;
+async function pageItems(context: ImporterContext, page: RegistrationPage, root: string) {
+  if (Array.isArray(page.items)) return { items: page.items, source: root };
   if (!page["@id"]) throw new Error(`Missing linked page for ${root}`);
   const url = new URL(page["@id"]);
-  if (url.origin !== new URL(root).origin || url.username || url.password) {
+  if (!url.href.startsWith(root.slice(0, -"index.json".length) + "page/") || url.username || url.password) {
     throw new Error(`Unexpected NuGet registration page: ${url.href}`);
   }
   const response = await fetchJson<RegistrationPage>(context, url.href, { redirect: "error" });
   if (!Array.isArray(response.items)) throw new Error(`Missing items in NuGet registration page: ${url.href}`);
-  return response.items;
+  return { items: response.items, source: url.href };
 }
 
 export async function nugetVersions(context: ImporterContext, id: string): Promise<Version[]> {
@@ -102,16 +104,21 @@ export async function nugetVersions(context: ImporterContext, id: string): Promi
   if (!Array.isArray(index.items)) throw new Error(`Missing NuGet registration pages: ${root}`);
   const versions: Version[] = [];
   for (const page of index.items) {
-    for (const { catalogEntry } of await pageItems(context, page, root)) {
-      if (!catalogEntry || typeof catalogEntry.version !== "string" || typeof catalogEntry.listed !== "boolean") {
+    const { items, source } = await pageItems(context, page, root);
+    for (const { catalogEntry } of items) {
+      if (
+        !catalogEntry ||
+        typeof catalogEntry.version !== "string" ||
+        (catalogEntry.listed !== undefined && typeof catalogEntry.listed !== "boolean")
+      ) {
         throw new Error(`Invalid NuGet registration entry: ${root}`);
       }
-      if (!catalogEntry.listed) continue;
+      if (catalogEntry.listed === false) continue;
       const { version } = catalogEntry;
       compare(version, version);
       const stable = !version.split("+", 1)[0]?.includes("-");
       const deprecation = deprecationOf(catalogEntry.deprecation);
-      versions.push({ version, stable, ...(deprecation ? { deprecation } : {}) });
+      versions.push({ version, stable, source, ...(deprecation ? { deprecation } : {}) });
     }
   }
   versions.sort((a, b) => compare(a.version, b.version));
@@ -121,6 +128,35 @@ export async function nugetVersions(context: ImporterContext, id: string): Promi
       throw new Error(`Duplicate NuGet version: ${id} ${entry.version}`);
   }
   return versions;
+}
+
+/** Read a cohort in input order while pacing all registration pages, including linked pages. */
+export async function scanNugetRegistrations<T>(
+  context: ImporterContext,
+  ids: readonly string[],
+  project: (id: string, versions: Version[]) => T,
+): Promise<T[]> {
+  const results: T[] = [];
+  let nextRequest = 0;
+  const pacedContext: ImporterContext = {
+    now: context.now,
+    async fetchText(url, options) {
+      const start = Math.max(Date.now(), nextRequest);
+      nextRequest = start + 100;
+      if (start > Date.now()) await sleep(start - Date.now());
+      return context.fetchText(url, options);
+    },
+  };
+  const batchSize = ids.length > 100 ? 12 : 1;
+  for (let index = 0; index < ids.length; index += batchSize) {
+    const batch = await Promise.all(
+      ids
+        .slice(index, index + batchSize)
+        .map(async (id) => project(id, await nugetVersions(batchSize === 1 ? context : pacedContext, id))),
+    );
+    results.push(...batch);
+  }
+  return results;
 }
 
 function metadataKey(info: Deprecation): string {
