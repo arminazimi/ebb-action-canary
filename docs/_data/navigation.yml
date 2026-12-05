@@ -61,6 +61,8 @@ main:
         url: /coverage/
       - title: Data coverage report
         url: /coverage-report/
+      - title: Lifecycle date benchmark
+        url: /accuracy/
       - title: Coverage gaps
         url: /gaps/
       - title: Official image base distributions
