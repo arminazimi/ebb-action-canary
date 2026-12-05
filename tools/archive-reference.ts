@@ -18,10 +18,10 @@ export function validCaptureTimestamp(timestamp: string): boolean {
 
 export function matchesCaptureSource(input: URL, original: URL): boolean {
   return (
-    ["http:", "https:"].includes(original.protocol) &&
+    original.protocol === input.protocol &&
     !original.username &&
     !original.password &&
-    original.hostname.replace(/^www\./, "") === input.hostname.replace(/^www\./, "") &&
+    original.hostname === input.hostname &&
     original.port === input.port &&
     original.pathname === input.pathname &&
     original.search === input.search

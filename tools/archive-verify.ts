@@ -94,6 +94,7 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
     ) {
       throw new Error(`Unexpected Wayback CDX response for ${source}.`);
     }
+    if (rows.length <= 1) return null;
     for (const row of rows.slice(1)) {
       if (!Array.isArray(row)) throw new Error(`Unexpected capture row for ${source}.`);
       const [timestamp, original, status] = row as unknown[];
@@ -112,7 +113,7 @@ export async function createArchiveVerifier(options: ArchiveVerifierOptions = {}
         archivedAt: captureDay(timestamp),
       };
     }
-    return null;
+    throw new Error(`Wayback CDX returned rows without a verified capture for ${source}.`);
   }
 
   return async (source: string, day: string, previousArchive?: string, submit = false): Promise<Verification> => {

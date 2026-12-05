@@ -72,11 +72,15 @@ test("honors Retry-After, checks the index after a submission, and resumes a com
   }
 });
 
-test("refuses synthetic and unrelated capture rows", async () => {
+test("refuses synthetic and unrelated capture rows without requesting a new capture", async () => {
   const unrelated = closest.replaceAll(source, "https://example.com/elsewhere");
   const synthetic = closest.replace("092546", "000000");
-  for (const body of [unrelated, synthetic]) {
-    const verify = await createArchiveVerifier({ fetchFn: async () => new Response(body) });
-    assert.deepEqual(await verify(source, "2026-11-07"), { kind: "none" });
+  const unsecured = closest.replaceAll(source, source.replace("https:", "http:"));
+  for (const body of [unrelated, synthetic, unsecured]) {
+    const verify = await createArchiveVerifier({
+      fetchFn: async () => new Response(body),
+      requestCapture: async () => assert.fail("returned rows do not prove the archive has no capture"),
+    });
+    await assert.rejects(verify(source, "2026-11-07", undefined, true), /rows without a verified capture/);
   }
 });
