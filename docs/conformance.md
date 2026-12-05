@@ -29,6 +29,8 @@ For offline integration outside npm, download the `ebb-conformance` archive from
 
 The default suite includes boundary cases for SemVer, PEP 440 (`pypi`), Go and Maven, undated and historical cases, and canonical PURL aliases. The optional `replacements` profile compares the primary matched rule’s ordered targets and any target version ranges. To run just one vector file, pass `--vectors` with its path in the extracted archive.
 
+Release CI runs the seven default vector files from the extracted archive using the CLI installed from the exact npm release tarball. The release attaches the tested archive, checksum and attestation. See the [reader results](https://velella.sh/ebb/spec/conformance-claims/#022-candidate-reader-results) for the independent Go and Python runs.
+
 ## Signed distribution profile
 
 The `signed-distribution` profile defines three adapter operations. `verify-bundle` checks the manifest and inline files. `verify-signature` checks detached Sigstore signatures on the captured release log. `update` decides whether to accept a verified incoming manifest or keep the cache. Replies include a decision and reason, plus the cache age for an offline hit.
