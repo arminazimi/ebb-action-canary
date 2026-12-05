@@ -19,7 +19,7 @@ import { VERSION } from "./version.js";
 import { EbbError } from "./errors.js";
 import { clearLoadedEcosystems, setNodeLoaderProvider } from "./data/load.js";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
-import { addEcosystemOwners, type EcosystemOwners } from "./data/owners.js";
+import { addEcosystemOwners, type EcosystemOwners } from "./registry-owners.js";
 
 // Connect active data resolver to the data loader subsystem in Node
 setNodeLoaderProvider(getActiveDataSync);

@@ -134,7 +134,7 @@ function candidateEcosystems(identity: string, alias?: string): readonly string[
   if (!loader.ownersFor) return purlToEcosystems(identity);
   const owners = loader.ownersFor(identity);
   const aliasOwners = alias === undefined ? undefined : loader.ownersFor(alias);
-  if (!owners || !aliasOwners) return owners ?? aliasOwners ?? BUNDLED_ECOSYSTEMS;
+  if (!owners || !aliasOwners) return owners ?? aliasOwners ?? purlToEcosystems(identity);
   return BUNDLED_ECOSYSTEMS.filter((ecosystem) => owners.includes(ecosystem) || aliasOwners.includes(ecosystem));
 }
 

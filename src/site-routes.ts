@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
-import { addEcosystemOwners, type EcosystemOwners } from "./data/owners.js";
+import { addEcosystemOwners, type EcosystemOwners } from "./registry-owners.js";
 import { findPackageFileSync } from "./package-files.js";
 
 export function deriveRuleSlug(ruleId: string): string {
