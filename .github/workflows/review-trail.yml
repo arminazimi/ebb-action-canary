@@ -53,7 +53,7 @@ jobs:
         run: |
           npm run build --silent
           node dist/tools/review-trail.js --report "$RUNNER_TEMP/review-trail/source-report.json" \
-            --revision "$GITHUB_SHA" --refresh --write > "$RUNNER_TEMP/review-trail/result.json"
+            --revision "$(git rev-parse --short HEAD)" --refresh --write > "$RUNNER_TEMP/review-trail/result.json"
       - name: Record the results and open one pull request
         env:
           GH_TOKEN: ${{ github.token }}

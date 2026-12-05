@@ -117,7 +117,11 @@ export function evidenceChecks(rule: RegistryV2Rule, evidence: Evidence, tool: s
         reachable = outcome("fail", checkedAt);
       } else if (contains(report?.blocked, url)) {
         reachable = outcome("skipped", checkedAt);
-      } else if (contains(report?.changed, url) || contains(report?.unrecorded, url)) {
+      } else if (
+        report?.reachableSources?.includes(url) ||
+        contains(report?.changed, url) ||
+        contains(report?.unrecorded, url)
+      ) {
         reachable = outcome("pass", checkedAt);
       } else if (saved?.status === "ok" && fresh(saved.checkedAt, today)) {
         reachable = outcome("pass", saved.checkedAt);
@@ -130,10 +134,18 @@ export function evidenceChecks(rule: RegistryV2Rule, evidence: Evidence, tool: s
     );
     const dateMissing = report?.["date-missing"]?.filter((row) => row.deadline === rule.deadline);
     const dateResult = findDate(source, rule, observation);
+    const matched = report?.matchedDates?.some(
+      ({ url: reportedUrl, ruleId, deadline, pointer }) =>
+        reportedUrl === url && ruleId === rule.id && deadline === rule.deadline && pointer === source.pointer,
+    );
     dates.push(
-      dateResult === "skipped" && (contains(dateChanged, url) || contains(dateMissing, url))
-        ? outcome("fail", checkedAt)
-        : outcome(dateResult, today),
+      dateResult !== "skipped" || observation
+        ? outcome(dateResult, today)
+        : contains(dateChanged, url) || contains(dateMissing, url)
+          ? outcome("fail", checkedAt)
+          : matched
+            ? outcome("pass", checkedAt)
+            : outcome("skipped", today),
     );
     archives.push(outcome(archiveResult(source, archiveUrl ? observations?.get(archiveUrl) : undefined), today));
   }

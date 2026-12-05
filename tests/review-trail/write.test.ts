@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { validateRegistryV2 } from "../../src/registry.js";
 import { sourcesOf } from "../../src/sources-of.js";
 import { stale } from "../../src/stale.js";
+import { SOURCE_CHECK_SCHEMA, type SourceReport } from "../../tools/check-sources.js";
 import { evidenceChecks, refreshChecks } from "../../tools/review-trail.js";
 import trail from "../../tools/rule-checks/trail.js";
 import { generateRuleRecords } from "../../tools/site-data/rules.js";
@@ -31,6 +32,38 @@ test("review tool distinguishes an observed result from unavailable evidence", (
   assert.deepEqual(
     evidenceChecks(rule, { today: at }, tool).map(({ result }) => result),
     ["skipped", "skipped", "skipped"],
+  );
+});
+
+test("weekly reports refresh only explicit evidence about the exact claim", () => {
+  const rule = structuredClone(registry.rules[0]!);
+  rule.sources = [rule.sources[0]!];
+  rule.deadline = "2027-01-03";
+  const url = rule.sources[0]!.url;
+  const report: SourceReport = {
+    schemaVersion: SOURCE_CHECK_SCHEMA,
+    checkedAt: at,
+    registries: 1,
+    rules: 1,
+    sources: 1,
+    ok: 1,
+    stale: [],
+    duePromotion: [],
+    unreachable: [],
+    changed: [],
+    blocked: [],
+    unrecorded: [],
+    reachableSources: [url],
+    matchedDates: [{ url, ruleId: rule.id, deadline: rule.deadline }],
+  };
+  assert.deepEqual(
+    evidenceChecks(rule, { today: at, report }, tool).map(({ result }) => result),
+    ["pass", "pass", "skipped"],
+  );
+  rule.deadline = "2027-01-04";
+  assert.deepEqual(
+    evidenceChecks(rule, { today: at, report }, tool).map(({ result }) => result),
+    ["pass", "skipped", "skipped"],
   );
 });
 
