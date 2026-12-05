@@ -1,12 +1,8 @@
 name: Quickstart cold timing
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Exact published npm release to measure
-        type: string
-        required: true
+  push:
+    branches: [validate-1265-lazy-20261205]
 
 permissions:
   contents: read
@@ -16,33 +12,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  version:
+  candidate-pack:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    outputs:
-      package: ${{ steps.version.outputs.package }}
-      day: ${{ steps.version.outputs.day }}
     steps:
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
           package-manager-cache: false
-      - id: version
-        env:
-          REQUESTED: ${{ inputs.version }}
-        run: |
-          set -euo pipefail
-          version="$REQUESTED"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$ ]]
-          if [[ "$(npm view "@velella/ebb@$version" version)" != "$version" ]]; then
-            echo "Ebb $version is unavailable from the npm registry." >&2
-            exit 1
-          fi
-          echo "package=$version" >> "$GITHUB_OUTPUT"
-          echo "day=$(date --utc +%F)" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm run build:llms && npm run size
+      - run: |
+          mkdir -p "$RUNNER_TEMP/candidate"
+          npm run pack:release --silent -- "$RUNNER_TEMP/candidate"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quickstart-candidate
+          path: ${{ runner.temp }}/candidate/*.tgz
+          if-no-files-found: error
 
   measure:
-    needs: version
+    needs: candidate-pack
     strategy:
       fail-fast: false
       matrix:
@@ -53,91 +46,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: "22"
           package-manager-cache: false
       - run: npm ci
       - run: npm run build --silent
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: quickstart-candidate
+          path: ${{ runner.temp }}/candidate
       - name: Time the exact npm package in five fresh workspaces
         env:
-          PACKAGE_VERSION: ${{ needs.version.outputs.package }}
           MEASUREMENT: ${{ runner.os }}.json
-        run: node dist/tools/quickstart-time.js collect --version "$PACKAGE_VERSION" --out "$MEASUREMENT"
+        run: |
+          version=$(node -p "require('./package.json').version")
+          node dist/tools/quickstart-time.js collect --version "$version" --tarball "$RUNNER_TEMP/candidate/velella-ebb-$version.tgz" --out "$MEASUREMENT"
         shell: bash
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quickstart-${{ runner.os }}
           path: ${{ runner.os }}.json
-          if-no-files-found: error
-
-  recording:
-    needs: version
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: "22"
-          package-manager-cache: false
-      - run: npm ci
-      - run: npm run build --silent
-      - name: Fetch the exact published tarball
-        env:
-          PACKAGE_VERSION: ${{ needs.version.outputs.package }}
-        run: |
-          npm pack "@velella/ebb@$PACKAGE_VERSION" --pack-destination "$RUNNER_TEMP"
-          echo "EBB_QUICKSTART_TARBALL=$RUNNER_TEMP/velella-ebb-$PACKAGE_VERSION.tgz" >> "$GITHUB_ENV"
-      - uses: charmbracelet/vhs-action@f6d7db07a432fcd3b06772628d36a57f96d95dcf # v2.1.1
-        with:
-          version: v0.12.1
-          path: docs/demo/terminal.tape
-      - run: node dist/tools/quickstart-time.js recording --out docs/demo/terminal.svg
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: quickstart-recording
-          path: docs/demo/terminal.svg
-          if-no-files-found: error
-
-  report:
-    needs: [version, measure, recording]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: "22"
-          package-manager-cache: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: quickstart-*
-          path: quickstart-artifacts
-      - run: npm ci
-      - run: npm run build --silent
-      - name: Generate the timing report and documentation preview
-        env:
-          PACKAGE_VERSION: ${{ needs.version.outputs.package }}
-          DAY: ${{ needs.version.outputs.day }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/quickstart"
-          cp quickstart-artifacts/quickstart-{macOS,Linux,Windows}/*.json "$RUNNER_TEMP/quickstart/"
-          cp quickstart-artifacts/quickstart-recording/terminal.svg docs/demo/terminal.svg
-          node dist/tools/quickstart-time.js report "$RUNNER_TEMP/quickstart" \
-            --version "$PACKAGE_VERSION" --date "$DAY" --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --recording /ebb/demo/terminal.svg --out "metrics/quickstart/$DAY.json"
-          node dist/tools/quickstart-time.js render "metrics/quickstart/$DAY.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: quickstart-preview
-          path: |
-            metrics/quickstart/${{ needs.version.outputs.day }}.json
-            docs/QUICKSTART.md
-            docs/benchmarks.md
-            docs/demo/terminal.svg
           if-no-files-found: error
