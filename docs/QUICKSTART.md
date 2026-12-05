@@ -1,13 +1,17 @@
 ---
 title: "Quickstart"
-description: "Get your first lifecycle answer with Ebb in under five minutes across the library, CLI, AI agents, static API, and GitHub Actions."
+description: "Get your first lifecycle answer with Ebb through the library, CLI, AI agents, static API, or GitHub Actions."
 layout: doc
 permalink: /quickstart/
 ---
 
 # Ebb Quickstart
 
-Get your first lifecycle answer with Ebb in under five minutes.
+<!-- quickstart-time -->
+
+The [cold-start workflow](https://github.com/velella-sh/ebb/actions/workflows/quickstart-time.yml) measures the CLI from a fresh npm cache.
+
+<!-- /quickstart-time -->
 
 Ebb is the open almanac of software end-of-life. It answers whether a package, runtime, container image, or tool is **active**, **deprecated**, **unsupported**, or **end-of-life**, explains why with authoritative evidence, and suggests what to replace it with.
 

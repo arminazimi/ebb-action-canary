@@ -1,0 +1,192 @@
+name: Quickstart cold timing
+
+on:
+  schedule:
+    - cron: "31 8 * * 2"
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact npm release to measure (blank uses the current release)
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quickstart-time
+  cancel-in-progress: false
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      package: ${{ steps.version.outputs.package }}
+      day: ${{ steps.version.outputs.day }}
+    steps:
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - id: version
+        env:
+          REQUESTED: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          elif [[ -n "$REQUESTED" ]]; then
+            version="$REQUESTED"
+          else
+            version="$(npm view @velella/ebb version)"
+          fi
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+([.-][a-zA-Z0-9]+)*)?$ ]]
+          # Tag-triggered publication can take a few minutes before npm serves the exact version.
+          for attempt in {1..20}; do
+            if [[ "$(npm view "@velella/ebb@$version" version 2>/dev/null || true)" == "$version" ]]; then
+              echo "package=$version" >> "$GITHUB_OUTPUT"
+              echo "day=$(date --utc +%F)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Waiting for npm publication (attempt $attempt/20)."
+            sleep 15
+          done
+          echo "Ebb $version did not appear in the npm registry." >&2
+          exit 1
+
+  measure:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Time the exact npm package in five fresh workspaces
+        env:
+          PACKAGE_VERSION: ${{ needs.version.outputs.package }}
+          MEASUREMENT: ${{ runner.os }}.json
+        run: node dist/tools/quickstart-time.js collect --version "$PACKAGE_VERSION" --out "$MEASUREMENT"
+        shell: bash
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quickstart-${{ runner.os }}
+          path: ${{ runner.os }}.json
+          if-no-files-found: error
+
+  recording:
+    needs: version
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Fetch the exact published tarball
+        env:
+          PACKAGE_VERSION: ${{ needs.version.outputs.package }}
+        run: |
+          npm pack "@velella/ebb@$PACKAGE_VERSION" --pack-destination "$RUNNER_TEMP"
+          echo "EBB_QUICKSTART_TARBALL=$RUNNER_TEMP/velella-ebb-$PACKAGE_VERSION.tgz" >> "$GITHUB_ENV"
+      - uses: charmbracelet/vhs-action@f6d7db07a432fcd3b06772628d36a57f96d95dcf # v2.1.1
+        with:
+          version: v0.12.1
+          path: docs/demo/terminal.tape
+      - run: node dist/tools/quickstart-time.js recording --out docs/demo/terminal.svg
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quickstart-recording
+          path: docs/demo/terminal.svg
+          if-no-files-found: error
+
+  report:
+    needs: [version, measure, recording]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: quickstart-*
+          path: quickstart-artifacts
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Render measured baseline and enforce the release budget
+        env:
+          PACKAGE_VERSION: ${{ needs.version.outputs.package }}
+          DAY: ${{ needs.version.outputs.day }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/quickstart"
+          cp quickstart-artifacts/quickstart-{macOS,Linux,Windows}/*.json "$RUNNER_TEMP/quickstart/"
+          cp quickstart-artifacts/quickstart-recording/terminal.svg docs/demo/terminal.svg
+          budget=()
+          if [[ -f tools/quickstart-budget.json ]]; then budget=(--budget tools/quickstart-budget.json); fi
+          node dist/tools/quickstart-time.js report "$RUNNER_TEMP/quickstart" \
+            --version "$PACKAGE_VERSION" --date "$DAY" --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --recording /ebb/demo/terminal.svg "${budget[@]}" --out "metrics/quickstart/$DAY.json"
+          node dist/tools/quickstart-time.js render "metrics/quickstart/$DAY.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quickstart-publication
+          path: |
+            metrics/quickstart/${{ needs.version.outputs.day }}.json
+            docs/QUICKSTART.md
+            docs/benchmarks.md
+            docs/demo/terminal.svg
+          if-no-files-found: error
+
+  publish:
+    needs: [version, report]
+    if: github.repository == 'velella-sh/ebb' && (github.ref == 'refs/heads/main' || github.ref_type == 'tag')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: quickstart-publication
+      - name: Open a metrics and recording pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DAY: ${{ needs.version.outputs.day }}
+        run: |
+          git add -- "metrics/quickstart/$DAY.json" docs/QUICKSTART.md docs/benchmarks.md docs/demo/terminal.svg
+          if git diff --cached --quiet; then exit; fi
+          branch="quickstart/$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Update measured quickstart for $DAY"
+          git push origin "$branch"
+          gh pr create --head "$branch" --base main --title "Update measured quickstart for $DAY" \
+            --body "Uses the published Ebb release measured in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
