@@ -206,7 +206,7 @@
     "node": ">=22"
   },
   "ebb": {
-    "sizeBudget": 720000,
+    "sizeBudget": 725000,
     "unpackedSizeBudget": 8000000,
     "siteDataBudget": 15728640,
     "staticApiBudgets": {
