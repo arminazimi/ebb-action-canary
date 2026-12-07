@@ -8,7 +8,9 @@ const grafana = "pkg:generic/helm-chart/grafana/";
 const announcement = "https://kubernetes.io/blog/2025/04/23/kubernetes-v1-33-release/";
 const index = "https://grafana.github.io/helm-charts/index.yaml";
 const asOf = "2026-12-05";
-const cases = [
+type Match = { ruleId: string; date?: string | null; sources: Array<{ url: string }> };
+type Case = [purl: string, version: string, status: string, deadline?: string | null, source?: string];
+const cases: Case[] = [
   [gate + "APIListChunking", "1.33.0", "removed", "2025-04-23", announcement],
   [gate + "APIListChunking", "1.32.0", "ok"],
   [gate + "CPUManager", "1.33.0", "removed", "2025-04-23", announcement],
@@ -33,7 +35,7 @@ for (const [purl, version, status, deadline, source] of cases) {
   });
   if (cli.error) throw cli.error;
   assert.ok(cli.stdout, cli.stderr);
-  const cliResult = JSON.parse(cli.stdout);
+  const cliResult = JSON.parse(cli.stdout) as { status: string; matches: Match[] };
   assert.equal(cliResult.status, status, component);
 
   if (source) {
@@ -44,8 +46,8 @@ for (const [purl, version, status, deadline, source] of cases) {
       rule.sources.some(({ url }) => url === source),
       component,
     );
-    for (const { matches } of [result, cliResult]) {
-      const match = matches.find(({ ruleId }) => ruleId === rule.id);
+    for (const { matches } of [result, cliResult] as Array<{ matches: Match[] }>) {
+      const match: Match | undefined = matches.find((candidate: Match) => candidate.ruleId === rule.id);
       assert.ok(match, component);
       assert.equal(match.date ?? null, deadline, component);
       assert.ok(

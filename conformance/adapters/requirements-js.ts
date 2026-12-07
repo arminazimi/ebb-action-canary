@@ -1,9 +1,24 @@
 import { createInterface } from "node:readline";
-import { createCompatibilityReader } from "@velella/ebb/compat";
+import { type CompatibilityTable, createCompatibilityReader } from "@velella/ebb/compat";
 import { createEbb } from "@velella/ebb/create";
 import { baseImageOf } from "@velella/ebb/image-variants";
+import type { RegistryV2Rule } from "@velella/ebb/registry";
 
-function lifecycleAnswer({ rules, query: { purl, version, asOf } }) {
+interface Vector {
+  rules: RegistryV2Rule[];
+  tables: CompatibilityTable[];
+  query: {
+    operation: string;
+    purl: string;
+    version: string;
+    asOf: string;
+    runtimePurl: string;
+    runtimeVersion: string;
+    tag: string;
+  };
+}
+
+function lifecycleAnswer({ rules, query: { purl, version, asOf } }: Vector) {
   const reader = createEbb({ ecosystems: [rules] });
   const result = reader.check(purl, version, asOf);
   const knownRules = new Map(reader.rulesFor(purl).map((rule) => [rule.id, rule]));
@@ -15,15 +30,15 @@ function lifecycleAnswer({ rules, query: { purl, version, asOf } }) {
         ruleId,
         sources,
         reviewedAt,
-        confidence: rule.confidence ?? null,
-        confidenceNote: rule.confidenceNote ?? null,
-        derivedConfidence: rule.confidence === undefined ? confidence : null,
+        confidence: rule?.confidence ?? null,
+        confidenceNote: rule?.confidenceNote ?? null,
+        derivedConfidence: rule?.confidence === undefined ? confidence : null,
       };
     }),
   };
 }
 
-function answer(vector) {
+function answer(vector: Vector): unknown {
   const { query } = vector;
   switch (query.operation) {
     case "lifecycle":
@@ -36,7 +51,9 @@ function answer(vector) {
         query.runtimeVersion,
       );
     case "image": {
-      const { source: _source, ...result } = baseImageOf(query.purl, query.tag);
+      const { source: _source, ...result } = baseImageOf(query.purl, query.tag) as ReturnType<typeof baseImageOf> & {
+        source?: unknown;
+      };
       return result;
     }
     default:
@@ -45,5 +62,5 @@ function answer(vector) {
 }
 
 for await (const line of createInterface({ input: process.stdin, crlfDelay: Infinity })) {
-  process.stdout.write(JSON.stringify(answer(JSON.parse(line))) + "\n");
+  process.stdout.write(`${JSON.stringify(answer(JSON.parse(line) as Vector))}\n`);
 }

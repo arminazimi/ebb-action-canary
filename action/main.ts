@@ -1,29 +1,81 @@
 #!/usr/bin/env node
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
 
-const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// Runs from source (action.yml) and from the compiled copy under dist/, so find the package root by walking up.
+function findRoot(start: string): string {
+  let dir = start;
+  while (!existsSync(join(dir, "package.json"))) {
+    const parent = dirname(dir);
+    if (parent === dir) return start;
+    dir = parent;
+  }
+  return dir;
+}
+
+const rootDir = findRoot(dirname(fileURLToPath(import.meta.url)));
+
+type Env = Record<string, string | undefined>;
+interface Io {
+  stdout: { write(text: string): unknown };
+  stderr: { write(text: string): unknown };
+}
+interface Match {
+  event: string;
+  date?: string | null;
+  replacement?: string | null;
+  ruleId?: string;
+  sources?: Array<{ url: string }>;
+}
+interface ItemResult {
+  status: string;
+  code?: string;
+  message?: string;
+  matches: Match[];
+}
+interface DataStatus {
+  source?: string;
+  version?: string;
+  ageDays?: number;
+  stale?: boolean;
+}
+export interface Outcome {
+  results: ItemResult[];
+  items?: Array<{ purl: string; version: string }>;
+  summary: { total: number; byStatus: Record<string, number>; errors: number };
+  dataStatus?: DataStatus;
+}
+export interface Finding {
+  label: string;
+  status: string;
+  date?: string | null;
+  replacement?: string | null;
+  ruleId?: string;
+  sources?: Array<{ url: string }>;
+  message?: string;
+  knownSha?: boolean;
+}
 const usage = "https://github.com/velella-sh/ebb/tree/main/action#usage";
 const maxSummaryBytes = 1024 * 1024;
-const levels = { ok: 0, scheduled: 1, deprecated: 2, unsupported: 3, "end-of-life": 4, removed: 5, error: 6 };
+const levels: Record<string, number> = { ok: 0, scheduled: 1, deprecated: 2, unsupported: 3, "end-of-life": 4, removed: 5, error: 6 };
 
-export function shouldFail(status, threshold = "deprecated") {
+export function shouldFail(status: string, threshold = "deprecated"): boolean {
   return threshold !== "none" && threshold !== "never" && (levels[status] ?? 6) >= (levels[threshold] ?? 2);
 }
 
-function annotationText(text) {
+function annotationText(text: unknown): string {
   return String(text).replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
 }
 
-export function formatAnnotation(status, label, details) {
+export function formatAnnotation(status: string, label: string, details: string): string {
   const error = status !== "scheduled" && status !== "ok";
   const command = error ? "error title=Ebb Lifecycle Finding" : "warning title=Ebb Lifecycle Notice";
   return `::${command}::${annotationText(label)}: ${status} - ${annotationText(details)}`;
 }
 
-function cell(value) {
+function cell(value: unknown): string {
   return String(value ?? "–")
     .slice(0, 1000)
     .replace(/[\p{Cc}]/gu, " ")
@@ -36,7 +88,8 @@ function cell(value) {
     .replaceAll("]", "&#93;");
 }
 
-function evidence(url) {
+function evidence(url: string | undefined): string {
+  if (!url) return "–";
   try {
     const link = new URL(url);
     if (link.protocol === "https:" || link.protocol === "http:") {
@@ -48,7 +101,7 @@ function evidence(url) {
   return "–";
 }
 
-function writeSummary(summaryFile, text) {
+function writeSummary(summaryFile: string | undefined, text: string): void {
   if (!summaryFile) return;
   try {
     appendFileSync(summaryFile, `${text}\n`, "utf8");
@@ -57,11 +110,11 @@ function writeSummary(summaryFile, text) {
   }
 }
 
-function writeReport(env, report) {
+function writeReport(env: Env, report: object): void {
   if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `report=${JSON.stringify(report)}\n`, "utf8");
 }
 
-function fail(env, io, cause, remedy, cliMs = 0, docs) {
+function fail(env: Env, io: Io, cause: string, remedy: string, cliMs = 0, docs?: string): number {
   const details = `${cell(cause)} ${cell(remedy)}`;
   const reference = docs ? `[Error reference](${docs}) ` : "";
   const summary = `### Ebb Action error\n\n${details} ${reference}[Usage](${usage})\n`;
@@ -71,11 +124,13 @@ function fail(env, io, cause, remedy, cliMs = 0, docs) {
   return 2;
 }
 
-function readCliDiagnostic(text) {
+function readCliDiagnostic(text: string): { message: string; fix: string; docs: string } | undefined {
   try {
-    const { message, fix, docs } = JSON.parse(text);
+    const { message, fix, docs } = JSON.parse(text) as Record<string, unknown>;
     if (
-      typeof message === "string" && typeof fix === "string" && typeof docs === "string" &&
+      typeof message === "string" &&
+      typeof fix === "string" &&
+      typeof docs === "string" &&
       /^https:\/\/velella\.sh\/ebb\/errors\/#[a-z-]+$/.test(docs)
     ) {
       return { message, fix, docs };
@@ -85,7 +140,7 @@ function readCliDiagnostic(text) {
   }
 }
 
-function cliCommand(ref) {
+function cliCommand(ref: string | undefined): string[] {
   const builtCli = resolve(rootDir, "dist/src/cli.js");
   if (!ref) {
     if (!existsSync(builtCli)) {
@@ -94,7 +149,7 @@ function cliCommand(ref) {
     return [process.execPath, builtCli];
   }
 
-  const { version } = JSON.parse(readFileSync(resolve(rootDir, "package.json"), "utf8"));
+  const { version } = JSON.parse(readFileSync(resolve(rootDir, "package.json"), "utf8")) as { version: string };
   const exactTag = /^v\d+\.\d+\.\d+(?:[-+].+)?$/u.test(ref);
   const majorTag = /^v\d+$/u.test(ref);
   if ((exactTag && ref !== `v${version}`) || (majorTag && ref !== `v${version.split(".")[0]}`)) {
@@ -103,7 +158,8 @@ function cliCommand(ref) {
   return ["npm", "exec", "--yes", "--ignore-scripts", `--package=@velella/ebb@${version}`, "--", "ebb"];
 }
 
-function runCli([command, ...prefix], args, env, input) {
+function runCli([command, ...prefix]: string[], args: string[], env: Env, input?: string) {
+  if (!command) throw new Error("The Ebb CLI command is empty.");
   return spawnSync(command, [...prefix, ...args], {
     encoding: "utf8",
     env: { ...env, NO_COLOR: "1", EBB_ACTION_CONTEXT: "1" },
@@ -113,11 +169,11 @@ function runCli([command, ...prefix], args, env, input) {
   });
 }
 
-function runSbom(cli, file, output, env, io) {
+function runSbom(cli: string[], file: string, output: string, env: Env, io: Io): number {
   const result = runCli(cli, ["sbom", "enrich", "--out", output, "--", file], env);
   try {
     if (result.status !== 0 || result.error) throw new Error(result.error?.message || result.stderr?.trim());
-    const summary = JSON.parse(result.stdout);
+    const summary = JSON.parse(result.stdout) as { checked: number; enriched: number; notIdentified: unknown[] };
     const text = [
       "### Ebb SBOM enrichment",
       "",
@@ -130,28 +186,28 @@ function runSbom(cli, file, output, env, io) {
     io.stdout.write(text);
     return 0;
   } catch (error) {
-    return fail(env, io, `SBOM enrichment failed. ${error.message}`, "Check that the SBOM is readable and the output path is writable.");
+    return fail(env, io, `SBOM enrichment failed. ${(error as Error).message}`, "Check that the SBOM is readable and the output path is writable.");
   }
 }
 
-function findingRows(outcome, labels) {
-  return outcome.results.flatMap((result, index) => {
+function findingRows(outcome: Outcome, labels: string[]): Finding[] {
+  return outcome.results.flatMap((result, index): Finding[] => {
     const label = labels[index] ?? `component ${index + 1}`;
     if (result.status === "error") {
       const knownSha = result.code === "invalid-version" &&
-        outcome.items?.[index]?.purl.startsWith("pkg:github/") &&
-        /^[a-f0-9]{40}$/iu.test(outcome.items[index].version);
+        outcome.items?.[index]?.purl.startsWith("pkg:github/") === true &&
+        /^[a-f0-9]{40}$/iu.test(outcome.items[index]?.version ?? "");
       const remedy = knownSha
         ? "Provide a verified release version for this pinned Action when available."
         : "Check the component PURL and version, then regenerate the SBOM.";
       return [{ label, status: "error", message: `${result.message} ${remedy}`, knownSha }];
     }
     return result.matches.map((match) => ({ label, status: match.event, ...match }));
-  }).sort((a, b) => levels[b.status] - levels[a.status] ||
+  }).sort((a, b) => (levels[b.status] ?? 6) - (levels[a.status] ?? 6) ||
     (a.date ?? "9999").localeCompare(b.date ?? "9999"));
 }
 
-function dataFooter(status) {
+function dataFooter(status: DataStatus | undefined): string {
   if (!status) return "";
   const data = `\n*Lifecycle data: ${cell(status.source)} (${cell(status.version)}) · ${status.ageDays}d old*\n`;
   return status.stale
@@ -161,7 +217,7 @@ function dataFooter(status) {
 
 const table = "| Component | Status | Deadline | Replacement | Rule | Evidence or remedy |\n| --- | --- | --- | --- | --- | --- |\n";
 
-export function formatSummary(outcome, findings, asOf) {
+export function formatSummary(outcome: Outcome, findings: Finding[], asOf?: string): string {
   const { total, byStatus, errors } = outcome.summary;
   const counts = Object.keys(levels).map((status) => `| ${status} | ${status === "error" ? errors : (byStatus[status] ?? 0)} |`);
   const heading = asOf ? ` (as of ${cell(asOf)})` : "";
@@ -196,7 +252,7 @@ export function formatSummary(outcome, findings, asOf) {
   return text + footer;
 }
 
-export function runAction(env = process.env, io = { stdout: process.stdout, stderr: process.stderr }) {
+export function runAction(env: Env = process.env, io: Io = { stdout: process.stdout, stderr: process.stderr }): number {
   const purls = (env.INPUT_PURLS || "").trim();
   const file = (env.INPUT_FILE || "").trim();
   const sbom = (env.INPUT_SBOM || "").trim();
@@ -214,7 +270,7 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   try {
     cli = cliCommand(env.EBB_ACTION_REF);
   } catch (error) {
-    return fail(env, io, error.message, "Review the workflow ref and setup.");
+    return fail(env, io, (error as Error).message, "Review the workflow ref and setup.");
   }
   if (sbom) return runSbom(cli, sbom, sbomOutput || "ebb-enriched-sbom.json", env, io);
 
@@ -224,17 +280,17 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
   const started = performance.now();
   const result = runCli(cli, args, env, file ? undefined : purls);
   const cliMs = Math.round(performance.now() - started);
-  let outcome;
+  let outcome: Outcome;
   try {
     if (result.error || result.status === null || result.status > 1) {
       const diagnostic = readCliDiagnostic(result.stderr);
       if (diagnostic) return fail(env, io, diagnostic.message, diagnostic.fix, cliMs, diagnostic.docs);
       throw new Error(result.error?.message || result.stderr?.trim() || "Ebb CLI did not complete.");
     }
-    outcome = JSON.parse(result.stdout);
+    outcome = JSON.parse(result.stdout) as Outcome;
     if (!Array.isArray(outcome.results) || !outcome.summary?.byStatus) throw new Error("Ebb CLI returned an invalid report.");
   } catch (error) {
-    return fail(env, io, error.message, "Verify the input file, Node version and npm access, then rerun the Action.", cliMs);
+    return fail(env, io, (error as Error).message, "Verify the input file, Node version and npm access, then rerun the Action.", cliMs);
   }
 
   // The initial published CLI can still be used by a preview ref while its JSON has no Action context.
@@ -247,7 +303,7 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
     io.stdout.write("::warning title=Ebb Data Stale::Lifecycle data is stale. Consider updating or pinning.\n");
   }
 
-  const annotated = new Set();
+  const annotated = new Set<string>();
   for (const finding of findings) {
     // One annotation per component and verdict. The summary contains the individual rules.
     const key = `${finding.label}\0${finding.status}`;
@@ -261,8 +317,8 @@ export function runAction(env = process.env, io = { stdout: process.stdout, stde
     }
   }
 
-  const statuses = { ...outcome.summary.byStatus, error: outcome.summary.errors };
-  const worstStatus = Object.keys(levels).reverse().find((status) => statuses[status] > 0) ?? "ok";
+  const statuses: Record<string, number> = { ...outcome.summary.byStatus, error: outcome.summary.errors };
+  const worstStatus = Object.keys(levels).reverse().find((status) => (statuses[status] ?? 0) > 0) ?? "ok";
   const exitCode = shouldFail(worstStatus, failOn) ? 1 : 0;
   writeReport(env, {
     exitCode,

@@ -1,7 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
-import Ajv2020 from "ajv/dist/2020.js";
-import standaloneCode from "ajv/dist/standalone/index.js";
+import { Ajv2020 } from "ajv/dist/2020.js";
+import _standalone from "ajv/dist/standalone/index.js";
 import { build } from "esbuild";
+
+const standaloneCode = _standalone as unknown as typeof _standalone.default;
 
 const ajv = new Ajv2020({
   allErrors: true,
@@ -32,4 +34,6 @@ const result = await build({
 if (Object.values(result.metafile.outputs).some(({ imports }) => imports.length !== 0)) {
   throw new Error("The standalone lifecycle validator must have no runtime imports.");
 }
-await writeFile(result.outputFiles[0].path, result.outputFiles[0].contents);
+const [output] = result.outputFiles ?? [];
+if (!output) throw new Error("The standalone lifecycle validator build produced no output.");
+await writeFile(output.path, output.contents);
