@@ -23,9 +23,12 @@ interface Relocation {
 const tag = (xml: string, name: string) => new RegExp(`<${name}>\\s*([^<]*?)\\s*</${name}>`).exec(xml)?.[1];
 
 /** The `<relocation>` of a POM, or undefined when it declares none. */
-function relocationOf(pom: string): Relocation | undefined {
-  const block = /<relocation>([\s\S]*?)<\/relocation>/.exec(pom)?.[1];
-  if (block === undefined) return undefined;
+export function relocationOf(pom: string): Relocation | undefined {
+  // Keep a separator so a comment cannot join adjacent pieces into a new XML tag.
+  const xml = pom.split(/<!--[\s\S]*?-->/g).join(" ");
+  const management = /<distributionManagement>([\s\S]*?)<\/distributionManagement>/.exec(xml)?.[1];
+  const block = management && /<relocation>([\s\S]*?)<\/relocation>/.exec(management)?.[1];
+  if (!block) return undefined;
   const message = tag(block, "message")?.replace(/\s+/g, " ").trim();
   return {
     ...(tag(block, "groupId") ? { group: tag(block, "groupId")! } : {}),
