@@ -14,6 +14,26 @@ Agreement means the same day. When at least one source provides a month or year,
 
 An endoflife.date value never becomes evidence for an Ebb rule. Each disagreement is reviewed using the vendor's statement. The raw report preserves both values and identifies the Ebb rules and sources behind its date.
 
+## Weekly data safety
+
+The safety summary covers automatic registry changes during the previous seven days and the current importer switches. The [JSON summary](https://velella.sh/ebb/accuracy/safety.json) accompanies this page.
+
+<!-- safety-results:start -->
+
+- Week ending: 2026-12-08
+- Auto-merged rules: 0
+- Rollbacks: 0
+- Quarantines: 0
+- Importers switched off: 0
+- Baseline agreements: 120
+- Baseline disagreements: 18
+- Current agreements: 120
+- Current disagreements: 18
+
+<!-- safety-results:end -->
+
+The initial merge gate replays the December snapshot against the registry after the machine-gates rollout. Seven formerly missing dates became disagreements. The earlier comparison and its triage remain below.
+
 ## Recorded results
 
 <!-- accuracy-results:start -->

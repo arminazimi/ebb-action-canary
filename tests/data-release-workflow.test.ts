@@ -716,3 +716,25 @@ test("the source gate selects one completed main run and rejects missing, invali
     assert.match(await readFile(join(cwd, "summary.txt"), "utf8"), expected);
   }
 });
+
+test("data safety is a blocking quality gate before signing", { skip: process.platform === "win32" }, async (t) => {
+  const name = "Quality gate - registry safety and public counts";
+  const gate = job.steps.find((step) => step.name === name);
+  assert.ok(gate?.run);
+  assert.equal(gate.if, undefined);
+  assert.ok(job.steps.indexOf(gate) < job.steps.findIndex((step) => step.name === "Sign the bundle (keyless)"));
+  const cwd = await stepDirectory(t);
+  const result = runStep(
+    cwd,
+    `
+    node() {
+      if [[ "$1" == dist/tools/safety/checks.js ]]; then return 1; fi
+      touch afterwards
+    }
+    ${gate.run}
+  `,
+    { GITHUB_REPOSITORY: "velella-sh/ebb", PREVIOUS_TAG: "data-v2026.12.04" },
+  );
+  assert.equal(result.status, 1, result.stderr);
+  await assert.rejects(readFile(join(cwd, "afterwards")));
+});

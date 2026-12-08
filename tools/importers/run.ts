@@ -8,6 +8,7 @@
 //
 // This is maintainer tooling and scheduled CI. Scans never use importers or the network.
 
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { readFile, writeFile } from "node:fs/promises";
@@ -153,6 +154,8 @@ export interface ExecuteOptions {
   replay?: string;
   /** Optional cross-run cache for compact PyPI Simple responses. */
   pypiCache?: string;
+  /** Save a fingerprint of all source responses without saving their bodies. */
+  sourceHash?: string;
   /** Run date (YYYY-MM-DD). Defaults to today, or to the recording's date when replaying. */
   now?: string;
 }
@@ -175,8 +178,26 @@ export async function execute(
   importer: RegisteredImporter,
   options: ExecuteOptions = {},
 ): Promise<DraftRegistry | CompatibilityImporterOutput | ImageVariantsImporterOutput> {
-  const run = (context: ImporterContext) =>
+  const dispatch = (context: ImporterContext) =>
     "format" in importer ? importer.import(context) : runImporter(importer, context);
+  const run = async (context: ImporterContext) => {
+    if (!options.sourceHash) return dispatch(context);
+    const responses: string[] = [];
+    const result = await dispatch({
+      ...context,
+      async fetchText(url, fetchOptions) {
+        const text = await context.fetchText(url, fetchOptions);
+        const hash = createHash("sha256")
+          .update(JSON.stringify([url, fetchOptions?.body, text]))
+          .digest("hex");
+        responses.push(hash);
+        return text;
+      },
+    });
+    const digest = createHash("sha256").update(responses.sort().join("\n")).digest("hex");
+    await writeFile(options.sourceHash, `${digest}\n`);
+    return result;
+  };
   if (options.record && options.replay) throw new ImporterError("Use either --record or --replay, not both.");
   if (options.now !== undefined && !isIsoDate(options.now))
     throw new ImporterError("--now must be a date (YYYY-MM-DD).");
@@ -329,6 +350,7 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   const drafts = await execute(importer, {
+    ...(values.has("--source-hash") ? { sourceHash: values.get("--source-hash")! } : {}),
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
     ...(values.has("--record") ? { record: values.get("--record")! } : {}),
     ...(values.has("--replay") ? { replay: values.get("--replay")! } : {}),

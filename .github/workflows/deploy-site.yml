@@ -10,7 +10,7 @@ on:
   pull_request:
     paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml", "evals/cutoff/**", "tests/cutoff/**", "tests/fixtures/site-tool-island/**", "tests/tide-archive.test.ts"]
   schedule:
-    - cron: "0 3 1 * *"
+    - cron: "55 6 * * 3" # Publish the weekly safety summary after scheduled importers
   workflow_dispatch:
 
 permissions: {}
@@ -27,6 +27,7 @@ jobs:
       SITE_DATA_VERSION: "2026.12.04"
       SITE_DATA_SHA256: "b266115299683b67090d812e0900f1bf98e3c093f082723d7d2c61758974a2c9"
     outputs:
+      safety-sha256: ${{ steps.safety.outputs.sha256 }}
       eol-compat-sha256: ${{ steps.eol-compat.outputs.sha256 }}
     permissions:
       actions: read
@@ -36,6 +37,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
@@ -104,9 +106,18 @@ jobs:
             --data-version "$SITE_DATA_VERSION" --sha256 "$SITE_DATA_SHA256" \
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --prior-history "$inputs/prior" --out "$RUNNER_TEMP/coverage" --write-docs "${args[@]}"
+      - name: Generate the weekly data safety summary
+        run: |
+          git fetch --no-tags origin '+refs/heads/safety/state/*:refs/remotes/origin/safety/state/*'
+          node dist/tools/safety/summary.js build
       - name: Build and check the site
         run: |
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" doctor docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
+      - name: Publish the weekly safety data
+        id: safety
+        run: |
+          cp metrics/safety/summary.json "$RUNNER_TEMP/site/accuracy/safety.json"
+          echo "sha256=$(sha256sum metrics/safety/summary.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - name: Check old documentation addresses
         run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test dist/tests/docs-redirects.test.js
       - name: Check the Tide report archive
@@ -295,3 +306,8 @@ jobs:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
           EOL_COMPAT_SHA256: ${{ needs.build.outputs.eol-compat-sha256 }}
         run: node dist/tools/static-api/smoke.js "${PAGE_URL}api/v1" "$EOL_COMPAT_SHA256" --lifecycle-schemas
+      - name: Check the published data safety counts
+        if: github.repository == 'velella-sh/ebb'
+        env:
+          SAFETY_SHA: ${{ needs.build.outputs.safety-sha256 }}
+        run: node dist/tools/safety/summary.js public "$SAFETY_SHA"

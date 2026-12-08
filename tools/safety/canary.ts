@@ -1,0 +1,163 @@
+import { execFileSync } from "node:child_process";
+import { appendFile, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual } from "node:util";
+import { check } from "../../src/check-core.js";
+import { setDataLoader } from "../../src/data/load.js";
+import { purlIdentity } from "../../src/purl.js";
+import { registeredRuleAlias } from "../../src/purl-alias.js";
+import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
+import { caseMatcher, readCases, registryRules, type RuleCase } from "../rule-cases.js";
+
+export interface CanaryQuery {
+  purl: string;
+  version: string;
+}
+
+export function touchedPurls(before: RegistryV2Rule[], after: RegistryV2Rule[]): Set<string> {
+  const old = new Map(before.map((rule) => [rule.id, rule]));
+  const touched = new Set<string>();
+  for (const rule of after) {
+    const previous = old.get(rule.id);
+    if (!isDeepStrictEqual(previous, rule)) {
+      touched.add(purlIdentity(rule.purl));
+      if (previous) touched.add(purlIdentity(previous.purl));
+    }
+    old.delete(rule.id);
+  }
+  for (const rule of old.values()) touched.add(purlIdentity(rule.purl));
+  return touched;
+}
+
+function verdicts(rules: RegistryV2Rule[], sample: CanaryQuery[], date: string) {
+  const registries = new Map<string, RegistryV2Rule[]>();
+  const owners = new Map<string, Set<string>>();
+  for (const rule of rules) {
+    const registry = registries.get(rule.ecosystem) ?? [];
+    registry.push(rule);
+    registries.set(rule.ecosystem, registry);
+    const identity = purlIdentity(rule.purl);
+    const ecosystems = owners.get(identity) ?? new Set<string>();
+    ecosystems.add(rule.ecosystem);
+    owners.set(identity, ecosystems);
+  }
+  const readSync = (path: string) => {
+    const ecosystem = path.replace(/^registry\//u, "").replace(/\.json$/u, "");
+    return { schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem, rules: registries.get(ecosystem) ?? [] };
+  };
+  setDataLoader({
+    read: async (path) => readSync(path),
+    readSync,
+    registryOwners: (identity) => [...(owners.get(identity) ?? [])],
+  });
+  return sample.map(({ purl, version }) => {
+    const { status, matches } = check(purl, version, date);
+    return {
+      status,
+      matches: matches.map(({ ruleId, event, date, replacement, replacements }) => ({
+        ruleId,
+        event,
+        date,
+        replacement,
+        replacements,
+      })),
+    };
+  });
+}
+
+export function compareCanary(
+  before: RegistryV2Rule[],
+  after: RegistryV2Rule[],
+  cases: RuleCase[],
+  sample: CanaryQuery[],
+  date: string,
+) {
+  const touched = touchedPurls(before, after);
+  const matchBefore = caseMatcher(before);
+  const matchAfter = caseMatcher(after);
+  const caseChanges = cases.flatMap((item) => {
+    const old = matchBefore(item);
+    const next = matchAfter(item);
+    return isDeepStrictEqual(old, next) ? [] : [{ query: item, before: old, after: next }];
+  });
+  const old = verdicts(before, sample, date);
+  const next = verdicts(after, sample, date);
+  const scanChanges = sample.flatMap((query, index) => {
+    if (isDeepStrictEqual(old[index], next[index])) return [];
+    const identity = purlIdentity(query.purl);
+    return [
+      {
+        query,
+        before: old[index],
+        after: next[index],
+        allowed: touched.has(identity) || touched.has(registeredRuleAlias(identity) ?? ""),
+      },
+    ];
+  });
+  return { caseChanges, scanChanges, passed: caseChanges.length === 0 && scanChanges.every(({ allowed }) => allowed) };
+}
+
+export async function checkCanary(ref: string, date: string, summaryPath?: string) {
+  const temp = await mkdtemp(join(tmpdir(), "ebb-canary-"));
+  try {
+    const archive = join(temp, "base.tar");
+    execFileSync("git", ["archive", "--output", archive, ref, "registry", "cases", "conformance/vectors"]);
+    execFileSync("tar", ["-xf", archive, "-C", temp]);
+    const [before, after, cases, sample] = await Promise.all([
+      registryRules(temp),
+      registryRules(process.cwd()),
+      readCases(temp),
+      readFile("tools/repo-scan/canary-sample.json", "utf8").then((raw) => JSON.parse(raw) as CanaryQuery[]),
+    ]);
+    const result = compareCanary(before, after, [...cases.values()].flat(), sample, date);
+    const details = JSON.stringify({ cases: result.caseChanges, repoScan: result.scanChanges }, null, 2);
+    const report = `### Registry canary\n\n${cases.size} case files and ${sample.length} pinned scan findings.\n\n~~~json\n${details}\n~~~\n`;
+    if (summaryPath) await appendFile(summaryPath, `\n${report}`);
+    process.stdout.write(report);
+
+    // The conformance vectors pin their own registries. Run their existing offline test harness and
+    // detect vector edits in a data PR so a modified expected result cannot mask a regression.
+    const vectors = "conformance/vectors";
+    const baseVectors = (await readdir(join(temp, vectors))).sort();
+    const candidateVectors = (await readdir(vectors)).sort();
+    const vectorsUnchanged =
+      isDeepStrictEqual(baseVectors, candidateVectors) &&
+      (
+        await Promise.all(
+          baseVectors.map(async (name) =>
+            isDeepStrictEqual(
+              JSON.parse(await readFile(join(temp, vectors, name), "utf8")),
+              JSON.parse(await readFile(join(vectors, name), "utf8")),
+            ),
+          ),
+        )
+      ).every(Boolean);
+    if (!vectorsUnchanged) {
+      const message = "Conformance vectors changed alongside registry data.\n";
+      if (summaryPath) await appendFile(summaryPath, message);
+      process.stderr.write(message);
+    }
+    const supplemental = [
+      "compat/vectors.test.js",
+      "image-variants/vectors.test.js",
+      "predict/vectors.test.js",
+      "purl-alias/aliases.test.js",
+      "spec/requirements.test.js",
+      "upgrade-rules/vectors.test.js",
+    ].map((file) => join("dist/tests", file));
+    const tests = (await readdir("dist/tests/conformance"))
+      .filter((name) => name.endsWith(".test.js"))
+      .map((name) => join("dist/tests/conformance", name));
+    execFileSync(process.execPath, ["--test", ...tests, ...supplemental], { stdio: "inherit" });
+    return result.passed && vectorsUnchanged;
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [ref = "HEAD", date = new Date().toISOString().slice(0, 10)] = process.argv.slice(2);
+  if (!(await checkCanary(ref, date, process.env.GITHUB_STEP_SUMMARY))) process.exitCode = 1;
+}

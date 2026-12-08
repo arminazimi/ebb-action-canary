@@ -44,6 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Verify the branch for scheduled and manual runs
         if: github.event_name != 'push'
@@ -135,6 +136,13 @@ jobs:
             echo "### Release skipped" >> "$GITHUB_STEP_SUMMARY"
             echo "Data is unchanged since last release; no new data release needed." >> "$GITHUB_STEP_SUMMARY"
           fi
+
+      - name: Quality gate - registry safety and public counts
+        env:
+          PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
+        run: |
+          node dist/tools/safety/checks.js release "${PREVIOUS_TAG:-HEAD}"
+          if [[ "$GITHUB_REPOSITORY" == velella-sh/ebb ]]; then node dist/tools/safety/summary.js public; fi
 
       - name: Work out the version
         id: version
@@ -277,6 +285,8 @@ jobs:
             --to "${BUNDLE}" \
             --out out/release-notes.md \
             --json-diff out/data-diff.json
+          git fetch --no-tags origin '+refs/heads/safety/state/*:refs/remotes/origin/safety/state/*'
+          node dist/tools/safety/summary.js notes "${PREVIOUS_TAG:-HEAD}" >> out/release-notes.md
 
       - name: Generate data changelog and Atom feed
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'

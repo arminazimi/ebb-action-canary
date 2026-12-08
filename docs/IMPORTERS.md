@@ -9,7 +9,7 @@ An importer reads one authoritative, machine-readable source and drafts [lifecyc
 
 Two rules hold for every importer:
 
-- **Importers never write the registry.** They produce drafts. A person reviews each draft and changes `registry/` in a pull request.
+- **Importers produce drafts.** A separate promotion step can open a registry pull request after the evidence and safety gates pass. Drafts that need manual review continue through the draft pull requests.
 - **Drafts are marked unreviewed.** The runner stamps every draft with `provenance.reviewer: "pending-review"`, and a test fails if that value ever appears in a bundled registry.
 
 ## The workflow
@@ -56,6 +56,14 @@ Do not remove a rule only because an importer stopped drafting it. A source can 
 ## The weekly run
 
 [`importers.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml) runs every importer that has a registry file each Tuesday (and on manual dispatch), except importers whose source rejects automated fetches (`android-1`) and importers whose drafts nothing can use yet (`kubernetes-2` and `rust-2`), and the Terraform provider importers that run in the separate monthly schema workflow; see their rows below. For each one it drafts rules, compares them with the registry, and, only when they differ, opens or updates one pull request on the branch `importers/<importer-id>`. The pull request adds `importer-drafts/<importer-id>.json` and the evidence table from `pr-body.js`; it never edits `registry/`. A separate change can promote rules to the registry after the required evidence checks pass. Python has two importers, so it gets two pull requests.
+
+### Registry safety checks
+
+Scheduled lifecycle-rule drafts use the versioned limits in `tools/safety/budget.ts`. The plan orders changes by rule ID and reports how many remain for the next run. An empty or failed response blocks the run. A publisher spike or an event mix shift holds the batch until a second run produces the same source hash. The importer keeps its quarantine history and switch state on `safety/state/<importer-id>`.
+
+A rollback or three failed runs pauses proposals. Scheduled checks still collect the source and verify the batch in dry-run mode. Two clean runs restore the switch. An importer stopping publication alone does not establish that a previous rule should be removed. The budget limits removal candidates, and the draft notes retain them for evidence review.
+
+To enable registry promotion and rollback PRs, enable squash auto-merge in GitHub and configure `EBB_DATA_AUTOMATION_TOKEN` with repository contents and pull-request write access. Use an automation identity whose pull requests trigger CI. The required Schema compatibility check includes the offline accuracy and canary checks. The `Registry data rollback` workflow also reruns the checks after registry pushes to main. It restores the original blobs only when the affected paths still match the bad commit.
 
 The drafting jobs have read-only permissions. Proposal jobs can push their draft branch and open a pull request. The candidate job can open issues and applies any requested labels that exist in the repository. It logs missing labels and keeps the candidate marker in the issue body for deduplication. The repository setting "Allow GitHub Actions to create and approve pull requests" must be on. Check the proposal’s workflow results before promoting its rules.
 

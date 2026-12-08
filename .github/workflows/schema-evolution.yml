@@ -7,7 +7,14 @@ permissions:
   contents: read
 
 jobs:
+  data-safety:
+    uses: ./.github/workflows/accuracy-bench.yml
+    with:
+      base: ${{ github.event.pull_request.base.sha }}
+
   compare:
+    needs: data-safety
+    if: ${{ !cancelled() }}
     name: Schema compatibility
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -21,6 +28,10 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm run build --silent
+      - name: Require data safety checks
+        env:
+          SAFETY_RESULT: ${{ needs.data-safety.result }}
+        run: test "$SAFETY_RESULT" = success
       - name: Check compatibility and record the report
         env:
           EBB_SCHEMA_PR_BASE: ${{ github.event.pull_request.base.sha }}

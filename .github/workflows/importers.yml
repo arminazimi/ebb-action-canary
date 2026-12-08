@@ -130,7 +130,7 @@ jobs:
           GH_TOKEN: ${{ contains(fromJSON('["actions-archived","container-tags","terraform-1"]'), matrix.importer) && github.token || '' }}
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
         run: |
-          args=("$IMPORTER" --out drafts.json)
+          args=("$IMPORTER" --out drafts.json --source-hash source-hash)
           if [[ "$IMPORTER" == kubernetes-gates ]]; then
             args+=(--gate-website .kubernetes-website)
           fi
@@ -141,6 +141,24 @@ jobs:
             args+=(--record rustsec-recording.json)
           fi
           node dist/tools/importers/run.js "${args[@]}"
+      - name: Record the importer observation
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        env:
+          IMPORTER_OUTCOME: ${{ steps.generate.outcome }}
+        run: |
+          mkdir -p safety-observation
+          printf '%s\n' "$IMPORTER_OUTCOME" > safety-observation/generation-status
+          if [[ "$IMPORTER_OUTCOME" == success ]]; then
+            cp drafts.json safety-observation/source.json
+            cp source-hash safety-observation/
+          fi
+      - name: Keep the importer observation
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: safety-observation-${{ matrix.importer }}
+          path: safety-observation
+          if-no-files-found: error
       - name: Record a managed parser failure
         if: failure() && steps.generate.outcome == 'failure' && startsWith(matrix.importer, 'managed-')
         env:
@@ -247,10 +265,11 @@ jobs:
             issue="$(gh issue list --search "in:title \"$title\"" --json title,number |
               jq -r --arg title "$title" '[.[] | select(.title == $title)][0].number // empty')"
             if [[ -z "$issue" ]]; then
-              gh issue create --title "$title" --body-file failure.md
+              issue=$(gh issue create --title "$title" --body-file failure.md)
             else
               gh issue edit "$issue" --body-file failure.md
             fi
+            gh issue close "$issue" --reason completed
           done
 
   propose:
@@ -287,16 +306,43 @@ jobs:
         && !contains(fromJSON('["kubernetes-gates","helm-deprecated"]'), matrix.importer) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        # zizmor: ignore[artipacked] -- it pushes the importer branch with the checkout token
+        # zizmor: ignore[artipacked] -- it pushes importer and safety state branches
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Fetch the importer observation
+        id: observation
+        if: github.ref == 'refs/heads/main'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        continue-on-error: true
+        with:
+          name: safety-observation-${{ matrix.importer }}
+          path: ${{ runner.temp }}/importer-safety
+      - uses: ./.github/actions/importer-safety
+        id: policy
+        if: steps.observation.outcome == 'success'
+        with:
+          importer: ${{ matrix.importer }}
+          directory: ${{ runner.temp }}/importer-safety
+      - name: Propose verified registry data
+        id: promote
+        if: steps.policy.outputs.decision == 'candidate'
+        env:
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+          IMPORTER: ${{ matrix.importer }}
+        run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
       - name: Fetch the drafts, if this importer found a difference
         id: fetch
+        if: github.ref != 'refs/heads/main'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         continue-on-error: true
         with:
           name: drafts-${{ matrix.importer }}
       - name: Open or update the pull request
         if: >-
-          steps.fetch.outcome == 'success'
+          ((github.ref != 'refs/heads/main' && steps.fetch.outcome == 'success')
+          || ((steps.policy.outputs.decision == 'review' || steps.policy.outputs.decision == 'candidate')
+          && steps.promote.outputs.proposed != 'true'))
           && (matrix.importer != 'php-2' || vars.EBB_PACKAGIST_RANKED == 'true')
           && (!startsWith(matrix.importer, 'managed-')
           || github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
@@ -324,6 +370,12 @@ jobs:
             pr_args+=(--draft)
           fi
           mkdir -p importer-drafts
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            state="$RUNNER_TEMP/importer-safety"
+            cp "$state/drafts.json" drafts.json
+            ecosystem=$(jq -er .ecosystem drafts.json)
+            node dist/tools/importers/pr-body.js drafts.json "registry/$ecosystem.json" --out body.md
+          fi
           artifact="$IMPORTER"
           if [[ "$IMPORTER" == container-tags ]]; then artifact=container-tags-weekly; fi
           cp drafts.json "importer-drafts/${artifact}.json"
@@ -363,7 +415,7 @@ jobs:
           fi
 
   candidates:
-    if: ${{ !inputs.k8s-helm-only }}
+    if: ${{ !inputs.k8s-helm-only && github.ref != 'refs/heads/main' }}
     name: candidates (${{ matrix.importer }})
     needs: draft
     runs-on: ubuntu-latest

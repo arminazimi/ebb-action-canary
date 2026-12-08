@@ -1,0 +1,121 @@
+name: Registry data rollback
+
+on:
+  push:
+    branches: [main, safety/rollback-drill]
+  workflow_dispatch:
+    inputs:
+      fixture:
+        description: Check a deliberately failing data commit on main in a test fork
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-rollback-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  drill:
+    if: github.repository != 'velella-sh/ebb' && github.ref == 'refs/heads/safety/rollback-drill'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build --silent
+      - name: Restore intentionally broken data in an isolated Git repository
+        run: node --test dist/tests/safety/revert.test.js
+
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      target: ${{ steps.target.outputs.target }}
+      failed: ${{ steps.safety.outputs.failed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm exec -- tsc -b tsconfig.json
+      - name: Identify an eligible data commit
+        id: target
+        env:
+          BEFORE: ${{ github.event.before }}
+          FIXTURE: ${{ inputs.fixture }}
+        run: |
+          if [[ "$FIXTURE" == true ]]; then
+            [[ "$GITHUB_REPOSITORY" != velella-sh/ebb && "$GITHUB_REF" == refs/heads/main ]]
+          fi
+          if [[ -z "$BEFORE" ]]; then BEFORE=$(git rev-parse HEAD^); fi
+          git cat-file -e "$BEFORE^{commit}"
+          files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- registry)
+          if [[ -z "$files" ]]; then exit 0; fi
+          echo "base=$BEFORE" >> "$GITHUB_OUTPUT"
+          echo "target=$(node dist/tools/safety/revert.js target "$BEFORE" "$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
+      - name: Rerun the data gates
+        id: safety
+        if: steps.target.outputs.base != ''
+        env:
+          BEFORE: ${{ steps.target.outputs.base }}
+          TARGET: ${{ steps.target.outputs.target }}
+        run: |
+          if ! npm run build --silent; then
+            if [[ -n "$TARGET" ]]; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
+            exit 1
+          fi
+          status=0
+          node dist/tools/safety/checks.js push "$BEFORE" || status=$?
+          if [[ "$status" == 1 ]]; then echo "failed=true" >> "$GITHUB_OUTPUT"; fi
+          exit "$status"
+
+  rollback:
+    needs: verify
+    if: ${{ !cancelled() && needs.verify.outputs.failed == 'true' && needs.verify.outputs.target != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm exec -- tsc -b tsconfig.json
+      - name: Open a verified rollback and enable squash auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+          TARGET: ${{ needs.verify.outputs.target }}
+        run: |
+          : "${GH_TOKEN:?Set the repository automation token for rollback PRs}"
+          base=$(git rev-parse HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node dist/tools/safety/revert.js create "$TARGET"
+          npm run build --silent
+          node dist/tools/safety/checks.js candidate "$base"
+          branch="safety/rollback-$TARGET"
+          gh auth setup-git
+          pr=$(gh pr list --head "$branch" --base main --state all --json number,state --jq '.[0] | select(.state != "CLOSED") | .number // empty')
+          if [[ -z "$pr" ]]; then
+            git push origin "HEAD:refs/heads/$branch"
+            printf 'Restore the last registry data before %s.\n\n[Failed safety run](%s/%s/actions/runs/%s)\n\n' \
+              "$TARGET" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > "$RUNNER_TEMP/rollback.md"
+            git log -1 --format=%B >> "$RUNNER_TEMP/rollback.md"
+            pr=$(gh pr create --head "$branch" --base main --title "$(git log -1 --format=%s)" --body-file "$RUNNER_TEMP/rollback.md")
+          fi
+          remote_head=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
+          git fetch origin "$remote_head"
+          [[ "$(git rev-parse 'HEAD^{tree}')" == "$(git rev-parse 'FETCH_HEAD^{tree}')" ]]
+          gh pr merge "$pr" --auto --squash --match-head-commit "$remote_head" \
+            --subject "$(git log -1 --format=%s)" --body "$(git log -1 --format=%b)"

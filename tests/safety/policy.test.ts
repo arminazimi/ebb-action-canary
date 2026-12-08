@@ -1,0 +1,118 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import type { RegistryV2Rule } from "../../src/registry.js";
+import type { Report } from "../../tools/accuracy/compare.js";
+import type { DraftDiff } from "../../tools/importers/diff.js";
+import { accuracyRegression } from "../../tools/safety/accuracy.js";
+import { quarantine } from "../../tools/safety/anomaly.js";
+import { budget, limitFor, policy } from "../../tools/safety/budget.js";
+import { compareCanary } from "../../tools/safety/canary.js";
+import { type SafetySummary, renderSafety, verifyPublishedCounts } from "../../tools/safety/summary.js";
+import { nextSwitch, type ImporterSwitch } from "../../tools/safety/switches.js";
+
+test("the accuracy gate fails for one lost agreement or one new disagreement", () => {
+  const baseline = JSON.parse(readFileSync("metrics/accuracy/2026-12.json", "utf8")) as Report;
+  const index = baseline.rows.findIndex(({ outcome }) => outcome === "agree");
+  assert.ok(index >= 0);
+  const candidate = structuredClone(baseline);
+  assert.equal(accuracyRegression(baseline, candidate), false);
+  candidate.rows[index]!.outcome = "missing in Ebb";
+  assert.equal(accuracyRegression(baseline, candidate), true);
+  candidate.rows[index]!.outcome = "differ";
+  candidate.rows.push(baseline.rows[index]!);
+  assert.equal(accuracyRegression(baseline, candidate), true);
+});
+
+test("per-kind budgets enforce the count and share, in id order across runs", () => {
+  assert.equal(limitFor("added", 0), 1);
+  assert.equal(limitFor("added", 39), 1);
+  assert.equal(limitFor("added", 40), 2);
+  assert.equal(limitFor("added", 500), policy.budget.added.count);
+  assert.equal(limitFor("changed", 100), 3);
+  assert.equal(limitFor("removed", 500), 2);
+  const initial = ["14", "02", "01", "06", "03", "05", "04"].map((id) => ({ id }) as RegistryV2Rule);
+  const draft: DraftDiff = {
+    importer: "fixture",
+    ecosystem: "npm",
+    added: initial,
+    changed: [],
+    removed: [],
+    unchanged: [],
+    acknowledged: [],
+    duplicates: [],
+  };
+  const applied: string[] = [];
+  while (draft.added.length) {
+    const { batch, carried } = budget(draft, 40 + applied.length);
+    assert.equal(carried.added, draft.added.length - batch.added.length);
+    const chosen = new Set(batch.added.map(({ id }) => id));
+    applied.push(...chosen);
+    draft.added = draft.added.filter(({ id }) => !chosen.has(id));
+  }
+  assert.deepEqual(applied, initial.map(({ id }) => id).sort());
+});
+
+test("quarantine admits the same source on the second run, carries confirmation, and drops a changed source", () => {
+  const spike = ["publisher spike"];
+  const first = quarantine(undefined, "a", spike, true);
+  assert.equal(first.allow, false);
+  assert.deepEqual(first.events, ["held"]);
+  const second = quarantine(first.pending, "a", spike, true);
+  assert.equal(second.allow, true);
+  assert.deepEqual(second.events, ["confirmed"]);
+  assert.equal(second.pending?.confirmed, true);
+  assert.deepEqual(quarantine(second.pending, "a", spike, false), { events: [], allow: true });
+  assert.deepEqual(quarantine(first.pending, "b", [], false), { events: ["dropped"], allow: true });
+  for (const prior of [undefined, first.pending, second.pending]) {
+    const empty = quarantine(prior, undefined, ["empty source"], false);
+    assert.equal(empty.allow, false);
+    assert.equal(empty.pending, undefined);
+  }
+});
+
+test("three failures pause an importer, two clean dry runs resume it, and a rollback pauses it immediately", () => {
+  const day = "2026-12-08";
+  let state: ImporterSwitch | undefined;
+  for (let run = 1; run <= 3; run++) {
+    state = nextSwitch(state, day, false);
+    assert.equal(state.status, run === 3 ? "off" : "on");
+  }
+  state = nextSwitch(nextSwitch(state, day, true), day, false);
+  assert.equal(state.cleanRuns, 0);
+  state = nextSwitch(nextSwitch(state, day, true), day, true);
+  assert.equal(state.status, "on");
+  state = nextSwitch(state, day, true, "revert");
+  assert.equal(state.status, "off");
+  state = nextSwitch(nextSwitch(state, day, true, "revert"), day, true, "revert");
+  assert.equal(state.status, "on");
+});
+
+test("a change to a pinned case fails while a touched scan verdict is shown", () => {
+  const npm = JSON.parse(readFileSync("registry/npm.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = npm.rules.find(({ id }) => id === "npm.package.request.deprecated");
+  assert.ok(rule);
+  const query = { purl: "pkg:npm/request", version: "2.88.2" };
+  const other = { purl: "pkg:npm/other", version: "1.0.0" };
+  const result = compareCanary([rule], [], [{ ...query, rules: [rule.id] }], [query, other], "2026-12-08");
+  assert.equal(result.passed, false);
+  assert.equal(result.caseChanges.length, 1);
+  assert.deepEqual(
+    result.scanChanges.map(({ query, allowed }) => ({ query, allowed })),
+    [{ query, allowed: true }],
+  );
+  assert.equal(compareCanary([rule], [], [], [query, other], "2026-12-08").passed, true);
+});
+
+test("the committed weekly summary matches the accuracy page and rejects a different figure", () => {
+  const summary = JSON.parse(readFileSync("metrics/safety/summary.json", "utf8")) as SafetySummary;
+  const page = readFileSync("docs/accuracy.md", "utf8");
+  assert.equal(renderSafety(page, summary), page);
+  const html = page
+    .split("\n")
+    .filter((line) => line.startsWith("- "))
+    .map((line) => `<li>${line.slice(2)}</li>\n`)
+    .join("");
+  verifyPublishedCounts(html, summary);
+  assert.throws(() => verifyPublishedCounts(html, { ...summary, rollbacks: summary.rollbacks + 1 }), /Rollbacks/);
+});
