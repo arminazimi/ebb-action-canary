@@ -75,7 +75,7 @@ test("evaluateJsonPointer walks objects and arrays and rejects bad pointers", ()
   assert.throws(() => evaluateJsonPointer(doc, "a"), /must start with/);
 });
 
-test("HostRateLimiter queues requests beyond the per-host limit", async () => {
+test("HostRateLimiter queues requests and reopens slots after the queue drains", { timeout: 1_000 }, async () => {
   const limiter = new HostRateLimiter(1);
   assert.equal(limiter.maxPerHost, 1);
   const first = await limiter.acquire(`${base}/a`);
@@ -92,6 +92,8 @@ test("HostRateLimiter queues requests beyond the per-host limit", async () => {
   (await second)();
   (await third)();
   (await fourth)();
+  (await limiter.acquire(`${base}/after-queue`))();
+  (await limiter.acquire("not a url"))();
   const wide = new HostRateLimiter(2);
   const [one, two] = await Promise.all([wide.acquire(`${base}/1`), wide.acquire(`${base}/2`)]);
   one();
@@ -399,6 +401,18 @@ test("a completed observation does not wait for transport cancellation", { timeo
   const result = await fetchObservation(`${base}/slow-cleanup`, 100, 1, undefined, false, undefined, observe);
   assert.equal(result.title, "Source evidence");
   assert.equal(result.status, 200);
+});
+
+test("source deadlines settle stalled headers and bodies", { timeout: 1_000 }, async () => {
+  const stalledHeaders: typeof fetch = async () => new Promise(() => {});
+  const stalledBody: typeof fetch = async () => new Response(new ReadableStream());
+  for (const fetchFn of [stalledHeaders, stalledBody]) {
+    for (const url of [`${base}/stall`, "https://github.com/o/r/blob/main/a.json"]) {
+      const result = await fetchObservation(url, 20, 1, undefined, true, undefined, fetchFn);
+      assert.equal(result.status, null);
+      assert.match(result.error ?? "", /timed out after 20 ms/);
+    }
+  }
 });
 
 function fakeRunner(existing: IssueRecord[], withMutators = true) {
