@@ -7,7 +7,7 @@ permalink: /importers/
 
 An importer reads one authoritative, machine-readable source and drafts [lifecycle rules](RULES.md) from it. Importers exist so the registry grows from sources instead of being typed in by hand. They are maintainer tooling: scans never run them, never use the network, and never read their drafts. The decision behind them is [Decision 0005](decisions/0005-lifecycle-importers.md).
 
-The runner records the source observation, importer ID and the importer origin marker required by the rule schema. Promotion assigns the versioned gate reviewer and records the passing evidence checks. Only the registry is shipped with the package.
+The runner records the source observation, importer ID and the importer origin marker required by the rule schema. Promotion assigns the versioned gate reviewer and derives confidence from the recorded outcomes. Only the registry is shipped with the package.
 
 ## The workflow
 
@@ -38,13 +38,7 @@ The weekly workflow logs disagreements between importers that describe the same 
 
 Every importer has a freshness target in [`tools/importers/freshness.json`](https://github.com/velella-sh/ebb/blob/main/tools/importers/freshness.json): the most days that may pass before a rule drafted from that source is reviewed again. Freshness is the newest `provenance.reviewedAt` among registry rules whose `provenance.importer` is that importer, measured from committed files only. The accuracy dashboard lists every source with its target, its age, and `met`, `missed`, or `no reviewed rules` (hand-written rules carry no importer, so a source with none shows that instead of a pass). The Monday `freshness` job in [`sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs `node dist/tools/importers/freshness.js` and opens one issue per missed source, carrying an `ebb-source-freshness` marker; a source with an open issue is not filed again, and at most 10 are open at once. The command exits with 10 on a miss; `--dry-run` prints without opening issues. To change a target, edit the JSON file in a pull request and say why; a new importer needs an entry, and a test fails without one.
 
-When you accept a draft:
-
-1. Check each source against the rule: the event, the affected versions, and the date.
-2. Copy the rule into the registry file and set `provenance.reviewer` and `provenance.reviewedAt`. Leave `importer` as it is.
-3. Keep one id per component. If the diff reports a duplicate, decide which id stays and retire the other.
-4. Add `migration` and `usage` for a new rule if you can; importers leave them to people.
-5. Run `npm run check`.
+Promotion keeps the rule ID and importer attribution, records the source evidence, and replays the versioned gates against the proposed registry. The gate set records its identity and verification day for passing rules. The recorded outcomes determine confidence. Rules with failing checks remain drafts with reasons attached.
 
 If you compare a draft with the registry and decide the registry should stay as it is (the draft overlaps a hand-written rule, or drops sources and wording you reviewed), acknowledge that exact draft instead of leaving the pull request open: `node dist/tools/importers/diff.js drafts.json registry/<ecosystem>.json --fingerprints` prints one `"<importer>:<rule id>": "<fingerprint>"` line per draft that still shows as added or changed. Add those lines to `acknowledged` in [`tools/importers/acknowledged.json`](https://github.com/velella-sh/ebb/blob/main/tools/importers/acknowledged.json) and a sentence for each in `reasons`. An acknowledged draft is counted as acknowledged, not added or changed, so it no longer opens the weekly pull request. The fingerprint covers the drafted claims and sources. Fetch dates and provenance can change while the same draft stays acknowledged.
 
@@ -52,7 +46,7 @@ Do not remove a rule only because an importer stopped drafting it. A source can 
 
 ## The weekly run
 
-[`importers.yml`](https://github.com/velella-sh/ebb/actions/workflows/importers.yml) runs each Tuesday. NuGet and ranked Go have dedicated observations. The source jobs publish artifacts. The promotion job overlays each eligible rule on the registry, carries forward migration and usage fields, and writes the passing subset to a pull request on `importers/<importer-id>`. A later usable observation replaces or closes that pull request. The workflow summary lists failures by gate, carried counts, quarantines and possible source withdrawals. Withdrawal requires independent evidence.
+[`importers.yml`](https://github.com/velella-sh/ebb/actions/workflows/importers.yml) runs each Tuesday. NuGet and ranked Go have dedicated observations. The source jobs publish artifacts. The promotion job overlays each eligible rule on the registry, carries forward migration and usage fields, and writes the passing subset to a pull request on `importers/<importer-id>`. Auto-merge merges eligible pull requests after their required checks pass. A later usable observation replaces or closes that pull request. The workflow summary lists failures by gate, carried counts, quarantines and possible source withdrawals. Withdrawal requires independent evidence.
 
 The versioned limits in `tools/safety/budget.ts` cap the per-run batch. An empty or failed response blocks the run. A publisher spike or an event mix shift holds the batch until a second run produces the same source hash. A rollback or three failed runs pauses an importer. Two clean dry runs restore it. The importer persists quarantine and switch state on `safety/state/<importer-id>`.
 

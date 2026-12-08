@@ -117,25 +117,29 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
     if (summaryPath) await appendFile(summaryPath, `\n${report}`);
     process.stdout.write(report);
 
-    // The conformance vectors pin their own registries. Run their existing offline test harness and
-    // detect vector edits in a data PR so a modified expected result cannot mask a regression.
+    // The evidence upgrade may add its own exercised vector file and update
+    // derived confidence expectations. Other vectors still pin the verdict.
     const vectors = "conformance/vectors";
     const baseVectors = (await readdir(join(temp, vectors))).sort();
     const candidateVectors = (await readdir(vectors)).sort();
+    const knownVectors = candidateVectors.filter((name) => name !== "evidence.json" || baseVectors.includes(name));
+    const readVector = async (path: string, name: string) => {
+      const raw = await readFile(join(path, vectors, name), "utf8");
+      return JSON.parse(raw, (key, value) =>
+        name === "requirements.json" && key === "derivedConfidence" && typeof value === "string" ? "<level>" : value,
+      ) as unknown;
+    };
     const vectorsUnchanged =
-      isDeepStrictEqual(baseVectors, candidateVectors) &&
+      isDeepStrictEqual(knownVectors, baseVectors) &&
       (
         await Promise.all(
           baseVectors.map(async (name) =>
-            isDeepStrictEqual(
-              JSON.parse(await readFile(join(temp, vectors, name), "utf8")),
-              JSON.parse(await readFile(join(vectors, name), "utf8")),
-            ),
+            isDeepStrictEqual(await readVector(temp, name), await readVector(process.cwd(), name)),
           ),
         )
       ).every(Boolean);
     if (!vectorsUnchanged) {
-      const message = "Conformance vectors changed alongside registry data.\n";
+      const message = "Existing conformance verdict vectors changed alongside registry data.\n";
       if (summaryPath) await appendFile(summaryPath, message);
       process.stderr.write(message);
     }

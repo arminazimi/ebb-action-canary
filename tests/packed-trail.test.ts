@@ -130,7 +130,7 @@ describe("archive references and the review trail in the packed package", () => 
         ({ ruleId }) => ruleId === "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated",
       );
       assert.equal(packedVerdict.status, "deprecated");
-      assert.ok(packedMatch?.confidence);
+      assert.equal(packedMatch?.confidence, "confirmed");
       assert.equal(api.sourcesOf(packedMatch.ruleId).reviewer, gateVersion);
       const samples = [
         ["registry-flag", "go.module.github.com.azure.go.autorest.autorest.azure.cli.deprecated"],
@@ -168,6 +168,30 @@ describe("archive references and the review trail in the packed package", () => 
         assert.equal(mcp.reviewer, gateVersion);
         assert.deepEqual(mcp.checks, apiResult.checks);
       }
+      const importedId = samples[0][1];
+      const imported = registries()
+        .flatMap(({ rules }) => rules)
+        .find(({ id }) => id === importedId);
+      assert.equal(imported?.provenance.method, "imported");
+      assert.ok(imported);
+      const version = "v0.4.7";
+      assert.equal(packedMatch?.reviewedAt, imported.provenance.reviewedAt);
+      session.write({
+        jsonrpc: "2.0",
+        id: 5,
+        method: "tools/call",
+        params: { name: "check", arguments: { purl: imported.purl, version } },
+      });
+      const confidenceResponse = (await session.waitForResponse(5)) as {
+        result: { isError: boolean; content: { text: string }[] };
+      };
+      assert.equal(confidenceResponse.result.isError, false);
+      const { matches } = JSON.parse(confidenceResponse.result.content[0]!.text) as {
+        matches: { ruleId: string; confidence: string; reviewer: string }[];
+      };
+      const findingFromMcp = matches.find(({ ruleId }) => ruleId === importedId);
+      assert.equal(findingFromMcp?.confidence, "confirmed");
+      assert.equal(findingFromMcp?.reviewer, gateVersion);
     } finally {
       await session?.dispose();
       child?.kill();

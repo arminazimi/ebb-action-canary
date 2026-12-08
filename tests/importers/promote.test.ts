@@ -34,6 +34,7 @@ test("promotion preserves editorial fields, records gates, and drops only the fa
   assert.deepEqual(promoted.migration, current.migration);
   assert.equal(promoted.sources[0]?.archiveUrl, current.sources[0]?.archiveUrl);
   assert.ok(passingPromotionTrail(promoted));
+  assert.equal(promoted.confidence, "confirmed");
   assert.equal(current.title !== good.title, true);
 });
 

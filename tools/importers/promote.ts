@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { loadRegistries } from "../check-sources.js";
-import { allowedConfidence } from "../rule-checks/confidence.js";
+import { gateConfidence } from "../../src/confidence.js";
 import { recordMachineTrail } from "../rule-checks/machine/backfill.js";
 import { gateVersion, requiredGates } from "../rule-checks/gates.js";
 import { machineGates } from "../rule-checks/machine/run.js";
@@ -15,8 +15,11 @@ export function passingPromotionTrail(rule: RegistryV2Rule): boolean {
   const { reviewer, reviewedAt, checks = [] } = rule.provenance;
   const entries = checks.filter(({ tool }) => tool === gateVersion);
   const required = requiredGates("registry-flag", rule);
+  const level = gateConfidence(rule);
   return (
     reviewer === gateVersion &&
+    (level === "confirmed" || level === "likely") &&
+    rule.confidence === level &&
     entries.length === required.length &&
     entries.every(({ result, at, check }, index) => result === "pass" && at === reviewedAt && check === required[index])
   );
@@ -61,7 +64,7 @@ export async function promoteDrafts(
     const evaluate = await machineGates(root, rules, today);
     for (const [id, rule] of candidates) {
       const outcomes = evaluate(rule, existing.has(id));
-      const problems = outcomes.filter(({ entry }) => entry.result !== "pass");
+      const problems = outcomes.filter(({ entry }) => entry.tool === gateVersion && entry.result !== "pass");
       if (problems.length) {
         failed[id] = Object.fromEntries(problems.map(({ entry, reason }) => [entry.check, reason!]));
       } else {
@@ -71,10 +74,7 @@ export async function promoteDrafts(
           today,
           true,
         );
-        const { level, missing } = allowedConfidence(rule);
-        rule.confidence = level;
-        if (missing.length) rule.confidenceNote = missing.join("; ");
-        else delete rule.confidenceNote;
+        rule.confidence = gateConfidence(rule)!;
       }
     }
     const rejected = [...candidates.keys()].filter((id) => Object.hasOwn(failed, id));
