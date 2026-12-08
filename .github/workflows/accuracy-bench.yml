@@ -34,6 +34,9 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm run build --silent
+      - name: Replay the stored accuracy baseline
+        if: inputs.fixture != true
+        run: node dist/tools/safety/accuracy.js HEAD
       - name: Fetch and compare lifecycle dates
         id: compare
         env:
