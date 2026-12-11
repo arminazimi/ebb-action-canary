@@ -9,13 +9,13 @@ permalink: /quickstart/
 
 <!-- quickstart-time -->
 
-Cold-start measurements for Ebb `0.2.2` on 2026-12-07. Each runner used five fresh npm caches. [CI run](https://github.com/velella-sh/ebb/actions/runs/47794579855)
+Cold-start measurements for Ebb `0.2.2` on 2026-12-11. Each runner used five fresh npm caches. [CI run](https://github.com/arminazimi/ebb-action-canary/actions/runs/48895081245)
 
 | Runner | Node | Median (ms) | Range (ms) |
 | --- | --- | ---: | ---: |
-| darwin arm64 | v22.23.5 | 325 | 322–350 |
-| linux x64 | v22.23.5 | 314 | 312–338 |
-| win32 x64 | v22.23.5 | 765 | 754–833 |
+| darwin arm64 | v22.23.5 | 299 | 288–344 |
+| linux x64 | v22.23.5 | 329 | 325–348 |
+| win32 x64 | v22.23.5 | 472 | 460–508 |
 
 ![Recorded Ebb quickstart](/ebb/demo/terminal.svg)
 
