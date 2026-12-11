@@ -1,0 +1,23 @@
+import { readFile,writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { main } from '../dist/tools/source-heal/cli.js';
+const dead = 'https://raw.githubusercontent.com/nodejs/Release/ebb-dead-link-fixture/schedule.json';
+const source = 'https://raw.githubusercontent.com/nodejs/Release/main/schedule.json';
+const archived = 'https://raw.githubusercontent.com/nodejs/Release/c3e8696312969c95643cb52f05f124c161db87b2/schedule.json';
+const report = join(process.env.RUNNER_TEMP, 'ebb-fixture-report.json');
+const out = join(process.env.RUNNER_TEMP, 'ebb-fixture-heal.json');
+const fetchSource = (url) => fetch(url, { signal: AbortSignal.timeout(20000) });
+if ((await fetchSource(dead)).status !== 404) throw new Error('The removed-ref fixture must be a dead link.');
+await writeFile(report, JSON.stringify({ checkedAt:new Date().toISOString(), unreachable:[{url:dead,reason:'HTTP 404 for the retired fixture ref'}] }));
+await main(['--report',report,'--out',out], async (url,day) => {
+  if (url !== source) throw new Error(`Unexpected replacement: ${url}`);
+  const responses = await Promise.all([source,archived].map(fetchSource));
+  if (responses.some((response,index) => !response.ok || response.url !== [source,archived][index])) throw new Error('Could not verify the official replay.');
+  const [live,content] = await Promise.all(responses.map(response=>response.text()));
+  if (live !== content || JSON.parse(content).v18.end !== '2025-04-30') throw new Error('The replay did not corroborate the Node.js 18 deadline.');
+  return {capture:{url:archived,day},content};
+});
+const { results } = JSON.parse(await readFile(out,'utf8'));
+const result = results.find(item=>item.url===dead);
+console.log(JSON.stringify({result:result?.result,reason:result?.reason,pr:result?.pr}));
+if (!result?.pr) process.exitCode = 1;

@@ -15,7 +15,7 @@ import { applyHealToRegistry, formatHealPrBody, healDeadSource } from "./index.j
 
 const exec = promisify(execFile);
 
-export async function main(argv = process.argv.slice(2)): Promise<number> {
+export async function main(argv = process.argv.slice(2), capture = freshCapture): Promise<number> {
   const { values } = parseArgs({
     args: argv,
     options: { report: { type: "string" }, out: { type: "string" }, "dry-run": { type: "boolean" } },
@@ -88,7 +88,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
       }
       if (healed.decision === "relocate") {
         const newUrl = healed.candidate.url;
-        const archive = await freshCapture(newUrl, day);
+        const archive = await capture(newUrl, day);
         if (!archive) throw new Error("Relocated source has no verified capture");
         captures.set(archive.capture.url, captureBody(archive.capture.url, archive.content, day));
         for (const rule of candidates)
