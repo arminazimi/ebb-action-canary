@@ -14325,26 +14325,99 @@
       "summary": "Node.js 16 no longer receives security or bug fixes.",
       "severity": "high",
       "replacement": "Node.js 22 LTS or later",
-      "deadline": "2024-04-30",
+      "deadline": "2023-09-11",
       "sources": [
         {
           "title": "Node.js Release Working Group schedule",
           "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
-          "archiveUrl": "https://raw.githubusercontent.com/nodejs/Release/69a3c71fb10a87415e072de77f7d4c65cb52d38e/schedule.json",
-          "archivedAt": "2022-06-15",
-          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/Release/c3e8696312969c95643cb52f05f124c161db87b2/schedule.json",
+          "archivedAt": "2026-12-11",
+          "accessedAt": "2026-12-11",
           "pointer": "/v16/end"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "unreviewed",
+        "reviewedAt": "2026-12-11",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "arminazimi"
         ],
         "method": "imported",
-        "checks": [],
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
         "importer": "nodejs-schedule"
       },
       "migration": {
@@ -14392,12 +14465,14 @@
           "kind": "upgrade"
         }
       ],
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "singleSource": {
         "reason": "second-source-unavailable",
         "note": "The official release schedule records the exact Node.js 16 lifecycle dates."
       },
-      "confidenceNote": "This fork-only fixture starts from the original Node.js release schedule."
+      "x-ical": {
+        "sequence": 1
+      }
     }
   ]
 }
