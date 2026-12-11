@@ -72,6 +72,7 @@ Canonical PURL `pkg:github/kubernetes/kubernetes`.
 
 Canonical PURL `pkg:github/nodejs/node`.
 
+- `nodejs.runtime.eol-16`
 - `nodejs.runtime.eol-18`
 - `nodejs.runtime.eol-19`
 - `nodejs.runtime.eol-20`

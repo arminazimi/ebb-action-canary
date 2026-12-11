@@ -59,7 +59,7 @@ async function publishDates(
     const notes = changes
       .map(
         ({ target, previous, observed }) =>
-          `- **Changed** \`${target.ruleId}\` (${target.line}) from ${previous ?? "no recorded date"} to ${observed}. [Vendor evidence](${source})`,
+          `- **Changed** [\`${target.ruleId}\`](https://velella.sh/ebb/api/v1/rules/${target.ruleId}.json) (${target.line}) from ${previous ?? "no recorded date"} to ${observed}. [Vendor evidence](${source})`,
       )
       .join("\n");
     const updated = changelog.includes(heading)

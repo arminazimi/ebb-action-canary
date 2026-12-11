@@ -14,6 +14,7 @@ const nodejsIds = (purl: string): string[] =>
 test("known packages resolve to their candidate rules", () => {
   const ids = nodejsIds("pkg:generic/nodejs");
   assert.deepEqual(ids, [
+    "nodejs.runtime.eol-16",
     "nodejs.runtime.eol-18",
     "nodejs.runtime.eol-19",
     "nodejs.runtime.eol-20",

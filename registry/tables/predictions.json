@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.prediction.v1",
   "dataVersion": "2026.11.28",
-  "inputSha256": "2e460e768d0f4d299af4a4f5fe1772b41b38b02946ca501364595cf26eda3452",
+  "inputSha256": "f1b3ee6ed4cdda83efa59a12c4de1ca68ca67fc76c2f365939b2c5927305f3d8",
   "predictions": [
     {
       "purl": "pkg:generic/golang",
