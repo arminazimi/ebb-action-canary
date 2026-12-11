@@ -6,6 +6,10 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
+## Automated lifecycle refreshes
+
+- **Changed** [`nodejs.runtime.eol-16`](https://velella.sh/ebb/api/v1/rules/nodejs.runtime.eol-16.json) (v16) from 2024-04-30 to 2023-09-11. [Vendor evidence](https://raw.githubusercontent.com/nodejs/Release/main/schedule.json)
+
 ## Upcoming canonical PURL aliases
 
 Helm, CPython and Redis now resolve from `pkg:github/helm/helm`, `pkg:github/python/cpython` and `pkg:github/redis/redis`. The stored-key switch is planned no earlier than software release `0.2.4`, and the legacy keys keep matching until at least `1.0`. Rule IDs stay stable. [Migration note](https://velella.sh/ebb/migration-canonical-purls/)
