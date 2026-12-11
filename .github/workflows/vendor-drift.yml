@@ -5,7 +5,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: github.repository == 'arminazimi/ebb-action-canary' && github.ref == 'refs/heads/automation/ebb-1862-vendor-date'
+    if: github.repository == 'arminazimi/ebb-action-canary' && github.ref == 'refs/heads/automation/ebb-1862-vendor-date-v2'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
