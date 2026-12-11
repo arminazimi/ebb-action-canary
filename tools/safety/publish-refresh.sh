@@ -4,7 +4,8 @@ set -euo pipefail
 
 category=$1
 body=$2
-[[ "$GITHUB_REF" == refs/heads/main && "$category" =~ ^(transitions|reverify|source-heal|vendor-drift|review-trail)(-[a-z0-9-]+)?$ ]]
+base_branch=automation/ebb-1862-vendor-date
+[[ "$GITHUB_REPOSITORY" == arminazimi/ebb-action-canary && "$GITHUB_REF" == "refs/heads/$base_branch" && "$category" =~ ^(transitions|reverify|source-heal|vendor-drift|review-trail)(-[a-z0-9-]+)?$ ]]
 git diff --quiet && exit 0
 : "${EBB_AUTOMATION_TOKEN:?Set EBB_DATA_AUTOMATION_TOKEN to publish refresh changes}"
 export GH_TOKEN="$EBB_AUTOMATION_TOKEN" GH_REPO="$GITHUB_REPOSITORY"
@@ -14,7 +15,8 @@ ref="refs/heads/$branch"
 title="data: refresh lifecycle evidence ($category)"
 printf '\n[Refresh workflow run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$body"
 
-gh api "repos/$GH_REPO/rules/branches/main" | jq -e '
+encoded_branch=$(jq -rn --arg name "$base_branch" '$name|@uri')
+gh api "repos/$GH_REPO/rules/branches/$encoded_branch" | jq -e '
   [ .[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context ] as $checks
   | ["check (node 24)", "Registry gates", "Registry accuracy", "Registry canary"] - $checks == []
 ' >/dev/null
@@ -27,15 +29,15 @@ git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bo
 head=$(git rev-parse HEAD)
 npm run build --silent >&2
 node dist/tools/safety/checks.js candidate "$base" >&2
-[[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$base" ]]
+[[ "$(git ls-remote origin "refs/heads/$base_branch" | cut -f1)" == "$base" ]]
 
 gh auth setup-git
 remote=$(git ls-remote --refs origin "$ref")
-number=$(gh pr list --head "$branch" --base main --state open --json number,isCrossRepository \
+number=$(gh pr list --head "$branch" --base "$base_branch" --state open --json number,isCrossRepository \
   --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
 git -c http.https://github.com/.extraheader= push --force-with-lease="$ref:${remote%%$'\t'*}" origin "$head:$ref" >&2
 if [[ -z "$number" ]]; then
-  number=$(gh pr create --head "$branch" --base main --title "$title" --body-file "$body")
+  number=$(gh pr create --head "$branch" --base "$base_branch" --title "$title" --body-file "$body")
 else
   gh pr edit "$number" --body-file "$body" >&2
 fi

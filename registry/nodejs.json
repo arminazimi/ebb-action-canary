@@ -14314,6 +14314,90 @@
         "reason": "second-source-unavailable",
         "note": "The Node.js 22 LTS announcement gives April 2027 without the exact end day."
       }
+    },
+    {
+      "id": "nodejs.runtime.eol-16",
+      "ecosystem": "nodejs",
+      "purl": "pkg:generic/nodejs",
+      "vers": "vers:semver/>=16.0.0|<17.0.0",
+      "event": "end-of-life",
+      "title": "Node.js 16 is end-of-life",
+      "summary": "Node.js 16 no longer receives security or bug fixes.",
+      "severity": "high",
+      "replacement": "Node.js 22 LTS or later",
+      "deadline": "2024-04-30",
+      "sources": [
+        {
+          "title": "Node.js Release Working Group schedule",
+          "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+          "archiveUrl": "https://raw.githubusercontent.com/nodejs/Release/69a3c71fb10a87415e072de77f7d4c65cb52d38e/schedule.json",
+          "archivedAt": "2022-06-15",
+          "accessedAt": "2026-12-12",
+          "pointer": "/v16/end"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-17",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "unreviewed",
+        "reviewers": [
+          "arminazimi"
+        ],
+        "method": "imported",
+        "checks": [],
+        "importer": "nodejs-schedule"
+      },
+      "migration": {
+        "constraints": [
+          "Keep package metadata, local version files, CI matrices, and deployment runtimes on a mutually compatible Node.js release.",
+          "Confirm native modules and production dependencies support the target Node.js major."
+        ],
+        "steps": [
+          {
+            "id": "update-runtime-declaration",
+            "title": "Update the Node.js declaration",
+            "instructions": "Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-runtime-surfaces",
+            "title": "Align runtime surfaces",
+            "instructions": "Update matching local version files, CI matrices, container images, and deployment configuration.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "node --version",
+            "purpose": "Confirm the active Node.js runtime is supported."
+          },
+          {
+            "command": "npm run test --if-present",
+            "purpose": "Run the repository test suite on the target runtime when defined."
+          },
+          {
+            "command": "npm run build --if-present",
+            "purpose": "Verify the project builds on the target runtime."
+          }
+        ]
+      },
+      "x-nodejs": {
+        "major": 18
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/nodejs",
+          "vers": "vers:semver/>=22.0.0|<23.0.0",
+          "name": "Node.js 22 LTS",
+          "kind": "upgrade"
+        }
+      ],
+      "confidence": "tentative",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "The official release schedule records the exact Node.js 16 lifecycle dates."
+      },
+      "confidenceNote": "This fork-only fixture starts from the original Node.js release schedule."
     }
   ]
 }

@@ -3,7 +3,7 @@
     {
       "purl": "pkg:generic/nodejs",
       "version": "16.20.2",
-      "rules": ["nodejs.runtime.legacy"]
+      "rules": ["nodejs.runtime.eol-16", "nodejs.runtime.legacy"]
     },
     {
       "purl": "pkg:generic/nodejs",
