@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { check } from "../../src/check.js";
+import { check, resolveCandidateRules } from "../../src/check.js";
 
 /** Fixed calendar day so daysLeft stays clock-free in tests. */
 const AS_OF = "2026-04-01";
@@ -19,7 +19,9 @@ test("a version inside a range keeps the matching rule", () => {
   assert.equal(result.matches[0]?.date, "2025-04-30");
   assert.equal(result.matches[0]?.replacement, "Node.js 22 LTS or later");
   assert.ok((result.matches[0]?.sources.length ?? 0) > 0);
-  assert.equal(result.matches[0]?.reviewedAt, "2026-12-09");
+  const rule = resolveCandidateRules(nodejs).find(({ id }) => id === eol18);
+  assert.ok(rule);
+  assert.equal(result.matches[0]?.reviewedAt, rule.provenance.reviewedAt);
 });
 
 test("a version outside a range is not kept", () => {

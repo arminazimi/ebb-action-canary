@@ -4,13 +4,13 @@ set -euo pipefail
 
 category=$1
 body=$2
-base_branch=automation/ebb-1862-source-heal
+base_branch=automation/ebb-1862-source-heal-v2
 [[ "$GITHUB_REPOSITORY" == arminazimi/ebb-action-canary && "$GITHUB_REF" == "refs/heads/$base_branch" && "$category" =~ ^(transitions|reverify|source-heal|vendor-drift|review-trail)(-[a-z0-9-]+)?$ ]]
 git diff --quiet && exit 0
 : "${EBB_AUTOMATION_TOKEN:?Set EBB_DATA_AUTOMATION_TOKEN to publish refresh changes}"
 export GH_TOKEN="$EBB_AUTOMATION_TOKEN" GH_REPO="$GITHUB_REPOSITORY"
 base=$(git rev-parse HEAD)
-branch="data/refresh-$category"
+branch="data/refresh-$category-v2"
 ref="refs/heads/$branch"
 title="data: refresh lifecycle evidence ($category)"
 printf '\n[Refresh workflow run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$body"
