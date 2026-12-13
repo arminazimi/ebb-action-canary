@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "lastRun": 49156161083,
+  "events": [
+    {
+      "at": "2026-12-13T23:08:02.520Z",
+      "run": "49156161083",
+      "event": "held",
+      "hash": "ee56576a30da2d647dd859b2b3bba715b656458f9516f360d10faea2a309d26b",
+      "reasons": [
+        "publisher spike: google-cloud-functions-runtime"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "ee56576a30da2d647dd859b2b3bba715b656458f9516f360d10faea2a309d26b",
+    "confirmed": false
+  }
+}
