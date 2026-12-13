@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "lastRun": 49156161083,
+  "events": [
+    {
+      "at": "2026-12-13T23:07:59.532Z",
+      "run": "49156161083",
+      "event": "held",
+      "hash": "54fe86c82f481b49c87a7c8d9ce2b20cc72b47a146cbea6513b8119ff566088c",
+      "reasons": [
+        "event share shifted: deprecated",
+        "publisher spike: pypi.org"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "54fe86c82f481b49c87a7c8d9ce2b20cc72b47a146cbea6513b8119ff566088c",
+    "confirmed": false
+  }
+}
