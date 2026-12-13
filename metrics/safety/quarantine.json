@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "lastRun": 49156161083,
+  "events": [
+    {
+      "at": "2026-12-13T23:08:03.027Z",
+      "run": "49156161083",
+      "event": "held",
+      "hash": "cd69eec9b5a6821aaedbee94fe45cb3df44dc7e84ae2f3547303bfbbf0ced31d",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "cd69eec9b5a6821aaedbee94fe45cb3df44dc7e84ae2f3547303bfbbf0ced31d",
+    "confirmed": false
+  }
+}
