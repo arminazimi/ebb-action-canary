@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "lastRun": 49156161083,
+  "events": [
+    {
+      "at": "2026-12-13T23:08:37.684Z",
+      "run": "49156161083",
+      "event": "held",
+      "hash": "470f184f8cc771ae6aadaa67791fe13325c5874f7dadc93abc9fa464fb1793f1",
+      "reasons": [
+        "publisher spike: library"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "470f184f8cc771ae6aadaa67791fe13325c5874f7dadc93abc9fa464fb1793f1",
+    "confirmed": false
+  }
+}
