@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "lastRun": 49156161083,
+  "events": [
+    {
+      "at": "2026-12-13T23:08:47.270Z",
+      "run": "49156161083",
+      "event": "held",
+      "hash": "5630c8a34e1f5bb35a552b5bfe8177c18979569eb34db26e61467c440b7f1cce",
+      "reasons": [
+        "publisher spike: aws-lambda-runtime"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "5630c8a34e1f5bb35a552b5bfe8177c18979569eb34db26e61467c440b7f1cce",
+    "confirmed": false
+  }
+}
