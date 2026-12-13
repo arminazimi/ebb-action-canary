@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "lastRun": 49156161083,
+  "events": [
+    {
+      "at": "2026-12-13T23:07:57.817Z",
+      "run": "49156161083",
+      "event": "held",
+      "hash": "3bc7a389cd142272e5334bd9e571f2c5b9009eb59c6e272863372a0694e3416d",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "3bc7a389cd142272e5334bd9e571f2c5b9009eb59c6e272863372a0694e3416d",
+    "confirmed": false
+  }
+}
