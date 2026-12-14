@@ -2332,9 +2332,9 @@
           },
           {
             "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "review-trail@e6b47f7"
+            "result": "fail",
+            "at": "2026-12-14",
+            "tool": "review-trail@92a865d7"
           },
           {
             "check": "date-on-source",
