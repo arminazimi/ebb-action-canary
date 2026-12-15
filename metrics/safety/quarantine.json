@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 49156161083,
+  "lastRun": 49409636342,
   "events": [
     {
       "at": "2026-12-13T23:08:04.500Z",
@@ -10,10 +10,19 @@
       "reasons": [
         "event share shifted: removed"
       ]
+    },
+    {
+      "at": "2026-12-15T00:47:26.231Z",
+      "run": "49409636342",
+      "event": "confirmed",
+      "hash": "be522fd79f6d643bdf1100b90e6c93d8731bf0b87aa814a04a134f5437434945",
+      "reasons": [
+        "event share shifted: removed"
+      ]
     }
   ],
   "pending": {
     "hash": "be522fd79f6d643bdf1100b90e6c93d8731bf0b87aa814a04a134f5437434945",
-    "confirmed": false
+    "confirmed": true
   }
 }
