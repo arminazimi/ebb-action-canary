@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "lastRun": 49409636342,
+  "events": [
+    {
+      "at": "2026-12-15T00:46:07.883Z",
+      "run": "49409636342",
+      "event": "held",
+      "hash": "75265b956468b0564ecd56ebe7059b4b44fe1dbf8fb8bc260a1e4afff25760d5",
+      "reasons": [
+        "publisher spike: %40babel",
+        "publisher spike: %40ldapjs",
+        "publisher spike: %40types",
+        "publisher spike: registry.npmjs.org",
+        "publisher spike: www.npmjs.com"
+      ]
+    }
+  ],
+  "pending": {
+    "hash": "75265b956468b0564ecd56ebe7059b4b44fe1dbf8fb8bc260a1e4afff25760d5",
+    "confirmed": false
+  }
+}

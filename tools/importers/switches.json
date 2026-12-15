@@ -1,0 +1,9 @@
+{
+  "npm-deprecated": {
+    "status": "on",
+    "reason": "initial",
+    "day": "2026-12-15",
+    "failures": 0,
+    "cleanRuns": 0
+  }
+}
