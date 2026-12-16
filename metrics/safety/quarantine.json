@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 49409636342,
+  "lastRun": 49689947369,
   "events": [
     {
       "at": "2026-12-13T23:08:32.567Z",
@@ -25,11 +25,11 @@
       ]
     }
   ],
+  "resumeAfterFailures": {
+    "changed": "rust.crate.atty.unmaintained"
+  },
   "pending": {
     "hash": "bd33cfbec6f0cd028fd4fe891c59195b8da427800cdea0ca6623c0b1367bda47",
     "confirmed": true
-  },
-  "resumeAfterFailures": {
-    "changed": "rust.crate.ansi-term.unmaintained"
   }
 }
