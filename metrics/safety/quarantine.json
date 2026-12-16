@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 49694009863,
+  "lastRun": 49839525932,
   "events": [
     {
       "at": "2026-12-13T23:07:57.817Z",
@@ -71,10 +71,30 @@
         "publisher spike: helm-chart/bitnami",
         "publisher spike: helm-chart/grafana"
       ]
+    },
+    {
+      "at": "2026-12-16T19:03:24.634Z",
+      "run": "49839525932",
+      "event": "dropped",
+      "hash": "11ec4d0cbdf48fcb3469c2469417221e41884265ceacbea26354713e828fa957",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
+    },
+    {
+      "at": "2026-12-16T19:03:24.634Z",
+      "run": "49839525932",
+      "event": "held",
+      "hash": "11ec4d0cbdf48fcb3469c2469417221e41884265ceacbea26354713e828fa957",
+      "reasons": [
+        "publisher spike: helm-chart/bitnami",
+        "publisher spike: helm-chart/grafana"
+      ]
     }
   ],
   "pending": {
-    "hash": "0ac8ecd5f34d4e14bdcfdb0df3862868354776fc2af2bf48995567bb43847260",
+    "hash": "11ec4d0cbdf48fcb3469c2469417221e41884265ceacbea26354713e828fa957",
     "confirmed": false
   }
 }
