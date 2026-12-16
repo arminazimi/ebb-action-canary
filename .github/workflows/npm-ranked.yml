@@ -6,8 +6,6 @@ on:
       weekly:
         type: boolean
         required: true
-  schedule:
-    - cron: "31 7 6 * *"
   workflow_dispatch:
     inputs:
       mode:

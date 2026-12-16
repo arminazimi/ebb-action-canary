@@ -28,6 +28,15 @@ jobs:
         with:
           node-version: "24"
           cache: npm
+      - name: Lint GitHub Actions workflows
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --output actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  actionlint.tar.gz' | sha256sum --check
+          tar -xzf actionlint.tar.gz actionlint
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/actionlint" -shellcheck='' -pyflakes=''
       - name: Install Playwright browsers
         run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Set up Deno

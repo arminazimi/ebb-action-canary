@@ -1,0 +1,49 @@
+name: Wait for this cycle's data pull requests
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: read
+      pull-requests: read
+    steps:
+      - name: Wait for each proposed data update to reach main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          page=1
+          numbers=()
+          while :; do
+            prs=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&base=main&sort=updated&direction=desc&per_page=100&page=$page")
+            mapfile -t found < <(jq -r --arg run "$run_url" --arg started "$started" '
+              .[] | select(.updated_at >= $started and .head.repo.full_name == .base.repo.full_name)
+              | select(.head.ref | test("^(data/refresh-|importers/)"))
+              | select((.body // "") | contains($run + ")")) | .number' <<< "$prs")
+            numbers+=("${found[@]}")
+            if jq -e --arg started "$started" 'length < 100 or .[-1].updated_at < $started' <<< "$prs" >/dev/null; then
+              break
+            fi
+            page=$((page + 1))
+          done
+          for number in "${numbers[@]}"; do
+            while :; do
+              status=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq 'if .merged then "merged" else .state end')
+              case "$status" in
+                merged)
+                  printf 'Merged data: %s/%s/pull/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$number" >> "$GITHUB_STEP_SUMMARY"
+                  break
+                  ;;
+                open) sleep 30 ;;
+                *) echo "::error::Data pull request #$number closed without merging"; exit 1 ;;
+              esac
+            done
+          done
