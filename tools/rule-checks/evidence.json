@@ -10817,6 +10817,11 @@
       "sha256": "3b5ebb34d48540ead781676aed0005f96634614fdc760fcebcb4978b1c3df056"
     },
     {
+      "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0061",
+      "sha256": "eac8d160d305c7241a70aaa30a312697c7401cced5f8b66dfed2dbfb41961b96",
+      "at": "2026-12-16"
+    },
+    {
       "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2024-0384",
       "sha256": "c5e7c20e9994f60fbaf1338c0bb6ab84b34f001b742c1b201273086c6fcfed72",
       "at": "2026-12-09"
@@ -10888,6 +10893,11 @@
       "url": "https://crates.io/api/v1/crates/adler",
       "sha256": "42c774d04e0c430cee22dd3784698235da2e6a23d3d864de0844a6e530d4c4f9",
       "at": "2026-12-09"
+    },
+    {
+      "url": "https://crates.io/api/v1/crates/aes-ctr",
+      "sha256": "6d4f02ce2b297fd6567ed9626e9bbfa27e381e6573cf24a09e66c07ff745ca92",
+      "at": "2026-12-16"
     },
     {
       "url": "https://crates.io/api/v1/crates/instant",
@@ -15902,6 +15912,18 @@
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
       "sha256": "81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/68a6ae44daa3ef667a448d0bb54d8cc3b5cfdc35/importer-evidence/registries-rest/2026-12-16/6d4f02ce2b297fd6567ed9626e9bbfa27e381e6573cf24a09e66c07ff745ca92",
+      "sha256": "6d4f02ce2b297fd6567ed9626e9bbfa27e381e6573cf24a09e66c07ff745ca92",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/68a6ae44daa3ef667a448d0bb54d8cc3b5cfdc35/importer-evidence/registries-rest/2026-12-16/6d4f02ce2b297fd6567ed9626e9bbfa27e381e6573cf24a09e66c07ff745ca92"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/68a6ae44daa3ef667a448d0bb54d8cc3b5cfdc35/importer-evidence/registries-rest/2026-12-16/eac8d160d305c7241a70aaa30a312697c7401cced5f8b66dfed2dbfb41961b96",
+      "sha256": "eac8d160d305c7241a70aaa30a312697c7401cced5f8b66dfed2dbfb41961b96",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/68a6ae44daa3ef667a448d0bb54d8cc3b5cfdc35/importer-evidence/registries-rest/2026-12-16/eac8d160d305c7241a70aaa30a312697c7401cced5f8b66dfed2dbfb41961b96"
     },
     {
       "url": "https://raw.githubusercontent.com/aws/aws-lambda-go/94b293d025d43f70a10a4ec57c19967a8b80b007/go.mod",
@@ -259299,6 +259321,13 @@
       {
         "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2025-0056",
         "sha256": "a06733cc7523d1fdf9452ff74af09c3e07cc43dfeedf66146fbfe3e6452b7eb3",
+        "pointer": "/id"
+      }
+    ],
+    "rust.crate.aes-ctr.unmaintained": [
+      {
+        "url": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0061",
+        "sha256": "eac8d160d305c7241a70aaa30a312697c7401cced5f8b66dfed2dbfb41961b96",
         "pointer": "/id"
       }
     ],
