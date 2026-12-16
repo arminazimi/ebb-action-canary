@@ -12147,10 +12147,70 @@
       "sha256": "3771788b4eafda43386aabd8031b3104ac56b46e1d9f8223ca9fffe9d2f377f3"
     },
     {
+      "url": "https://packagist.org/packages/10up/wp-minions",
+      "sha256": "8737f383e8612b892da931139e6dc66cfad1b31030c791771d8ae1d3da1a1e3d",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/24slides/laravel-saml2",
+      "sha256": "786704663183fc4c43f394a66050b6dd71c480423d60385543ee030b8667a8c1",
+      "at": "2026-12-16"
+    },
+    {
       "url": "https://packagist.org/packages/24slides/laravel-saml2.json",
       "at": "2026-12-09",
       "finalUrl": "https://packagist.org/packages/24slides/laravel-saml2.json",
       "sha256": "8637954819c61205e2fc3a034cd2d47be08ae16c06269e13a6619e1d78bf913f"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/google-places-library",
+      "sha256": "df35e68661820b3af9cbeb9d77b1475128015ad7e9b947987c86132e5cf6df89",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-arrayquery-component",
+      "sha256": "8fe38250b7a4b85fc9a138f02f47f549ae09eb5267b86666eb4c7ce14a263d9a",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-chartjs-widget",
+      "sha256": "47e7ee4974df758c254ca7003576746ef19a16db8f23cbdb4d12439bb3d86975",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-ckeditor-widget",
+      "sha256": "4901e4ebc9fbb492418abe71ab82b0a16bc3d17c92e655573e5b912946e4a1b1",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-date-picker-widget",
+      "sha256": "4dc807c0edf0919354a35065478dec9304d0f0fbbd99529394bae1c33896c18a",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-date-time-picker-widget",
+      "sha256": "5bb8405097d1583f125526f8eab1236684db0b9c068071b21aaf7304707900e8",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-dosamigos-asset-bundle",
+      "sha256": "96a60ef3d988b13d826c82ee2d060ac766951bcc62b6af945c2fee64b5f6b1f7",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-editable-widget",
+      "sha256": "24ae18477e0887a60cafffa7a25a384dca7219ea3f206f830fca49df958edec5",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/2amigos/yii2-file-upload-widget",
+      "sha256": "5f696d77facde456ce1084661e668037d910a14d359af82ba608863e9ba84d56",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://packagist.org/packages/acquia/memcache-settings",
+      "sha256": "99570baffd568f77a86f1da494eb4cdfa39bd0d6074e8b55400f6c622b55be58",
+      "at": "2026-12-16"
     },
     {
       "url": "https://packagist.org/packages/acquia/memcache-settings.json",
@@ -12159,16 +12219,31 @@
       "sha256": "db27027b3aef3e8a94365326484a30e77f5e99c7f81e7236dfca940130a2cf02"
     },
     {
+      "url": "https://packagist.org/packages/alleyinteractive/wp-command-palette",
+      "sha256": "c9ac0c6d35fe8a60d733a3d3ea1dba49e8a210d6898905211dcbcafdbb5f2f73",
+      "at": "2026-12-16"
+    },
+    {
       "url": "https://packagist.org/packages/alleyinteractive/wp-command-palette.json",
       "at": "2026-12-09",
       "finalUrl": "https://packagist.org/packages/alleyinteractive/wp-command-palette.json",
       "sha256": "c8f6a036d1d167ec7e990a2e172a9f6b7044940adc07742c77caf0bd717f28d2"
     },
     {
+      "url": "https://packagist.org/packages/apache/log4php",
+      "sha256": "74c6fd25b68e30389a9670fb23aa0a3aec4756ba82cdaf50a79b191c82279902",
+      "at": "2026-12-16"
+    },
+    {
       "url": "https://packagist.org/packages/apache/log4php.json",
       "at": "2026-12-09",
       "finalUrl": "https://packagist.org/packages/apache/log4php.json",
       "sha256": "188cd67c038dde46be95c11594c8dd4cf062a1eeb58727d8ecd1173b41d76be1"
+    },
+    {
+      "url": "https://packagist.org/packages/appwrite/php-clamav",
+      "sha256": "9ca926028b3bed991a79bd2668fc2f50dff2fcf863f3acfe394a56e496315a8f",
+      "at": "2026-12-16"
     },
     {
       "url": "https://packagist.org/packages/appwrite/php-clamav.json",
@@ -13479,9 +13554,8 @@
     },
     {
       "url": "https://packagist.org/packages/scaler-tech/laravel-saml2.json",
-      "at": "2026-12-09",
-      "finalUrl": "https://packagist.org/packages/scaler-tech/laravel-saml2.json",
-      "sha256": "3a3acd903a0a6e646f16a68414d43b12611a6f10ea37e6e627a91b49858df0ce"
+      "sha256": "bbcd1166d87086eca52bc319796165282716ba410f8cdac5cbe63f93e68a7752",
+      "at": "2026-12-16"
     },
     {
       "url": "https://packagist.org/packages/scssphp/scssphp.json",
@@ -15902,6 +15976,186 @@
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
       "sha256": "81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/091e47b8c1c55e7ed19e609134c3a2aaab190ca94751afeb916ad9ca95fa6618",
+      "sha256": "091e47b8c1c55e7ed19e609134c3a2aaab190ca94751afeb916ad9ca95fa6618",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/091e47b8c1c55e7ed19e609134c3a2aaab190ca94751afeb916ad9ca95fa6618"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/0a3950cd8b3d4101bc7dec1ec7a8cb847cfdc664f9efcd58f459ba3aa579bebf",
+      "sha256": "0a3950cd8b3d4101bc7dec1ec7a8cb847cfdc664f9efcd58f459ba3aa579bebf",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/0a3950cd8b3d4101bc7dec1ec7a8cb847cfdc664f9efcd58f459ba3aa579bebf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/1b6726556502c932a808ec893c6301ff9ed42efcff2fbeca7b5b48040587e3fe",
+      "sha256": "1b6726556502c932a808ec893c6301ff9ed42efcff2fbeca7b5b48040587e3fe",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/1b6726556502c932a808ec893c6301ff9ed42efcff2fbeca7b5b48040587e3fe"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/24ae18477e0887a60cafffa7a25a384dca7219ea3f206f830fca49df958edec5",
+      "sha256": "24ae18477e0887a60cafffa7a25a384dca7219ea3f206f830fca49df958edec5",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/24ae18477e0887a60cafffa7a25a384dca7219ea3f206f830fca49df958edec5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/3ad529f3b36dcac810bfdc485a19be3a749899a1554b786063e2f78122697991",
+      "sha256": "3ad529f3b36dcac810bfdc485a19be3a749899a1554b786063e2f78122697991",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/3ad529f3b36dcac810bfdc485a19be3a749899a1554b786063e2f78122697991"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/412c2690105481dfb49a22274e256e499133297536b32f1e1c20236e3cc90895",
+      "sha256": "412c2690105481dfb49a22274e256e499133297536b32f1e1c20236e3cc90895",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/412c2690105481dfb49a22274e256e499133297536b32f1e1c20236e3cc90895"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/47e7ee4974df758c254ca7003576746ef19a16db8f23cbdb4d12439bb3d86975",
+      "sha256": "47e7ee4974df758c254ca7003576746ef19a16db8f23cbdb4d12439bb3d86975",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/47e7ee4974df758c254ca7003576746ef19a16db8f23cbdb4d12439bb3d86975"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/4901e4ebc9fbb492418abe71ab82b0a16bc3d17c92e655573e5b912946e4a1b1",
+      "sha256": "4901e4ebc9fbb492418abe71ab82b0a16bc3d17c92e655573e5b912946e4a1b1",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/4901e4ebc9fbb492418abe71ab82b0a16bc3d17c92e655573e5b912946e4a1b1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/4dc807c0edf0919354a35065478dec9304d0f0fbbd99529394bae1c33896c18a",
+      "sha256": "4dc807c0edf0919354a35065478dec9304d0f0fbbd99529394bae1c33896c18a",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/4dc807c0edf0919354a35065478dec9304d0f0fbbd99529394bae1c33896c18a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5bb8405097d1583f125526f8eab1236684db0b9c068071b21aaf7304707900e8",
+      "sha256": "5bb8405097d1583f125526f8eab1236684db0b9c068071b21aaf7304707900e8",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5bb8405097d1583f125526f8eab1236684db0b9c068071b21aaf7304707900e8"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5ca61985d03c01e16c1eb9c5bdc35cac71805ebd0ba70da819cb232fa1f5a53d",
+      "sha256": "5ca61985d03c01e16c1eb9c5bdc35cac71805ebd0ba70da819cb232fa1f5a53d",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5ca61985d03c01e16c1eb9c5bdc35cac71805ebd0ba70da819cb232fa1f5a53d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5d1d0080a0647fb980265c8bf7a78ec62179970f89b88554931080dea8882ea5",
+      "sha256": "5d1d0080a0647fb980265c8bf7a78ec62179970f89b88554931080dea8882ea5",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5d1d0080a0647fb980265c8bf7a78ec62179970f89b88554931080dea8882ea5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5f696d77facde456ce1084661e668037d910a14d359af82ba608863e9ba84d56",
+      "sha256": "5f696d77facde456ce1084661e668037d910a14d359af82ba608863e9ba84d56",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5f696d77facde456ce1084661e668037d910a14d359af82ba608863e9ba84d56"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/74c6fd25b68e30389a9670fb23aa0a3aec4756ba82cdaf50a79b191c82279902",
+      "sha256": "74c6fd25b68e30389a9670fb23aa0a3aec4756ba82cdaf50a79b191c82279902",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/74c6fd25b68e30389a9670fb23aa0a3aec4756ba82cdaf50a79b191c82279902"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/75675d56496abfff13cdc76a03b6d2468adf832b8d9ecfb9eac8f4321838a298",
+      "sha256": "75675d56496abfff13cdc76a03b6d2468adf832b8d9ecfb9eac8f4321838a298",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/75675d56496abfff13cdc76a03b6d2468adf832b8d9ecfb9eac8f4321838a298"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/786704663183fc4c43f394a66050b6dd71c480423d60385543ee030b8667a8c1",
+      "sha256": "786704663183fc4c43f394a66050b6dd71c480423d60385543ee030b8667a8c1",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/786704663183fc4c43f394a66050b6dd71c480423d60385543ee030b8667a8c1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/8737f383e8612b892da931139e6dc66cfad1b31030c791771d8ae1d3da1a1e3d",
+      "sha256": "8737f383e8612b892da931139e6dc66cfad1b31030c791771d8ae1d3da1a1e3d",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/8737f383e8612b892da931139e6dc66cfad1b31030c791771d8ae1d3da1a1e3d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/8fe38250b7a4b85fc9a138f02f47f549ae09eb5267b86666eb4c7ce14a263d9a",
+      "sha256": "8fe38250b7a4b85fc9a138f02f47f549ae09eb5267b86666eb4c7ce14a263d9a",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/8fe38250b7a4b85fc9a138f02f47f549ae09eb5267b86666eb4c7ce14a263d9a"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/932e1f149092e9477859485e00c359a0c4b5ef028817e232a8c758cb2cb03457",
+      "sha256": "932e1f149092e9477859485e00c359a0c4b5ef028817e232a8c758cb2cb03457",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/932e1f149092e9477859485e00c359a0c4b5ef028817e232a8c758cb2cb03457"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/96a60ef3d988b13d826c82ee2d060ac766951bcc62b6af945c2fee64b5f6b1f7",
+      "sha256": "96a60ef3d988b13d826c82ee2d060ac766951bcc62b6af945c2fee64b5f6b1f7",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/96a60ef3d988b13d826c82ee2d060ac766951bcc62b6af945c2fee64b5f6b1f7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9846bf34719313676be7ce2ab366de6674ea11403890d3694c700fe3140c23c1",
+      "sha256": "9846bf34719313676be7ce2ab366de6674ea11403890d3694c700fe3140c23c1",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9846bf34719313676be7ce2ab366de6674ea11403890d3694c700fe3140c23c1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/99570baffd568f77a86f1da494eb4cdfa39bd0d6074e8b55400f6c622b55be58",
+      "sha256": "99570baffd568f77a86f1da494eb4cdfa39bd0d6074e8b55400f6c622b55be58",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/99570baffd568f77a86f1da494eb4cdfa39bd0d6074e8b55400f6c622b55be58"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9ca926028b3bed991a79bd2668fc2f50dff2fcf863f3acfe394a56e496315a8f",
+      "sha256": "9ca926028b3bed991a79bd2668fc2f50dff2fcf863f3acfe394a56e496315a8f",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9ca926028b3bed991a79bd2668fc2f50dff2fcf863f3acfe394a56e496315a8f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9fdc8463c834215d3d57ad36cfd9b9375293f2ae2f01957f81cff462de39a7c9",
+      "sha256": "9fdc8463c834215d3d57ad36cfd9b9375293f2ae2f01957f81cff462de39a7c9",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9fdc8463c834215d3d57ad36cfd9b9375293f2ae2f01957f81cff462de39a7c9"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/a60f5af365b7280bb37689293fcc1768b249433a0af087bfc6828b5c4af535cd",
+      "sha256": "a60f5af365b7280bb37689293fcc1768b249433a0af087bfc6828b5c4af535cd",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/a60f5af365b7280bb37689293fcc1768b249433a0af087bfc6828b5c4af535cd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/ba0c3404b8debbf9014789686097ff1419abf38e596624ee0989237f0e92fcca",
+      "sha256": "ba0c3404b8debbf9014789686097ff1419abf38e596624ee0989237f0e92fcca",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/ba0c3404b8debbf9014789686097ff1419abf38e596624ee0989237f0e92fcca"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/bcd0b6cefbed1b75d9db0d40ff23a596ffc241e069ac702e666860bec524d0c7",
+      "sha256": "bcd0b6cefbed1b75d9db0d40ff23a596ffc241e069ac702e666860bec524d0c7",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/bcd0b6cefbed1b75d9db0d40ff23a596ffc241e069ac702e666860bec524d0c7"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/c58b11cb76d12af66e76992374526da0c70597f446d0b3e5a60d6873feb10aba",
+      "sha256": "c58b11cb76d12af66e76992374526da0c70597f446d0b3e5a60d6873feb10aba",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/c58b11cb76d12af66e76992374526da0c70597f446d0b3e5a60d6873feb10aba"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/c9ac0c6d35fe8a60d733a3d3ea1dba49e8a210d6898905211dcbcafdbb5f2f73",
+      "sha256": "c9ac0c6d35fe8a60d733a3d3ea1dba49e8a210d6898905211dcbcafdbb5f2f73",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/c9ac0c6d35fe8a60d733a3d3ea1dba49e8a210d6898905211dcbcafdbb5f2f73"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/df35e68661820b3af9cbeb9d77b1475128015ad7e9b947987c86132e5cf6df89",
+      "sha256": "df35e68661820b3af9cbeb9d77b1475128015ad7e9b947987c86132e5cf6df89",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/df35e68661820b3af9cbeb9d77b1475128015ad7e9b947987c86132e5cf6df89"
     },
     {
       "url": "https://raw.githubusercontent.com/aws/aws-lambda-go/94b293d025d43f70a10a4ec57c19967a8b80b007/go.mod",
@@ -26787,6 +27041,81 @@
       "at": "2026-12-09",
       "finalUrl": "https://registry.npmjs.org/zod-to-json-schema",
       "sha256": "d943642aaa508cd2fb2e2036d0873890f5d7d0c96b683f7963dcc8622ba8b328"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/10up/wp-minions.json",
+      "sha256": "091e47b8c1c55e7ed19e609134c3a2aaab190ca94751afeb916ad9ca95fa6618",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/24slides/laravel-saml2.json",
+      "sha256": "bcd0b6cefbed1b75d9db0d40ff23a596ffc241e069ac702e666860bec524d0c7",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/google-places-library.json",
+      "sha256": "9846bf34719313676be7ce2ab366de6674ea11403890d3694c700fe3140c23c1",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-arrayquery-component.json",
+      "sha256": "75675d56496abfff13cdc76a03b6d2468adf832b8d9ecfb9eac8f4321838a298",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-chartjs-widget.json",
+      "sha256": "0a3950cd8b3d4101bc7dec1ec7a8cb847cfdc664f9efcd58f459ba3aa579bebf",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-ckeditor-widget.json",
+      "sha256": "412c2690105481dfb49a22274e256e499133297536b32f1e1c20236e3cc90895",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-date-picker-widget.json",
+      "sha256": "3ad529f3b36dcac810bfdc485a19be3a749899a1554b786063e2f78122697991",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-date-time-picker-widget.json",
+      "sha256": "a60f5af365b7280bb37689293fcc1768b249433a0af087bfc6828b5c4af535cd",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-dosamigos-asset-bundle.json",
+      "sha256": "1b6726556502c932a808ec893c6301ff9ed42efcff2fbeca7b5b48040587e3fe",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-editable-widget.json",
+      "sha256": "ba0c3404b8debbf9014789686097ff1419abf38e596624ee0989237f0e92fcca",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/2amigos/yii2-file-upload-widget.json",
+      "sha256": "5d1d0080a0647fb980265c8bf7a78ec62179970f89b88554931080dea8882ea5",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/acquia/memcache-settings.json",
+      "sha256": "5ca61985d03c01e16c1eb9c5bdc35cac71805ebd0ba70da819cb232fa1f5a53d",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/alleyinteractive/wp-command-palette.json",
+      "sha256": "932e1f149092e9477859485e00c359a0c4b5ef028817e232a8c758cb2cb03457",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/apache/log4php.json",
+      "sha256": "c58b11cb76d12af66e76992374526da0c70597f446d0b3e5a60d6873feb10aba",
+      "at": "2026-12-16"
+    },
+    {
+      "url": "https://repo.packagist.org/p2/appwrite/php-clamav.json",
+      "sha256": "9fdc8463c834215d3d57ad36cfd9b9375293f2ae2f01957f81cff462de39a7c9",
+      "at": "2026-12-16"
     },
     {
       "url": "https://repo.packagist.org/p2/blablacar/redis-client.json",
@@ -257384,39 +257713,109 @@
         "pointer": "/versions/0.6.2/deprecated"
       }
     ],
+    "php.package.10up.wp-minions.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/10up/wp-minions.json",
+        "sha256": "091e47b8c1c55e7ed19e609134c3a2aaab190ca94751afeb916ad9ca95fa6618",
+        "pointer": "/packages/10up~1wp-minions/0/abandoned"
+      }
+    ],
     "php.package.24slides.laravel-saml2.abandoned": [
       {
-        "url": "https://packagist.org/packages/24slides/laravel-saml2.json",
-        "sha256": "8637954819c61205e2fc3a034cd2d47be08ae16c06269e13a6619e1d78bf913f",
-        "pointer": "/package/abandoned"
+        "url": "https://repo.packagist.org/p2/24slides/laravel-saml2.json",
+        "sha256": "bcd0b6cefbed1b75d9db0d40ff23a596ffc241e069ac702e666860bec524d0c7",
+        "pointer": "/packages/24slides~1laravel-saml2/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.google-places-library.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/google-places-library.json",
+        "sha256": "9846bf34719313676be7ce2ab366de6674ea11403890d3694c700fe3140c23c1",
+        "pointer": "/packages/2amigos~1google-places-library/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-arrayquery-component.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-arrayquery-component.json",
+        "sha256": "75675d56496abfff13cdc76a03b6d2468adf832b8d9ecfb9eac8f4321838a298",
+        "pointer": "/packages/2amigos~1yii2-arrayquery-component/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-chartjs-widget.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-chartjs-widget.json",
+        "sha256": "0a3950cd8b3d4101bc7dec1ec7a8cb847cfdc664f9efcd58f459ba3aa579bebf",
+        "pointer": "/packages/2amigos~1yii2-chartjs-widget/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-ckeditor-widget.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-ckeditor-widget.json",
+        "sha256": "412c2690105481dfb49a22274e256e499133297536b32f1e1c20236e3cc90895",
+        "pointer": "/packages/2amigos~1yii2-ckeditor-widget/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-date-picker-widget.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-date-picker-widget.json",
+        "sha256": "3ad529f3b36dcac810bfdc485a19be3a749899a1554b786063e2f78122697991",
+        "pointer": "/packages/2amigos~1yii2-date-picker-widget/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-date-time-picker-widget.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-date-time-picker-widget.json",
+        "sha256": "a60f5af365b7280bb37689293fcc1768b249433a0af087bfc6828b5c4af535cd",
+        "pointer": "/packages/2amigos~1yii2-date-time-picker-widget/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-dosamigos-asset-bundle.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-dosamigos-asset-bundle.json",
+        "sha256": "1b6726556502c932a808ec893c6301ff9ed42efcff2fbeca7b5b48040587e3fe",
+        "pointer": "/packages/2amigos~1yii2-dosamigos-asset-bundle/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-editable-widget.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-editable-widget.json",
+        "sha256": "ba0c3404b8debbf9014789686097ff1419abf38e596624ee0989237f0e92fcca",
+        "pointer": "/packages/2amigos~1yii2-editable-widget/0/abandoned"
+      }
+    ],
+    "php.package.2amigos.yii2-file-upload-widget.abandoned": [
+      {
+        "url": "https://repo.packagist.org/p2/2amigos/yii2-file-upload-widget.json",
+        "sha256": "5d1d0080a0647fb980265c8bf7a78ec62179970f89b88554931080dea8882ea5",
+        "pointer": "/packages/2amigos~1yii2-file-upload-widget/0/abandoned"
       }
     ],
     "php.package.acquia.memcache-settings.abandoned": [
       {
-        "url": "https://packagist.org/packages/acquia/memcache-settings.json",
-        "sha256": "db27027b3aef3e8a94365326484a30e77f5e99c7f81e7236dfca940130a2cf02",
-        "pointer": "/package/abandoned"
+        "url": "https://repo.packagist.org/p2/acquia/memcache-settings.json",
+        "sha256": "5ca61985d03c01e16c1eb9c5bdc35cac71805ebd0ba70da819cb232fa1f5a53d",
+        "pointer": "/packages/acquia~1memcache-settings/0/abandoned"
       }
     ],
     "php.package.alleyinteractive.wp-command-palette.abandoned": [
       {
-        "url": "https://packagist.org/packages/alleyinteractive/wp-command-palette.json",
-        "sha256": "c8f6a036d1d167ec7e990a2e172a9f6b7044940adc07742c77caf0bd717f28d2",
-        "pointer": "/package/abandoned"
+        "url": "https://repo.packagist.org/p2/alleyinteractive/wp-command-palette.json",
+        "sha256": "932e1f149092e9477859485e00c359a0c4b5ef028817e232a8c758cb2cb03457",
+        "pointer": "/packages/alleyinteractive~1wp-command-palette/0/abandoned"
       }
     ],
     "php.package.apache.log4php.abandoned": [
       {
-        "url": "https://packagist.org/packages/apache/log4php.json",
-        "sha256": "188cd67c038dde46be95c11594c8dd4cf062a1eeb58727d8ecd1173b41d76be1",
-        "pointer": "/package/abandoned"
+        "url": "https://repo.packagist.org/p2/apache/log4php.json",
+        "sha256": "c58b11cb76d12af66e76992374526da0c70597f446d0b3e5a60d6873feb10aba",
+        "pointer": "/packages/apache~1log4php/0/abandoned"
       }
     ],
     "php.package.appwrite.php-clamav.abandoned": [
       {
-        "url": "https://packagist.org/packages/appwrite/php-clamav.json",
-        "sha256": "828af2c1239647227f3d4ff7b94fbd86e333c177ff0a15c572858eac39150046",
-        "pointer": "/package/abandoned"
+        "url": "https://repo.packagist.org/p2/appwrite/php-clamav.json",
+        "sha256": "9fdc8463c834215d3d57ad36cfd9b9375293f2ae2f01957f81cff462de39a7c9",
+        "pointer": "/packages/appwrite~1php-clamav/0/abandoned"
       }
     ],
     "php.package.aptoma.twig-markdown.abandoned": [

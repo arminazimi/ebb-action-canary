@@ -3568,10 +3568,10 @@
       "percent": 4.35
     },
     "php": {
-      "rules": 239,
+      "rules": 249,
       "candidates": 2879,
-      "covered": 239,
-      "percent": 8.3
+      "covered": 249,
+      "percent": 8.65
     },
     "go": {
       "rules": 200,

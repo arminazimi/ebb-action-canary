@@ -3735,17 +3735,24 @@
       "replacement": "scaler-tech/laravel-saml2",
       "sources": [
         {
-          "title": "24slides/laravel-saml2 official Packagist package metadata",
-          "url": "https://packagist.org/packages/24slides/laravel-saml2.json",
-          "accessedAt": "2026-12-09",
-          "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8637954819c61205e2fc3a034cd2d47be08ae16c06269e13a6619e1d78bf913f.snapshot"
+          "title": "24slides/laravel-saml2 on Packagist",
+          "url": "https://packagist.org/packages/24slides/laravel-saml2",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/786704663183fc4c43f394a66050b6dd71c480423d60385543ee030b8667a8c1",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "24slides/laravel-saml2 Composer metadata",
+          "url": "https://repo.packagist.org/p2/24slides/laravel-saml2.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/bcd0b6cefbed1b75d9db0d40ff23a596ffc241e069ac702e666860bec524d0c7",
+          "archivedAt": "2026-12-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "claude-agent"
         ],
@@ -3755,73 +3762,78 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/24slides/laravel-saml2.json",
+        "checkedAt": "2026-12-16"
+      },
       "replacements": [
         {
           "name": "scaler-tech/laravel-saml2",
@@ -3831,12 +3843,7 @@
       ],
       "singleSource": {
         "reason": "sole-publisher",
-        "note": "Packagist publishes the package-level abandonment flag in its registry metadata."
-      },
-      "noDeadline": {
-        "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/24slides/laravel-saml2.json",
-        "checkedAt": "2026-12-09"
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
       }
     },
     {
@@ -3850,17 +3857,24 @@
       "severity": "high",
       "sources": [
         {
-          "title": "acquia/memcache-settings official Packagist package metadata",
-          "url": "https://packagist.org/packages/acquia/memcache-settings.json",
-          "accessedAt": "2026-12-09",
-          "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/db27027b3aef3e8a94365326484a30e77f5e99c7f81e7236dfca940130a2cf02.snapshot"
+          "title": "acquia/memcache-settings on Packagist",
+          "url": "https://packagist.org/packages/acquia/memcache-settings",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/99570baffd568f77a86f1da494eb4cdfa39bd0d6074e8b55400f6c622b55be58",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "acquia/memcache-settings Composer metadata",
+          "url": "https://repo.packagist.org/p2/acquia/memcache-settings.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5ca61985d03c01e16c1eb9c5bdc35cac71805ebd0ba70da819cb232fa1f5a53d",
+          "archivedAt": "2026-12-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "claude-agent"
         ],
@@ -3870,85 +3884,85 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Packagist publishes the package-level abandonment flag in its registry metadata."
-      },
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/acquia/memcache-settings.json",
-        "checkedAt": "2026-12-09"
+        "source": "https://repo.packagist.org/p2/acquia/memcache-settings.json",
+        "checkedAt": "2026-12-16"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/acquia/memcache-settings.json"
+        "source": "https://repo.packagist.org/p2/acquia/memcache-settings.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
       }
     },
     {
@@ -3962,17 +3976,24 @@
       "severity": "high",
       "sources": [
         {
-          "title": "alleyinteractive/wp-command-palette official Packagist package metadata",
-          "url": "https://packagist.org/packages/alleyinteractive/wp-command-palette.json",
-          "accessedAt": "2026-12-09",
-          "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/c8f6a036d1d167ec7e990a2e172a9f6b7044940adc07742c77caf0bd717f28d2.snapshot"
+          "title": "alleyinteractive/wp-command-palette on Packagist",
+          "url": "https://packagist.org/packages/alleyinteractive/wp-command-palette",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/c9ac0c6d35fe8a60d733a3d3ea1dba49e8a210d6898905211dcbcafdbb5f2f73",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "alleyinteractive/wp-command-palette Composer metadata",
+          "url": "https://repo.packagist.org/p2/alleyinteractive/wp-command-palette.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/932e1f149092e9477859485e00c359a0c4b5ef028817e232a8c758cb2cb03457",
+          "archivedAt": "2026-12-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "claude-agent"
         ],
@@ -3982,85 +4003,85 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Packagist publishes the package-level abandonment flag in its registry metadata."
-      },
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/alleyinteractive/wp-command-palette.json",
-        "checkedAt": "2026-12-09"
+        "source": "https://repo.packagist.org/p2/alleyinteractive/wp-command-palette.json",
+        "checkedAt": "2026-12-16"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/alleyinteractive/wp-command-palette.json"
+        "source": "https://repo.packagist.org/p2/alleyinteractive/wp-command-palette.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
       }
     },
     {
@@ -4074,17 +4095,24 @@
       "severity": "high",
       "sources": [
         {
-          "title": "apache/log4php official Packagist package metadata",
-          "url": "https://packagist.org/packages/apache/log4php.json",
-          "accessedAt": "2026-12-09",
-          "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/188cd67c038dde46be95c11594c8dd4cf062a1eeb58727d8ecd1173b41d76be1.snapshot"
+          "title": "apache/log4php on Packagist",
+          "url": "https://packagist.org/packages/apache/log4php",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/74c6fd25b68e30389a9670fb23aa0a3aec4756ba82cdaf50a79b191c82279902",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "apache/log4php Composer metadata",
+          "url": "https://repo.packagist.org/p2/apache/log4php.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/c58b11cb76d12af66e76992374526da0c70597f446d0b3e5a60d6873feb10aba",
+          "archivedAt": "2026-12-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "claude-agent"
         ],
@@ -4094,85 +4122,85 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Packagist publishes the package-level abandonment flag in its registry metadata."
-      },
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/apache/log4php.json",
-        "checkedAt": "2026-12-09"
+        "source": "https://repo.packagist.org/p2/apache/log4php.json",
+        "checkedAt": "2026-12-16"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/apache/log4php.json"
+        "source": "https://repo.packagist.org/p2/apache/log4php.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
       }
     },
     {
@@ -4186,17 +4214,24 @@
       "severity": "high",
       "sources": [
         {
-          "title": "appwrite/php-clamav official Packagist package metadata",
-          "url": "https://packagist.org/packages/appwrite/php-clamav.json",
-          "accessedAt": "2026-12-09",
-          "archivedAt": "2026-12-09",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/828af2c1239647227f3d4ff7b94fbd86e333c177ff0a15c572858eac39150046.snapshot"
+          "title": "appwrite/php-clamav on Packagist",
+          "url": "https://packagist.org/packages/appwrite/php-clamav",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9ca926028b3bed991a79bd2668fc2f50dff2fcf863f3acfe394a56e496315a8f",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "appwrite/php-clamav Composer metadata",
+          "url": "https://repo.packagist.org/p2/appwrite/php-clamav.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9fdc8463c834215d3d57ad36cfd9b9375293f2ae2f01957f81cff462de39a7c9",
+          "archivedAt": "2026-12-16"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
         "reviewers": [
           "claude-agent"
         ],
@@ -4206,85 +4241,85 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
           }
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "Packagist publishes the package-level abandonment flag in its registry metadata."
-      },
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://packagist.org/packages/appwrite/php-clamav.json",
-        "checkedAt": "2026-12-09"
+        "source": "https://repo.packagist.org/p2/appwrite/php-clamav.json",
+        "checkedAt": "2026-12-16"
       },
       "noSuccessor": {
         "reason": "vendor-names-none",
-        "source": "https://packagist.org/packages/appwrite/php-clamav.json"
+        "source": "https://repo.packagist.org/p2/appwrite/php-clamav.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
       }
     },
     {
@@ -30188,6 +30223,1166 @@
       },
       "confidence": "confirmed",
       "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review."
+    },
+    {
+      "id": "php.package.10up.wp-minions.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/10up/wp-minions",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "10up/wp-minions is abandoned",
+      "summary": "Packagist marks 10up/wp-minions as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "10up/wp-minions on Packagist",
+          "url": "https://packagist.org/packages/10up/wp-minions",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/8737f383e8612b892da931139e6dc66cfad1b31030c791771d8ae1d3da1a1e3d",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "10up/wp-minions Composer metadata",
+          "url": "https://repo.packagist.org/p2/10up/wp-minions.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/091e47b8c1c55e7ed19e609134c3a2aaab190ca94751afeb916ad9ca95fa6618",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/10up/wp-minions.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/10up/wp-minions.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.google-places-library.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/google-places-library",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/google-places-library is abandoned",
+      "summary": "Packagist marks 2amigos/google-places-library as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/google-places-library on Packagist",
+          "url": "https://packagist.org/packages/2amigos/google-places-library",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/df35e68661820b3af9cbeb9d77b1475128015ad7e9b947987c86132e5cf6df89",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/google-places-library Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/google-places-library.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/9846bf34719313676be7ce2ab366de6674ea11403890d3694c700fe3140c23c1",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/google-places-library.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/google-places-library.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-arrayquery-component.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-arrayquery-component",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-arrayquery-component is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-arrayquery-component as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-arrayquery-component on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-arrayquery-component",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/8fe38250b7a4b85fc9a138f02f47f549ae09eb5267b86666eb4c7ce14a263d9a",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-arrayquery-component Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-arrayquery-component.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/75675d56496abfff13cdc76a03b6d2468adf832b8d9ecfb9eac8f4321838a298",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-arrayquery-component.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-arrayquery-component.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-chartjs-widget.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-chartjs-widget",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-chartjs-widget is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-chartjs-widget as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-chartjs-widget on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-chartjs-widget",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/47e7ee4974df758c254ca7003576746ef19a16db8f23cbdb4d12439bb3d86975",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-chartjs-widget Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-chartjs-widget.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/0a3950cd8b3d4101bc7dec1ec7a8cb847cfdc664f9efcd58f459ba3aa579bebf",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-chartjs-widget.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-chartjs-widget.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-ckeditor-widget.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-ckeditor-widget",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-ckeditor-widget is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-ckeditor-widget as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-ckeditor-widget on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-ckeditor-widget",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/4901e4ebc9fbb492418abe71ab82b0a16bc3d17c92e655573e5b912946e4a1b1",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-ckeditor-widget Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-ckeditor-widget.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/412c2690105481dfb49a22274e256e499133297536b32f1e1c20236e3cc90895",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-ckeditor-widget.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-ckeditor-widget.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-date-picker-widget.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-date-picker-widget",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-date-picker-widget is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-date-picker-widget as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-date-picker-widget on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-date-picker-widget",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/4dc807c0edf0919354a35065478dec9304d0f0fbbd99529394bae1c33896c18a",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-date-picker-widget Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-date-picker-widget.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/3ad529f3b36dcac810bfdc485a19be3a749899a1554b786063e2f78122697991",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-date-picker-widget.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-date-picker-widget.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-date-time-picker-widget.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-date-time-picker-widget",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-date-time-picker-widget is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-date-time-picker-widget as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-date-time-picker-widget on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-date-time-picker-widget",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5bb8405097d1583f125526f8eab1236684db0b9c068071b21aaf7304707900e8",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-date-time-picker-widget Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-date-time-picker-widget.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/a60f5af365b7280bb37689293fcc1768b249433a0af087bfc6828b5c4af535cd",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-date-time-picker-widget.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-date-time-picker-widget.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-dosamigos-asset-bundle.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-dosamigos-asset-bundle",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-dosamigos-asset-bundle is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-dosamigos-asset-bundle as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-dosamigos-asset-bundle on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-dosamigos-asset-bundle",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/96a60ef3d988b13d826c82ee2d060ac766951bcc62b6af945c2fee64b5f6b1f7",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-dosamigos-asset-bundle Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-dosamigos-asset-bundle.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/1b6726556502c932a808ec893c6301ff9ed42efcff2fbeca7b5b48040587e3fe",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-dosamigos-asset-bundle.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-dosamigos-asset-bundle.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-editable-widget.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-editable-widget",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-editable-widget is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-editable-widget as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-editable-widget on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-editable-widget",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/24ae18477e0887a60cafffa7a25a384dca7219ea3f206f830fca49df958edec5",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-editable-widget Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-editable-widget.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/ba0c3404b8debbf9014789686097ff1419abf38e596624ee0989237f0e92fcca",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-editable-widget.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-editable-widget.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
+    },
+    {
+      "id": "php.package.2amigos.yii2-file-upload-widget.abandoned",
+      "ecosystem": "php",
+      "purl": "pkg:composer/2amigos/yii2-file-upload-widget",
+      "vers": "vers:composer/*",
+      "event": "deprecated",
+      "title": "2amigos/yii2-file-upload-widget is abandoned",
+      "summary": "Packagist marks 2amigos/yii2-file-upload-widget as abandoned and no longer maintained.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "2amigos/yii2-file-upload-widget on Packagist",
+          "url": "https://packagist.org/packages/2amigos/yii2-file-upload-widget",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5f696d77facde456ce1084661e668037d910a14d359af82ba608863e9ba84d56",
+          "archivedAt": "2026-12-16"
+        },
+        {
+          "title": "2amigos/yii2-file-upload-widget Composer metadata",
+          "url": "https://repo.packagist.org/p2/2amigos/yii2-file-upload-widget.json",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/arminazimi/ebb-pipeline-proof/0f25159367e6d9286ec1eae49af2e48968f0fe74/importer-evidence/registries-rest/2026-12-16/5d1d0080a0647fb980265c8bf7a78ec62179970f89b88554931080dea8882ea5",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-16",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@9",
+        "method": "imported",
+        "importer": "php-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-16",
+            "tool": "ebb-gates-authority@9"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-file-upload-widget.json",
+        "checkedAt": "2026-12-16"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.packagist.org/p2/2amigos/yii2-file-upload-widget.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
+      }
     }
   ]
 }
