@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 49839525932,
+  "lastRun": 50044269336,
   "events": [
     {
       "at": "2026-12-13T23:08:03.027Z",
@@ -55,10 +55,28 @@
       "reasons": [
         "publisher spike: kubernetes/feature-gate"
       ]
+    },
+    {
+      "at": "2026-12-17T14:50:05.227Z",
+      "run": "50044269336",
+      "event": "dropped",
+      "hash": "145aeeb3e9f8eda11b176dc8b18491fcc7db20d2412e1e8da40a788387720ee1",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
+    },
+    {
+      "at": "2026-12-17T14:50:05.227Z",
+      "run": "50044269336",
+      "event": "held",
+      "hash": "145aeeb3e9f8eda11b176dc8b18491fcc7db20d2412e1e8da40a788387720ee1",
+      "reasons": [
+        "publisher spike: kubernetes/feature-gate"
+      ]
     }
   ],
   "pending": {
-    "hash": "0f5a80921bff7f67838e1dd17b0826b9c9104a0da2fa0ca196ac106eb3b97f8c",
-    "confirmed": true
+    "hash": "145aeeb3e9f8eda11b176dc8b18491fcc7db20d2412e1e8da40a788387720ee1",
+    "confirmed": false
   }
 }
