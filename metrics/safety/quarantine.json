@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 50044269336,
+  "lastRun": 50284079452,
   "events": [
     {
       "at": "2026-12-15T00:47:29.994Z",
@@ -53,10 +53,23 @@
         "publisher spike: %40react-navigation",
         "publisher spike: registry.npmjs.org"
       ]
+    },
+    {
+      "at": "2026-12-18T14:26:20.921Z",
+      "run": "50284079452",
+      "event": "confirmed",
+      "hash": "b182303074ac2917971881f8c68decdfd6d13e1aa920b3921ab072f5a097a2ab",
+      "reasons": [
+        "publisher spike: %40azure",
+        "publisher spike: %40eslint-react",
+        "publisher spike: %40hapi",
+        "publisher spike: %40react-navigation",
+        "publisher spike: registry.npmjs.org"
+      ]
     }
   ],
   "pending": {
     "hash": "b182303074ac2917971881f8c68decdfd6d13e1aa920b3921ab072f5a097a2ab",
-    "confirmed": false
+    "confirmed": true
   }
 }
