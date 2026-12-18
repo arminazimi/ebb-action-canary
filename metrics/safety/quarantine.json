@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 50044269336,
+  "lastRun": 50284079452,
   "events": [
     {
       "at": "2026-12-13T23:08:03.449Z",
@@ -100,10 +100,28 @@
       "reasons": [
         "publisher spike: pypi.org"
       ]
+    },
+    {
+      "at": "2026-12-18T14:26:52.365Z",
+      "run": "50284079452",
+      "event": "dropped",
+      "hash": "e729c652245ec97f5b1022129507d13e604a7b89987b312b1a13d3593228a2c6",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
+    },
+    {
+      "at": "2026-12-18T14:26:52.365Z",
+      "run": "50284079452",
+      "event": "held",
+      "hash": "e729c652245ec97f5b1022129507d13e604a7b89987b312b1a13d3593228a2c6",
+      "reasons": [
+        "publisher spike: pypi.org"
+      ]
     }
   ],
   "pending": {
-    "hash": "2d373998ccb3b1cfa644a4ca45d753a20ff5527311368853791388bcf0416773",
+    "hash": "e729c652245ec97f5b1022129507d13e604a7b89987b312b1a13d3593228a2c6",
     "confirmed": false
   }
 }
