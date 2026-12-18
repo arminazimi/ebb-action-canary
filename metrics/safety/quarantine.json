@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 50044269336,
+  "lastRun": 50284079452,
   "events": [
     {
       "at": "2026-12-13T23:09:19.202Z",
@@ -48,6 +48,14 @@
       "event": "held",
       "reasons": [
         "source failure"
+      ]
+    },
+    {
+      "at": "2026-12-18T14:26:56.185Z",
+      "run": "50284079452",
+      "event": "held",
+      "reasons": [
+        "empty or failed source"
       ]
     }
   ]
