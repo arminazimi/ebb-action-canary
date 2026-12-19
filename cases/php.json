@@ -1397,6 +1397,16 @@
       "purl": "pkg:composer/2amigos/yii2-editable-widget",
       "version": "1.1.1",
       "rules": ["php.package.2amigos.yii2-editable-widget.abandoned"]
+    },
+    {
+      "purl": "pkg:generic/php",
+      "version": "4.3.11",
+      "rules": ["php.runtime.eol-4.3"]
+    },
+    {
+      "purl": "pkg:generic/php",
+      "version": "4.4.9",
+      "rules": []
     }
   ]
 }

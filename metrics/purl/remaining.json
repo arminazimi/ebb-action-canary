@@ -4079,7 +4079,7 @@
   },
   {
     "purl": "pkg:generic/php",
-    "rules": 15,
+    "rules": 16,
     "reasonClass": "rejected-repository-candidate",
     "reason": "PHP lists this as its source repository, but php-prefixed tags cannot be supplied directly to the semantic-version matcher.",
     "references": [
