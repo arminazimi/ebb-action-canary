@@ -94479,7 +94479,7 @@
       "confidence": "confirmed",
       "sources": [
         {
-          "title": "Microsoft Entity Framework support policy",
+          "title": "Entity Framework Support Policies",
           "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
           "accessedAt": "2026-12-19",
           "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
