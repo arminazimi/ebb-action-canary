@@ -8,6 +8,9 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  EBB_TEST_CONCURRENCY: "4"
+
 permissions:
   contents: read
 
@@ -108,7 +111,9 @@ jobs:
           echo "EBB_FLAKY_HISTORY=$RUNNER_TEMP/flaky/flaky.json" >> "$GITHUB_ENV"
       - name: check
         run: |
+          SECONDS=0
           npm run check
+          echo "CHECK_SECONDS=$SECONDS" >> "$GITHUB_ENV"
           if ! grep -q 'purl-spec pass rate:' "$GITHUB_STEP_SUMMARY"; then
             echo "::error::purl-spec pass rate missing from the job summary"
             exit 1
@@ -119,6 +124,21 @@ jobs:
             exit 1
           fi
           grep 'vers-spec pass rate:' "$GITHUB_STEP_SUMMARY"
+      # The merge commit and its hosted timing only exist after the PR lands.
+      - name: Record the main check time for the test consolidation
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          jq --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg sha "$GITHUB_SHA" --argjson seconds "$CHECK_SECONDS" \
+            '.mainCI = {run: $url, commit: $sha, runner: "ubuntu-latest", node24CheckStepSeconds: $seconds}' \
+            metrics/tests/after-tidy.json > "$RUNNER_TEMP/after-tidy.json"
+          echo "Node 24 check on main: ${CHECK_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: after-tidy
+          path: ${{ runner.temp }}/after-tidy.json
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
         if: ${{ always() && github.event_name == 'push' && env.EBB_FLAKY_HISTORY != '' }}
         with:
@@ -213,7 +233,7 @@ jobs:
           fi
 
           # Run the test suite: only local loopback server requests are possible
-          sudo ip netns exec offline sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" "EBB_OLD_NODE=$EBB_OLD_NODE" npm test
+          sudo ip netns exec offline sudo -u "$USER" env "PATH=$PATH" "HOME=$HOME" "EBB_OLD_NODE=$EBB_OLD_NODE" "EBB_TEST_CONCURRENCY=$EBB_TEST_CONCURRENCY" npm test
 
   # Measures line coverage and publishes it for the README badge. It runs on main only, and holds the
   # only write permission in this workflow: it can push the `badges` branch and nothing else. The badge
@@ -248,6 +268,12 @@ jobs:
           npm run test:coverage
           npm run coverage:badge
           echo "line coverage: $(node -p "require('./coverage/coverage.json').message")" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain module coverage for the release check
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        with:
+          name: module-coverage
+          path: coverage/lcov.info
+          if-no-files-found: error
       - name: Publish the badge
         env:
           GITHUB_TOKEN: ${{ github.token }}

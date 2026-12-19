@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { confidenceOf, isOfficialSource } from "../src/confidence.js";
 import { authorityTool, evidenceGateNames, gateVersion } from "../src/evidence-gates.js";
+import { readFile } from "node:fs/promises";
+import { validateRegistryV2 } from "../src/registry.js";
+import { defaultRuleFiles } from "../src/rule-lint.js";
+import { confidenceIssues } from "../tools/rule-checks/confidence.js";
 
 test("confidence uses a complete gate run and its recorded source authority", () => {
   const at = "2026-12-08";
@@ -31,5 +35,18 @@ test("older rules keep explicit confidence and never gain it from the review met
 test("known aggregators and invalid URLs are not primary sources", () => {
   assert.equal(isOfficialSource("https://nodejs.org/schedule"), true);
   assert.equal(isOfficialSource({ url: "https://mirror.endoflife.date/api" }), false);
+  assert.equal(isOfficialSource(""), false);
   assert.equal(isOfficialSource("not a URL"), false);
+});
+
+test("every bundled rule has explicit confidence supported by its evidence", async () => {
+  const files = await defaultRuleFiles();
+  assert.ok(files.length > 0);
+  const violations = [];
+  for (const file of files) {
+    for (const rule of validateRegistryV2(await readFile(file, "utf8")).rules) {
+      violations.push(...confidenceIssues(file, rule, true).map(({ message }) => `${rule.id}: ${message}`));
+    }
+  }
+  assert.deepEqual(violations, []);
 });
