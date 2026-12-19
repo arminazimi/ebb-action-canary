@@ -3457,6 +3457,10 @@
         {
           "ruleId": "serverless.azure-app-service.php-8-1",
           "line": "8.1"
+        },
+        {
+          "ruleId": "php.runtime.eol-4.3",
+          "line": "4.3"
         }
       ]
     }
