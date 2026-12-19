@@ -27,16 +27,6 @@
     },
     {
       "purl": "pkg:generic/php",
-      "version": "8.5.0",
-      "rules": ["php.runtime.end-of-active-support-8.5", "php.runtime.eol-8.5"]
-    },
-    {
-      "purl": "pkg:generic/php",
-      "version": "8.6.0",
-      "rules": []
-    },
-    {
-      "purl": "pkg:generic/php",
       "version": "8.3.0",
       "rules": ["php.runtime.end-of-active-support-8.3", "php.runtime.eol-8.3"]
     },
@@ -1397,6 +1387,16 @@
       "purl": "pkg:composer/2amigos/yii2-editable-widget",
       "version": "1.1.1",
       "rules": ["php.package.2amigos.yii2-editable-widget.abandoned"]
+    },
+    {
+      "purl": "pkg:generic/php",
+      "version": "8.6.0",
+      "rules": ["php.runtime.eol-8.6"]
+    },
+    {
+      "purl": "pkg:generic/php",
+      "version": "8.5.0",
+      "rules": ["php.runtime.end-of-active-support-8.5", "php.runtime.eol-8.5"]
     }
   ]
 }

@@ -30937,6 +30937,117 @@
         "reason": "sole-publisher",
         "note": "Packagist is the publisher of the flag shown on the package page and in the Composer metadata."
       }
+    },
+    {
+      "id": "php.runtime.eol-8.6",
+      "ecosystem": "php",
+      "purl": "pkg:generic/php",
+      "event": "scheduled-end-of-life",
+      "vers": "vers:semver/>=8.6.0|<8.7.0",
+      "title": "pkg:generic/php scheduled-end-of-life",
+      "summary": "pkg:generic/php scheduled-end-of-life for vers:semver/>=8.6.0|<8.7.0 on 2030-12-31.",
+      "severity": "low",
+      "sources": [
+        {
+          "url": "https://www.php.net/supported-versions.php",
+          "title": "www.php.net",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261129003651id_/https://www.php.net/supported-versions.php",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "contrib",
+        "importerVersion": "1",
+        "reviewer": "ebb-gates@20",
+        "reviewedAt": "2026-12-19",
+        "observedAt": "2026-12-19",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official lifecycle notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.php.net/supported-versions.php"
+      },
+      "deadline": "2030-12-31",
+      "confidence": "confirmed"
     }
   ]
 }

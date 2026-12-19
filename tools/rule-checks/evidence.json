@@ -28819,6 +28819,11 @@
       "sha256": "651c72952bcd431a2836f39ee351614d0ed8bd567a9c709764e7113a22267917"
     },
     {
+      "url": "https://web.archive.org/web/20261129003651id_/https://www.php.net/supported-versions.php",
+      "at": "2026-12-19",
+      "sha256": "651c72952bcd431a2836f39ee351614d0ed8bd567a9c709764e7113a22267917"
+    },
+    {
       "url": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
       "at": "2026-12-09",
       "finalUrl": "https://web.archive.org/web/20261129021120id_/https://www.postgresql.org/support/versioning/",
@@ -29059,9 +29064,8 @@
     },
     {
       "url": "https://www.php.net/supported-versions.php",
-      "at": "2026-12-09",
-      "finalUrl": "https://www.php.net/supported-versions.php",
-      "sha256": "4cf0ef98d2971d9a4197a5040e2e13a2f9a10562de1a5891adb5aa398ba6cd4b"
+      "at": "2026-12-19",
+      "sha256": "db9e59cb259f9247cbe39360f686862e6ea6414378450d1198ee191d5917b631"
     },
     {
       "url": "https://www.postgresql.org/support/versioning/",
@@ -260647,6 +260651,7 @@
         "pointer": "/package/abandoned"
       }
     ],
+    "php.runtime.eol-8.6": [],
     "python.package.adal.archived": [
       {
         "url": "https://pypi.org/simple/adal/",
