@@ -36,7 +36,7 @@ jobs:
             echo 'list=[]' >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          list=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100" |
+          list=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?base=codex%2Fproof-2317&state=open&per_page=100" |
             jq -cs 'add | map(select(((env.GITHUB_REPOSITORY=="velella-sh/ebb" and .head.repo.fork) or (.head.repo.id==.base.repo.id and (.head.ref|startswith("ebb/issue-")))) and (.draft|not) and (env.HEAD_SHA=="" or .head.sha==env.HEAD_SHA)) | {number,sha:.head.sha})')
           echo "list=$list" >> "$GITHUB_OUTPUT"
 
@@ -63,7 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: main
+          ref: codex/proof-2317
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup

@@ -48,7 +48,7 @@ async function open() {
     "HEAD:refs/heads/" + branch,
   ]);
   const pull = api("pulls", {
-    base: "main",
+    base: "codex/proof-2317",
     head: branch,
     title: "data: verify lifecycle issue #" + issue.number,
     body: "From #" + issue.number + ". Recheck the original form before merging.",

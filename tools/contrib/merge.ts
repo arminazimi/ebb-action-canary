@@ -31,7 +31,7 @@ function pull(number: number, head: string) {
   if (
     pr.state !== "open" ||
     pr.draft ||
-    pr.base.ref !== "main" ||
+    pr.base.ref !== "codex/proof-2317" ||
     (pr.head.repo?.id === pr.base.repo.id
       ? !pr.head.ref.startsWith("ebb/issue-")
       : !pr.head.repo?.fork || repository !== "velella-sh/ebb") ||
