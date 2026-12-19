@@ -19,11 +19,17 @@ npm run lint:rules   # every registry and every case
 
 A rule is accepted when the required evidence gates and CI safety checks pass. A rule change also needs cases in `cases/<ecosystem>.json`: one version the rule must match and one it must not.
 
+## Tools and measurements
+
+Place scripts under the relevant feature in `tools/`. For example, `rules/` contains rule commands, `rule-checks/` discovers checks, and `testing/` runs the suite. Keep [the caller inventory](metrics/tools/inventory.json) current when changing entry points, tests, workflows or documented commands.
+
+Save reports as `metrics/<topic>/<name>.json` with a lowercase name and the `schemaVersion`, `measuredAt` and `commit` fields. Use [the metrics format](metrics/README.md) for lists and unknown values. Record moves in `metrics/renames.json`. The release check runs the layout tests included in `npm run check`.
+
 ## What a rule needs
 
 - An authoritative source, such as the vendor's own announcement, release schedule, or registry flag. A blog post or a forum answer is not one.
 - The exact versions the source covers, and the event in the source's own words.
-- A reproducible evidence trail from the versioned gates. Run `node dist/tools/review-trail.js --write <rule-id>` after recording the source evidence. A passing run records the derived confidence and gate version in the rule.
+- A reproducible evidence trail from the versioned gates. Run `node dist/tools/rules/review-trail.js --write <rule-id>` after recording the source evidence. A passing run records the derived confidence and gate version in the rule.
 
 If the source is vague about versions, the event, or a date, open an issue instead of guessing.
 
@@ -64,3 +70,9 @@ By contributing you agree that your code is licensed under MIT and your data und
 ### Testing lifecycle issue automation on a fork
 
 Use a dedicated fork with Actions enabled, the same checks on main and a fork-scoped `EBB_DATA_AUTOMATION_TOKEN` that can push, open and merge PRs, and reply to issues. Create the `new-product` label and set the repository variable `EBB_ISSUE_TEST=true` to opt in. Submit a [product form](.github/ISSUE_TEMPLATE/new-product.yml) backed by a verifiable vendor notice. A passing run should open a local data PR, verify the issue author's allowance and close the issue only after merge. The fork cannot use this path to merge into the upstream repository. Only upstream checks the rollout milestone and records public acceptance.
+
+## Issue and pull request triage
+
+The [repository autopilot](docs/LABELS.md#repository-autopilot) labels issues and pull requests, replies with next steps, links exact duplicates to the older discussion and updates eligible green auto-merge branches. If you see a waiting-on-author warning, reply in the thread within seven days to keep it open. Maintainers should remove `waiting-on-author` when work is back with the project.
+
+The bot records the first eligible examples in [release check #2370](https://github.com/velella-sh/ebb/issues/2370). Look for the public labeled issue with its bot reply and the closed duplicate linking to the original in [#2338](https://github.com/velella-sh/ebb/issues/2338). Both examples must come from genuine outside submissions. Maintainer tests do not count.
