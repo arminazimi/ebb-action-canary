@@ -28856,6 +28856,11 @@
       "sha256": "41da46a68d93dbb23cd19c3c88836d9d9c044b4ac2f69cd7f6f5798f29902532"
     },
     {
+      "url": "https://web.archive.org/web/20261201015711id_/https://www.php.net/eol.php",
+      "at": "2026-12-19",
+      "sha256": "04afdf42201e4edd290ac08ea68a6e96b5fd8e5e730dd1d75028a3b756bd1816"
+    },
+    {
       "url": "https://web.archive.org/web/20261201193142/https://www.debian.org/releases/trixie/",
       "at": "2026-12-09",
       "sha256": "3563d6eb85f9600f498c39372a7c599c06b7f120f1e2967d1719da167b49c7ca",
@@ -29047,9 +29052,8 @@
     },
     {
       "url": "https://www.php.net/eol.php",
-      "at": "2026-12-09",
-      "finalUrl": "https://www.php.net/eol.php",
-      "sha256": "fe656036fc2507a5ce52f76a68ecf690958dd30e7ae9a95c72946b91be30d91c"
+      "at": "2026-12-19",
+      "sha256": "da1905d77a0c9c60e8d596ffd04f81fd6849e02bf55ce0c7f8a5e6858c8f9cc9"
     },
     {
       "url": "https://www.php.net/releases/branches.php",
@@ -260647,6 +260651,7 @@
         "pointer": "/package/abandoned"
       }
     ],
+    "php.runtime.eol-4.3": [],
     "python.package.adal.archived": [
       {
         "url": "https://pypi.org/simple/adal/",
