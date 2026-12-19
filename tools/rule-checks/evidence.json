@@ -10918,21 +10918,21 @@
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
-      "at": "2026-12-09",
+      "at": "2026-12-19",
       "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
-      "sha256": "4092b5adc240f749fa012099af32d53aa6028f95713d1d230a21eed4b76e5bda"
+      "sha256": "eba6228578c0e0db82a806f8a26e5ec0222481d64db9c383f9088b29ff32f7d0"
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-      "at": "2026-12-09",
+      "at": "2026-12-19",
       "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
-      "sha256": "ef3d13942261286847200c58ecf7db504808c5f4cd721837320216b62dbb1c23"
+      "sha256": "6b1f427cac2b0d219deeefb1c94fa407a1a24aef4a890bffa8c20916dbc7211c"
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-      "at": "2026-12-09",
+      "at": "2026-12-19",
       "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
-      "sha256": "dc3b142f4c309c86065d022e710c0ad3aee9e720f2a761f30465f0dcb9d7968f"
+      "sha256": "35f706e435fdadc951bafbce518124261637836a4df47e7a71cb0aad5060deb3"
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
@@ -10942,9 +10942,9 @@
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-      "at": "2026-12-09",
+      "at": "2026-12-19",
       "finalUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
-      "sha256": "4bd1e6053f77c776461d67ca0b9cfba811c2f19c54abbcd772ef6aa9edd1db1b"
+      "sha256": "068ff48edf2de7b13daeec1fead099083672199d8fb5459b2406cd0197951115"
     },
     {
       "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
