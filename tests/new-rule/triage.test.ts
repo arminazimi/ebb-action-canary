@@ -1,3 +1,4 @@
+import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { triageProduct } from "../../tools/new-product-triage.js";
@@ -114,7 +115,10 @@ test("evidence reads follow redirects and report HTTP status and size limits", a
             }),
           );
           const body = path === "/large" ? Buffer.alloc(1024 * 1024 + 1) : Buffer.from("release schedule");
-          response.emit("data", body);
+          response.emit(
+            "data",
+            path === "/gzip" ? gzipSync(body) : path === "/expanded" ? gzipSync(Buffer.alloc(1024 * 1024 + 1)) : body,
+          );
           response.emit("end");
         },
       });
@@ -131,6 +135,8 @@ test("evidence reads follow redirects and report HTTP status and size limits", a
   await assert.rejects(readEvidence("https://vendor.example.org/missing"), /HTTP 404/u);
   await assert.rejects(readEvidence("https://vendor.example.org/loop"), /redirect limit/u);
   await assert.rejects(readEvidence("https://vendor.example.org/large"), /1 MiB inspection limit/u);
+  assert.equal(await readEvidence("https://vendor.example.org/gzip"), "release schedule");
+  await assert.rejects(readEvidence("https://vendor.example.org/expanded"), { code: "ERR_BUFFER_TOO_LARGE" });
   assert.equal(await requestArchive(url), "requested (HTTP 200)");
   assert.equal(calls.at(-1), `https://web.archive.org/save/${url}`);
 });
