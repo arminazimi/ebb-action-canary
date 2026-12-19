@@ -140,6 +140,36 @@
         }
       }
     },
+    "releaseLineDeadlines": {
+      "description": "ELF-RULE-01. Per-line UTC deadlines with minor before major.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/date"
+      }
+    },
+    "endOfLifeMonth": {
+      "description": "ELF-RULE-01. Month of end of life when the day is unknown.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "estimated": {
+      "description": "ELF-RULE-01. Whether the vendor date is estimated.",
+      "type": "boolean"
+    },
+    "usageScope": {
+      "description": "ELF-RULE-01. Limit the rule to source usage.",
+      "const": "source"
+    },
+    "calendarSequence": {
+      "description": "ELF-RULE-01. Calendar event revision.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
     "deadline": {
       "$ref": "#/$defs/date",
       "description": "ELF-EVENT-02. Announced calendar day. Planning estimates use ELF-PREDICT-01's separate profile."
