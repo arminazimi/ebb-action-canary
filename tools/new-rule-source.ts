@@ -2,6 +2,9 @@ import { lookup } from "node:dns/promises";
 import { request } from "node:https";
 import { BlockList, isIP } from "node:net";
 
+import { gunzipSync } from "node:zlib";
+
+const limit = 1024 * 1024;
 const reserved = new BlockList();
 for (const [base, prefix] of [
   ["0.0.0.0", 8],
@@ -58,7 +61,7 @@ export async function readPage(location: URL): Promise<Response> {
       {
         agent: false,
         family: 4,
-        signal: AbortSignal.timeout(8_000),
+        signal: AbortSignal.timeout(location.hostname === "web.archive.org" ? 30_000 : 8_000),
         lookup: (_host, _options, callback) => callback(null, address, 4),
         headers: { "user-agent": "Ebb evidence check (+https://github.com/velella-sh/ebb)" },
       },
@@ -67,16 +70,23 @@ export async function readPage(location: URL): Promise<Response> {
         let length = 0;
         response.on("data", (chunk: Buffer) => {
           length += chunk.length;
-          if (length > 1024 * 1024) response.destroy(new Error("Source exceeds the 1 MiB inspection limit."));
+          if (length > limit) response.destroy(new Error("Source exceeds the 1 MiB inspection limit."));
           else chunks.push(chunk);
         });
         response.on("error", reject);
         response.on("end", () => {
-          resolve({
-            status: response.statusCode ?? 0,
-            location: response.headers.location,
-            text: Buffer.concat(chunks).toString("utf8"),
-          });
+          try {
+            const bytes = Buffer.concat(chunks);
+            // Some Wayback identity replays retain gzip bytes without Content-Encoding.
+            const body = bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes, { maxOutputLength: limit }) : bytes;
+            resolve({
+              status: response.statusCode ?? 0,
+              location: response.headers.location,
+              text: body.toString("utf8"),
+            });
+          } catch (error) {
+            reject(error);
+          }
         });
       },
     );
