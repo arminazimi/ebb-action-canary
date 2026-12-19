@@ -94491,7 +94491,7 @@
       "provenance": {
         "observedAt": "2026-12-19",
         "reviewedAt": "2026-12-19",
-        "reviewer": "ebb-gates@20",
+        "reviewer": "ebb-gates@21",
         "reviewers": [
           "claude-agent"
         ],
@@ -94501,61 +94501,61 @@
             "check": "schema",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "rule-cases",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "source-reachable",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "archive-verified",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "range-sane",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "no-conflict",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "successor-valid",
             "result": "pass",
             "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "tool": "ebb-gates@21"
           },
           {
             "check": "claim-on-source",
